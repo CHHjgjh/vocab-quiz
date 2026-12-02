@@ -436,7 +436,6 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch (e) {}
   }
 
-  // 在「錯題專屬重測」中一次答對時，自動把該字從錯題本移除
   function removeWordFromWrongHistory(wordText) {
     try {
       const list = getSavedWrongHistory();
@@ -639,14 +638,12 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('status-hint').textContent = modeLabel + '｜指導：' + teacherName + '｜題庫：' + bankName + '｜' + getStudentLabel() + ' ' + lockNote;
   }
 
-  // 啟動「錯題專屬重測」
   function startWrongReviewQuiz() {
     const history = getSavedWrongHistory();
     if (history.length === 0) {
       alert('目前沒有累積的錯題可以重測！');
       return;
     }
-    // 確保干擾選項有充足字庫可抽
     if (allWords.length === 0) {
       fetch(encodeURI('國中1200單全.txt') + '?v=' + Date.now())
         .then(function(r) { return r.text(); })
@@ -1083,7 +1080,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<span style="color:#475569;">目前共累積 <strong>' + history.length + '</strong> 個待複習單字（系統將於答錯滿 60 天後自動清除）</span>' +
       '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
         (history.length > 0 ? '<button type="button" id="btn-start-wrong-review" class="tool-btn review" style="padding:5px 12px; font-size:13px;">🎯 針對我的錯題開始重測</button>' : '') +
-        (history.length > 0 ? '<button type="button" id="btn-clear-history" class="tool-btn danger" style="padding:5px 10px; font-size:13px;">🗑️ 清空全部錯題</button>' : '') +
+        (history.length > 0 ? '<button type="button" id="btn-clear-history" class="tool-btn danger" style="padding:4px 10px; font-size:13px;">🗑️ 清空全部錯題</button>' : '') +
       '</div>' +
     '</div>';
 
@@ -1618,7 +1615,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // 統計目前篩選結果的「全班高頻錯題 Top 10」
   function renderTopWrongWords(list) {
     const box = document.getElementById('teacher-top-wrong');
     if (!box) return;
