@@ -34,11 +34,11 @@
   .option-item.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
   /* 克漏字填寫區 */
-  .cloze-box { max-width: 680px; margin-top: 12px; }
+  .cloze-box { max-width: 740px; margin-top: 12px; }
   .cloze-hint { font-family: "Times New Roman", monospace; font-size: clamp(28px, 4.5vw, 42px); color: #1e3a8a; letter-spacing: 3px; font-weight: bold; margin-bottom: 16px; }
-  .cloze-input-row { display: flex; gap: 10px; align-items: center; }
-  .cloze-input { font-family: "Times New Roman", sans-serif; font-size: 26px; padding: 10px 16px; border: 2px solid #2563eb; border-radius: 8px; width: 100%; max-width: 380px; }
-  .cloze-feedback { margin-top: 14px; font-size: 22px; font-weight: bold; }
+  .cloze-input-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .cloze-input { font-family: "Times New Roman", sans-serif; font-size: 26px; padding: 10px 16px; border: 2px solid #2563eb; border-radius: 8px; width: 100%; max-width: 360px; }
+  .cloze-feedback { margin-top: 14px; font-size: 21px; font-weight: bold; line-height: 1.5; }
 
   /* 底部四顆選擇按鈕 */
   .bottom-dock { background: #f3f4f6; border-top: 1px solid #d1d5db; padding: 8px 10px 4px 10px; }
@@ -151,7 +151,7 @@
       <div class="option-list" id="option-list"></div>
     </div>
 
-    <!-- 克漏字拼字測驗區 -->
+    <!-- 克漏字拼字測驗區（含鷹架提示與強制訂正過關） -->
     <div id="quiz-cloze-area" style="display:none;">
       <div class="question-title">中文字義： <span id="cloze-meaning">[名] 採訪</span></div>
       <div class="cloze-box">
@@ -159,6 +159,7 @@
         <div class="cloze-input-row">
           <input type="text" id="cloze-input" class="cloze-input" placeholder="請輸入完整英文單字" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <button type="button" id="btn-cloze-submit" class="tool-btn start" style="padding:12px 20px; font-size:18px;">送出答案</button>
+          <button type="button" id="btn-cloze-hint" class="tool-btn" style="padding:12px 16px; font-size:16px; color:#b45309;">💡 提示字母</button>
         </div>
         <div class="cloze-feedback" id="cloze-feedback"></div>
       </div>
@@ -204,6 +205,8 @@ document.addEventListener('DOMContentLoaded', function() {
   let wrongRecords = [];
   let isRunning = false;
   let isLocked = false;
+  let clozeAttempts = 0;      // 克漏字本題錯誤或使用提示次數
+  let clozeRevealedCount = 0; // 克漏字已額外揭露的中間字母數
   let timerInterval = null;
   let elapsedSeconds = 0;
   
@@ -311,6 +314,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('pad-' + i).addEventListener('click', function() { triggerChoice(i); });
   }
   document.getElementById('btn-cloze-submit').addEventListener('click', submitClozeAnswer);
+  document.getElementById('btn-cloze-hint').addEventListener('click', useClozeHint);
   document.getElementById('cloze-input').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') submitClozeAnswer();
   });
@@ -513,18 +517,56 @@ document.addEventListener('DOMContentLoaded', function() {
     renderQuestion();
   }
 
-  function buildClozeHint(word) {
+  // 產生首尾字母 + 已揭露中間字母的鷹架提示（例如 interview -> i n t _ _ _ _ _ w）
+  function buildClozeHint(word, extraReveal) {
     if (word.length <= 1) return '_';
     if (word.length === 2) return word[0] + ' _';
     let middle = '';
+    let revealed = 0;
+    const count = extraReveal || 0;
     for (let i = 1; i < word.length - 1; i++) {
-      middle += (word[i] === ' ' || word[i] === '-') ? (' ' + word[i] + ' ') : ' _';
+      if (word[i] === ' ' || word[i] === '-') {
+        middle += ' ' + word[i] + ' ';
+      } else if (revealed < count) {
+        middle += ' ' + word[i];
+        revealed++;
+      } else {
+        middle += ' _';
+      }
     }
     return word[0] + middle + ' ' + word[word.length - 1];
   }
 
+  // 點擊「💡 提示字母」：揭露下一個字母並重播發音（算入需複習錯題）
+  function useClozeHint() {
+    if (!isRunning || isLocked || quizTypeSelect.value !== 'cloze') return;
+    const q = quizList[currentIndex];
+    const maxMiddle = Math.max(0, q.word.replace(/[\s-]/g, '').length - 2);
+    const fb = document.getElementById('cloze-feedback');
+
+    if (clozeAttempts === 0) {
+      recordWrong(q, '(使用字母提示)');
+    }
+    clozeAttempts++;
+
+    if (clozeRevealedCount < maxMiddle) {
+      clozeRevealedCount++;
+      document.getElementById('cloze-hint').textContent = buildClozeHint(q.word, clozeRevealedCount);
+      fb.style.color = '#b45309';
+      fb.textContent = '💡 已為你多顯示第 ' + (clozeRevealedCount + 1) + ' 個字母，聽聽發音再試著拼拼看！';
+    } else {
+      document.getElementById('cloze-hint').textContent = q.word.split('').join(' ');
+      fb.style.color = '#dc2626';
+      fb.textContent = '💡 所有字母都已提示完畢！請照著「' + q.word + '」完整輸入一遍即可進入下一題。';
+    }
+    speakCurrentWord();
+    document.getElementById('cloze-input').focus();
+  }
+
   function renderQuestion() {
     isLocked = false;
+    clozeAttempts = 0;
+    clozeRevealedCount = 0;
     const q = quizList[currentIndex];
     const bankName = bankSelect.options[bankSelect.selectedIndex].text;
     const teacherName = teacherSelect.options[teacherSelect.selectedIndex].text;
@@ -566,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     } else {
       document.getElementById('cloze-meaning').textContent = q.meaning;
-      document.getElementById('cloze-hint').textContent = buildClozeHint(q.word);
+      document.getElementById('cloze-hint').textContent = buildClozeHint(q.word, 0);
       const inp = document.getElementById('cloze-input');
       inp.value = '';
       inp.disabled = false;
@@ -600,29 +642,66 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!isRunning || isLocked || quizTypeSelect.value !== 'cloze') return;
     const inp = document.getElementById('cloze-input');
     const userAns = inp.value.trim();
-    if (!userAns) { inp.focus(); return; }
+    if (!userAns) {
+      const fb = document.getElementById('cloze-feedback');
+      fb.style.color = '#b45309';
+      fb.textContent = '⚠️ 不可空白直接送出喔！不會拼可以按右側「💡 提示字母」獲得提示。';
+      inp.focus();
+      return;
+    }
 
-    isLocked = true;
-    inp.disabled = true;
     const q = quizList[currentIndex];
     const fb = document.getElementById('cloze-feedback');
+    const maxMiddle = Math.max(0, q.word.replace(/[\s-]/g, '').length - 2);
 
+    // 1. 拼寫完全正確（或完成訂正照打）
     if (userAns.toLowerCase() === q.word.toLowerCase()) {
-      correctCount++;
-      fb.style.color = '#16a34a';
-      fb.textContent = '⭕ 答對了！正確拼法：' + q.word;
-      statusMsg.textContent = '⭕ 答對！';
-    } else {
-      recordWrong(q, userAns);
-      fb.style.color = '#dc2626';
-      fb.textContent = '❌ 答錯！你的拼法：' + userAns + ' ｜ 正確答案：' + q.word;
-      statusMsg.textContent = '❌ 答錯！正確答案：' + q.word;
+      isLocked = true;
+      inp.disabled = true;
+      if (clozeAttempts === 0) {
+        correctCount++;
+        fb.style.color = '#16a34a';
+        fb.textContent = '⭕ 太棒了，一次就答對！正確拼法：' + q.word;
+        statusMsg.textContent = '⭕ 答對！';
+      } else {
+        fb.style.color = '#2563eb';
+        fb.textContent = '✅ 訂正過關！正確拼法：' + q.word + '（已自動收入錯題本加強複習）';
+        statusMsg.textContent = '✅ 訂正過關！';
+      }
+      setTimeout(nextStep, 1000);
+      return;
     }
-    setTimeout(nextStep, 1100);
+
+    // 2. 拼寫錯誤：第一次答錯先記入錯題本
+    if (clozeAttempts === 0) {
+      recordWrong(q, userAns);
+    }
+    clozeAttempts++;
+    speakCurrentWord();
+
+    // 3. 累計錯誤或提示達 3 次（或字母已全開）：公布完整單字，強制學生照著輸入一遍才過關
+    if (clozeAttempts >= 3 || clozeRevealedCount >= maxMiddle) {
+      document.getElementById('cloze-hint').textContent = q.word.split('').join(' ');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ 還是不對喔！正確拼法是「' + q.word + '」，請在上方照著完整打一遍才能進入下一題！';
+      inp.value = '';
+      inp.focus();
+    } else {
+      // 未達 3 次：自動多揭露一個字母提示，讓學生重新拼寫
+      clozeRevealedCount++;
+      document.getElementById('cloze-hint').textContent = buildClozeHint(q.word, clozeRevealedCount);
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ 拼錯囉（' + userAns + '）！系統已多顯示一個字母提示，再試一次：';
+      inp.value = '';
+      inp.focus();
+    }
   }
 
   function recordWrong(q, userChoice) {
-    wrongRecords.push({ word: q.word, chosen: userChoice, correct: q.meaning });
+    const exists = wrongRecords.some(function(r) { return r.word.toLowerCase() === q.word.toLowerCase(); });
+    if (!exists) {
+      wrongRecords.push({ word: q.word, chosen: userChoice, correct: q.meaning });
+    }
     saveWrongToHistory(q, userChoice);
   }
 
@@ -728,10 +807,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (wrongRecords.length === 0) {
-      html += '<p style="color:#16a34a;font-weight:bold;">太棒了！本次全部答對，沒有錯誤題目！</p>';
+      html += '<p style="color:#16a34a;font-weight:bold;">太棒了！本次全部一次答對，沒有錯誤題目！</p>';
     } else {
       html += '<p style="color:#475569; font-size:13px;">（以下錯題已自動存入上方「📋 錯誤清單」，將為您保留 60 天以便複習）</p>';
-      html += '<table><thead><tr><th>單字</th><th>你的作答</th><th>正確中文</th></tr></thead><tbody>';
+      html += '<table><thead><tr><th>單字</th><th>你的作答 / 提示狀態</th><th>正確中文</th></tr></thead><tbody>';
       wrongRecords.forEach(function(r) {
         html += '<tr><td><strong>' + r.word + '</strong></td><td style="color:#dc2626;">' + r.chosen + '</td><td style="color:#16a34a;">' + r.correct + '</td></tr>';
       });
