@@ -1,0 +1,3743 @@
+a >>> 一個 >>> art.
+
+able >>> 能夠的；有能力的 >>> adj.
+
+about >>> 關於；大約 >>> prep./adv.
+
+above >>> 在…之上 >>> prep./adv.
+
+abroad >>> 在國外；到國外 >>> adv.
+
+absent >>> 缺席的 >>> adj.
+
+accept >>> 接受；認可 >>> v.
+
+accident >>> 意外事件；事故 >>> n.
+
+across >>> 橫越；穿過 >>> prep./adv.
+
+act >>> 扮演；行動 >>> v./n.
+
+action >>> 動作；行動 >>> n.
+
+active >>> 積極的；活躍的 >>> adj.
+
+activity >>> 活動 >>> n.
+
+actor >>> 男演員 >>> n.
+
+actress >>> 女演員 >>> n.
+
+add >>> 增加；相加 >>> v.
+
+address >>> 地址；演說 >>> n./v.
+
+adult >>> 成年人 >>> n./adj.
+
+afraid >>> 害怕的 >>> adj.
+
+after >>> 在…之後 >>> prep./conj.
+
+afternoon >>> 下午；午後 >>> n.
+
+again >>> 再一次；又 >>> adv.
+
+against >>> 反對；靠著 >>> prep.
+
+age >>> 年齡；時代 >>> n.
+
+ago >>> 以前 >>> adv.
+
+agree >>> 同意；贊成 >>> v.
+
+ahead >>> 在前；向前 >>> adv.
+
+aim >>> 目標；瞄準 >>> n./v.
+
+air >>> 空氣；天空 >>> n.
+
+airplane >>> 飛機 >>> n.
+
+airport >>> 飛機場 >>> n.
+
+alarm >>> 鬧鐘；警報 >>> n./v.
+
+all >>> 全部；所有的 >>> adj./pron./adv.
+
+allow >>> 允許；准許 >>> v.
+
+almost >>> 幾乎；差不多 >>> adv.
+
+alone >>> 單獨的；獨自地 >>> adj./adv.
+
+along >>> 沿著；一起 >>> prep./adv.
+
+aloud >>> 大聲地；出聲地 >>> adv.
+
+already >>> 已經 >>> adv.
+
+also >>> 也；同樣地 >>> adv.
+
+although >>> 雖然；儘管 >>> conj.
+
+always >>> 總是；永遠 >>> adv.
+
+am >>> 是（be動詞第一人稱單數） >>> v.
+
+America >>> 美國；美洲 >>> n.
+
+American >>> 美國人；美國的 >>> n./adj.
+
+among >>> 在…之中 >>> prep.
+
+an >>> 一個 >>> art.
+
+and >>> 和；與；而且 >>> conj.
+
+angel >>> 天使 >>> n.
+
+anger >>> 憤怒；生氣 >>> n.
+
+angry >>> 生氣的；憤怒的 >>> adj.
+
+animal >>> 動物 >>> n.
+
+another >>> 另一個；再一個 >>> adj./pron.
+
+answer >>> 回答；答案 >>> v./n.
+
+ant >>> 螞蟻 >>> n.
+
+any >>> 任何的；任一 >>> adj./pron.
+
+anybody >>> 任何人 >>> pron.
+
+anyone >>> 任何人 >>> pron.
+
+anything >>> 任何事物 >>> pron.
+
+anyway >>> 無論如何；總之 >>> adv.
+
+anywhere >>> 任何地方 >>> adv.
+
+apartment >>> 公寓 >>> n.
+
+appear >>> 出現；似乎 >>> v.
+
+apple >>> 蘋果 >>> n.
+
+April >>> 四月 >>> n.
+
+are >>> 是（be動詞複數及第二人稱） >>> v.
+
+area >>> 地區；區域；面積 >>> n.
+
+argue >>> 爭論；辯論 >>> v.
+
+arm >>> 手臂 >>> n.
+
+army >>> 軍隊；陸軍 >>> n.
+
+around >>> 環繞；大約 >>> prep./adv.
+
+arrange >>> 安排；整理 >>> v.
+
+arrive >>> 到達；抵達 >>> v.
+
+art >>> 藝術；美術 >>> n.
+
+as >>> 如同；當作；當…時 >>> prep./conj./adv.
+
+ask >>> 問；請求；邀請 >>> v.
+
+asleep >>> 睡著的 >>> adj.
+
+at >>> 在（時間或地點） >>> prep.
+
+attack >>> 進攻；襲擊 >>> v./n.
+
+attention >>> 注意；專心 >>> n.
+
+August >>> 八月 >>> n.
+
+aunt >>> 阿姨；姑媽；伯母 >>> n.
+
+autumn >>> 秋天；秋季 >>> n.
+
+available >>> 可得到的；有空的 >>> adj.
+
+avoid >>> 避免；躲開 >>> v.
+
+away >>> 離開；在遠處 >>> adv.
+
+baby >>> 嬰兒 >>> n.
+
+back >>> 背部；後面；回原處 >>> n./adj./adv.
+
+background >>> 背景 >>> n.
+
+bad >>> 壞的；不好的 >>> adj.
+
+badminton >>> 羽毛球 >>> n.
+
+bag >>> 袋子；書包 >>> n.
+
+bake >>> 烘；烤 >>> v.
+
+bakery >>> 麵包店 >>> n.
+
+balcony >>> 陽台 >>> n.
+
+ball >>> 球 >>> n.
+
+balloon >>> 氣球 >>> n.
+
+banana >>> 香蕉 >>> n.
+
+band >>> 樂團；樂隊 >>> n.
+
+bank >>> 銀行；河岸 >>> n.
+
+barbecue >>> 烤肉 >>> n./v.
+
+baseball >>> 棒球 >>> n.
+
+basic >>> 基本的；基礎的 >>> adj.
+
+basket >>> 籃子 >>> n.
+
+basketball >>> 籃球 >>> n.
+
+bat >>> 球棒；蝙蝠 >>> n.
+
+bath >>> 洗澡；沐浴 >>> n.
+
+bathroom >>> 浴室；廁所 >>> n.
+
+be >>> 是；存在 >>> v.
+
+beach >>> 海灘；沙灘 >>> n.
+
+bean >>> 豆子 >>> n.
+
+bear >>> 熊；忍受 >>> n./v.
+
+beautiful >>> 美麗的；漂亮的 >>> adj.
+
+because >>> 因為 >>> conj.
+
+become >>> 變成；成為 >>> v.
+
+bed >>> 床 >>> n.
+
+bedroom >>> 臥室；睡房 >>> n.
+
+bee >>> 蜜蜂 >>> n.
+
+beef >>> 牛肉 >>> n.
+
+beer >>> 啤酒 >>> n.
+
+before >>> 在…之前 >>> prep./conj./adv.
+
+begin >>> 開始 >>> v.
+
+beginner >>> 初學者 >>> n.
+
+beginning >>> 開端；開始 >>> n.
+
+behind >>> 在…後面 >>> prep./adv.
+
+believe >>> 相信 >>> v.
+
+bell >>> 鐘；鈴 >>> n.
+
+belong >>> 屬於 >>> v.
+
+below >>> 在…下面 >>> prep./adv.
+
+belt >>> 皮帶；腰帶 >>> n.
+
+bench >>> 長凳；長椅 >>> n.
+
+beside >>> 在…旁邊 >>> prep.
+
+besides >>> 此外；除…之外 >>> prep./adv.
+
+between >>> 在…之間 >>> prep.
+
+bicycle >>> 腳踏車 >>> n.
+
+big >>> 大的 >>> adj.
+
+bike >>> 腳踏車 >>> n./v.
+
+bill >>> 帳單；鈔票 >>> n.
+
+bird >>> 鳥 >>> n.
+
+birthday >>> 生日 >>> n.
+
+bite >>> 咬；叮 >>> v./n.
+
+bitter >>> 苦的；痛苦的 >>> adj.
+
+black >>> 黑色的；黑色 >>> adj./n.
+
+blackboard >>> 黑板 >>> n.
+
+blanket >>> 毯子；毛毯 >>> n.
+
+blind >>> 盲的；瞎的 >>> adj.
+
+block >>> 街區；阻塞 >>> n./v.
+
+blood >>> 血液 >>> n.
+
+blow >>> 吹；吹動 >>> v.
+
+blue >>> 藍色的；藍色 >>> adj./n.
+
+boat >>> 小船；船 >>> n.
+
+body >>> 身體 >>> n.
+
+boil >>> 沸騰；煮沸 >>> v.
+
+book >>> 書本；預訂 >>> n./v.
+
+bookstore >>> 書店 >>> n.
+
+bored >>> 感到無聊的 >>> adj.
+
+boring >>> 無聊的；令人厭煩的 >>> adj.
+
+born >>> 出生的 >>> adj.
+
+borrow >>> 借入 >>> v.
+
+boss >>> 老闆；上司 >>> n.
+
+both >>> 兩者都 >>> adj./pron.
+
+bother >>> 打擾；煩擾 >>> v.
+
+bottle >>> 瓶子 >>> n.
+
+bottom >>> 底部；末端 >>> n.
+
+bow >>> 鞠躬；弓 >>> v./n.
+
+bowl >>> 碗 >>> n.
+
+bowling >>> 保齡球 >>> n.
+
+box >>> 盒子；箱子 >>> n.
+
+boy >>> 男孩 >>> n.
+
+brain >>> 頭腦；大腦 >>> n.
+
+brave >>> 勇敢的 >>> adj.
+
+bread >>> 麵包 >>> n.
+
+break >>> 打破；休息 >>> v./n.
+
+breakfast >>> 早餐 >>> n.
+
+bridge >>> 橋樑 >>> n.
+
+bright >>> 明亮的；聰明的 >>> adj.
+
+bring >>> 帶來 >>> v.
+
+brother >>> 兄弟 >>> n.
+
+brown >>> 棕色的；棕色 >>> adj./n.
+
+brush >>> 刷子；刷 >>> n./v.
+
+bug >>> 小蟲；昆蟲 >>> n.
+
+build >>> 建造；建立 >>> v.
+
+building >>> 建築物；大樓 >>> n.
+
+burn >>> 燃燒；燙傷 >>> v.
+
+bus >>> 公車 >>> n.
+
+business >>> 生意；商業；事務 >>> n.
+
+businessman >>> 商人 >>> n.
+
+busy >>> 忙碌的 >>> adj.
+
+but >>> 但是 >>> conj.
+
+butter >>> 奶油 >>> n.
+
+butterfly >>> 蝴蝶 >>> n.
+
+button >>> 鈕扣；按鈕 >>> n.
+
+buy >>> 買 >>> v.
+
+by >>> 經由；搭乘；在…旁 >>> prep.
+
+cabbage >>> 高麗菜；甘藍菜 >>> n.
+
+cage >>> 鳥籠；獸籠 >>> n.
+
+cake >>> 蛋糕 >>> n.
+
+calendar >>> 日曆；月曆 >>> n.
+
+call >>> 打電話；呼叫 >>> v./n.
+
+camera >>> 照相機 >>> n.
+
+camp >>> 露營；營地 >>> v./n.
+
+can >>> 能夠；罐頭 >>> aux./n.
+
+cancel >>> 取消 >>> v.
+
+candle >>> 蠟燭 >>> n.
+
+candy >>> 糖果 >>> n.
+
+cap >>> 帽子；蓋子 >>> n.
+
+captain >>> 隊長；船長 >>> n.
+
+car >>> 汽車 >>> n.
+
+card >>> 卡片 >>> n.
+
+care >>> 照顧；關心 >>> v./n.
+
+careful >>> 小心的；仔細的 >>> adj.
+
+careless >>> 粗心的；大意的 >>> adj.
+
+carrot >>> 胡蘿蔔 >>> n.
+
+carry >>> 提；搬運；攜帶 >>> v.
+
+case >>> 盒子；情況；案件 >>> n.
+
+castle >>> 城堡 >>> n.
+
+cat >>> 貓 >>> n.
+
+catch >>> 接住；捕捉；趕上 >>> v.
+
+cause >>> 引起；原因 >>> v./n.
+
+ceiling >>> 天花板 >>> n.
+
+celebrate >>> 慶祝 >>> v.
+
+cellphone >>> 手機 >>> n.
+
+cent >>> 分（錢幣單位） >>> n.
+
+center >>> 中心；中央 >>> n.
+
+centimeter >>> 公分 >>> n.
+
+century >>> 世紀；百年 >>> n.
+
+certain >>> 確定的；某個 >>> adj.
+
+chair >>> 椅子 >>> n.
+
+chalk >>> 粉筆 >>> n.
+
+chance >>> 機會；可能性 >>> n.
+
+change >>> 改變；零錢 >>> v./n.
+
+channel >>> 頻道；海峽 >>> n.
+
+chapter >>> 章節 >>> n.
+
+character >>> 性格；角色；文字 >>> n.
+
+charge >>> 收費；充電；負責 >>> v./n.
+
+chart >>> 圖表 >>> n.
+
+cheap >>> 便宜的 >>> adj.
+
+cheat >>> 欺騙；作弊 >>> v.
+
+check >>> 檢查；支票 >>> v./n.
+
+cheer >>> 歡呼；喝采 >>> v./n.
+
+cheese >>> 起司；乳酪 >>> n.
+
+chess >>> 西洋棋 >>> n.
+
+chicken >>> 雞；雞肉 >>> n.
+
+child >>> 小孩；兒童 >>> n.
+
+childhood >>> 童年；孩提時代 >>> n.
+
+China >>> 中國 >>> n.
+
+Chinese >>> 中文的；中國人 >>> adj./n.
+
+chocolate >>> 巧克力 >>> n.
+
+choice >>> 選擇 >>> n.
+
+choose >>> 選擇；挑選 >>> v.
+
+chopsticks >>> 筷子 >>> n.
+
+Christmas >>> 聖誕節 >>> n.
+
+church >>> 教堂 >>> n.
+
+circle >>> 圓圈；圈子 >>> n./v.
+
+city >>> 城市；都市 >>> n.
+
+clap >>> 拍手；鼓掌 >>> v.
+
+class >>> 班級；課堂 >>> n.
+
+classmate >>> 同班同學 >>> n.
+
+classroom >>> 教室 >>> n.
+
+clean >>> 乾淨的；打掃 >>> adj./v.
+
+clear >>> 清楚的；晴朗的 >>> adj.
+
+clerk >>> 店員；職員 >>> n.
+
+clever >>> 聰明的；靈巧的 >>> adj.
+
+climb >>> 爬；攀登 >>> v.
+
+clock >>> 時鐘 >>> n.
+
+close >>> 關閉；接近的 >>> v./adj.
+
+clothes >>> 衣服；衣物 >>> n.
+
+cloud >>> 雲 >>> n.
+
+cloudy >>> 多雲的；陰天的 >>> adj.
+
+club >>> 社團；俱樂部 >>> n.
+
+coach >>> 教練；長途客車 >>> n.
+
+coast >>> 海岸；海濱 >>> n.
+
+coat >>> 外套；大衣 >>> n.
+
+cockroach >>> 蟑螂 >>> n.
+
+coffee >>> 咖啡 >>> n.
+
+coin >>> 硬幣；錢幣 >>> n.
+
+cola >>> 可樂 >>> n.
+
+cold >>> 冷的；感冒 >>> adj./n.
+
+collect >>> 收集；採集 >>> v.
+
+college >>> 學院；大學 >>> n.
+
+color >>> 顏色；著色 >>> n./v.
+
+colorful >>> 多彩多姿的 >>> adj.
+
+comb >>> 梳子；梳理 >>> n./v.
+
+come >>> 來；來到 >>> v.
+
+comfortable >>> 舒適的；舒服的 >>> adj.
+
+command >>> 命令；指揮 >>> n./v.
+
+common >>> 常見的；共同的 >>> adj.
+
+company >>> 公司；陪伴 >>> n.
+
+compare >>> 比較；對照 >>> v.
+
+complain >>> 抱怨；投訴 >>> v.
+
+complete >>> 完成；完整的 >>> v./adj.
+
+computer >>> 電腦 >>> n.
+
+concern >>> 關心；擔憂 >>> v./n.
+
+confident >>> 有信心的 >>> adj.
+
+confuse >>> 使困惑；混淆 >>> v.
+
+congratulation >>> 恭喜；祝賀 >>> n.
+
+consider >>> 考慮；認為 >>> v.
+
+contact >>> 聯絡；接觸 >>> v./n.
+
+continue >>> 繼續；持續 >>> v.
+
+control >>> 控制；管理 >>> v./n.
+
+convenient >>> 方便的；便利的 >>> adj.
+
+conversation >>> 對話；會話 >>> n.
+
+cook >>> 煮；廚師 >>> v./n.
+
+cookie >>> 餅乾 >>> n.
+
+cool >>> 涼爽的；酷的 >>> adj.
+
+copy >>> 複製；影印；副本 >>> v./n.
+
+corn >>> 玉米 >>> n.
+
+corner >>> 角落；轉角 >>> n.
+
+correct >>> 正確的；改正 >>> adj./v.
+
+cost >>> 花費；成本 >>> v./n.
+
+cotton >>> 棉花；棉布 >>> n.
+
+couch >>> 長沙發 >>> n.
+
+cough >>> 咳嗽 >>> v./n.
+
+could >>> 能夠（can過去式） >>> aux.
+
+count >>> 計算；數數 >>> v.
+
+country >>> 國家；鄉村 >>> n.
+
+couple >>> 一對；夫妻 >>> n.
+
+courage >>> 勇氣 >>> n.
+
+course >>> 課程；過程 >>> n.
+
+court >>> 球場；法庭 >>> n.
+
+cousin >>> 堂（表）兄弟姊妹 >>> n.
+
+cover >>> 覆蓋；封面 >>> v./n.
+
+cow >>> 母牛；乳牛 >>> n.
+
+crab >>> 螃蟹 >>> n.
+
+crayon >>> 蠟筆 >>> n.
+
+crazy >>> 瘋狂的；著迷的 >>> adj.
+
+create >>> 創造；創作 >>> v.
+
+credit >>> 信用；學分 >>> n.
+
+cross >>> 越過；十字架 >>> v./n.
+
+crowd >>> 人群；擁擠 >>> n./v.
+
+crowded >>> 擁擠的 >>> adj.
+
+cruel >>> 殘忍的；冷酷的 >>> adj.
+
+cry >>> 哭泣；喊叫 >>> v./n.
+
+culture >>> 文化 >>> n.
+
+cup >>> 杯子 >>> n.
+
+cure >>> 治癒；治療 >>> v./n.
+
+curious >>> 好奇的 >>> adj.
+
+current >>> 目前的；水流 >>> adj./n.
+
+curtain >>> 窗簾；幕布 >>> n.
+
+custom >>> 習俗；海關 >>> n.
+
+customer >>> 顧客；客人 >>> n.
+
+cut >>> 切；剪；割 >>> v./n.
+
+cute >>> 可愛的 >>> adj.
+
+dad >>> 爸爸 >>> n.
+
+daddy >>> 爸爸 >>> n.
+
+daily >>> 每日的；日常的 >>> adj./adv.
+
+damage >>> 損害；毀壞 >>> v./n.
+
+dance >>> 跳舞；舞會 >>> v./n.
+
+danger >>> 危險 >>> n.
+
+dangerous >>> 危險的 >>> adj.
+
+dark >>> 黑暗的；深色的 >>> adj./n.
+
+date >>> 日期；約會 >>> n./v.
+
+daughter >>> 女兒 >>> n.
+
+day >>> 天；白天 >>> n.
+
+dead >>> 死亡的 >>> adj.
+
+deal >>> 處理；交易 >>> v./n.
+
+dear >>> 親愛的；昂貴的 >>> adj.
+
+death >>> 死亡 >>> n.
+
+debate >>> 辯論；爭論 >>> v./n.
+
+December >>> 十二月 >>> n.
+
+decide >>> 決定 >>> v.
+
+decision >>> 決定；決心 >>> n.
+
+deep >>> 深的；深深地 >>> adj./adv.
+
+deer >>> 鹿 >>> n.
+
+degree >>> 度數；學位；程度 >>> n.
+
+delicious >>> 美味的；好吃的 >>> adj.
+
+deliver >>> 遞送；發表 >>> v.
+
+dentist >>> 牙醫 >>> n.
+
+department >>> 部門；科系 >>> n.
+
+depend >>> 依賴；視…而定 >>> v.
+
+describe >>> 描述；形容 >>> v.
+
+desert >>> 沙漠；遺棄 >>> n./v.
+
+design >>> 設計 >>> v./n.
+
+desk >>> 書桌；辦公桌 >>> n.
+
+dessert >>> 甜點 >>> n.
+
+develop >>> 發展；開發 >>> v.
+
+dial >>> 撥號 >>> v.
+
+dialogue >>> 對話 >>> n.
+
+diamond >>> 鑽石；菱形 >>> n.
+
+diary >>> 日記 >>> n.
+
+dictionary >>> 字典 >>> n.
+
+die >>> 死亡 >>> v.
+
+diet >>> 飲食；節食 >>> n./v.
+
+difference >>> 差異；不同 >>> n.
+
+different >>> 不同的 >>> adj.
+
+difficult >>> 困難的 >>> adj.
+
+difficulty >>> 困難；難題 >>> n.
+
+dig >>> 挖掘 >>> v.
+
+dinner >>> 晚餐；正餐 >>> n.
+
+direct >>> 直接的；指導 >>> adj./v.
+
+direction >>> 方向；指示 >>> n.
+
+dirty >>> 骯髒的 >>> adj.
+
+disappear >>> 消失；不見 >>> v.
+
+discover >>> 發現 >>> v.
+
+discuss >>> 討論 >>> v.
+
+discussion >>> 討論 >>> n.
+
+disease >>> 疾病 >>> n.
+
+dish >>> 盤子；菜餚 >>> n.
+
+distance >>> 距離 >>> n.
+
+distant >>> 遙遠的 >>> adj.
+
+divide >>> 劃分；除 >>> v.
+
+do >>> 做；執行 >>> v./aux.
+
+doctor >>> 醫生；博士 >>> n.
+
+dog >>> 狗 >>> n.
+
+doll >>> 洋娃娃 >>> n.
+
+dollar >>> 元（貨幣單位） >>> n.
+
+dolphin >>> 海豚 >>> n.
+
+door >>> 門 >>> n.
+
+dot >>> 點；小圓點 >>> n.
+
+double >>> 兩倍的；雙重的 >>> adj./v.
+
+doubt >>> 懷疑；疑問 >>> v./n.
+
+down >>> 向下；沿著 >>> adv./prep.
+
+downstairs >>> 在樓下；往樓下 >>> adv./adj.
+
+downtown >>> 市中心；商業區 >>> n./adv.
+
+dozen >>> 一打（十二個） >>> n.
+
+dragon >>> 龍 >>> n.
+
+drama >>> 戲劇 >>> n.
+
+draw >>> 畫；拉 >>> v.
+
+drawer >>> 抽屜 >>> n.
+
+dream >>> 夢想；做夢 >>> n./v.
+
+dress >>> 洋裝；穿著 >>> n./v.
+
+drink >>> 喝；飲料 >>> v./n.
+
+drive >>> 開車；駕駛 >>> v.
+
+driver >>> 司機；駕駛員 >>> n.
+
+drop >>> 掉落；水滴 >>> v./n.
+
+drug >>> 藥物；毒品 >>> n.
+
+drum >>> 鼓 >>> n.
+
+dry >>> 乾的；弄乾 >>> adj./v.
+
+duck >>> 鴨子 >>> n.
+
+dumpling >>> 餃子；水餃 >>> n.
+
+during >>> 在…期間 >>> prep.
+
+duty >>> 責任；義務 >>> n.
+
+each >>> 每個；各自 >>> adj./pron.
+
+ear >>> 耳朵 >>> n.
+
+early >>> 早的；提早 >>> adj./adv.
+
+earn >>> 賺取；贏得 >>> v.
+
+earth >>> 地球；泥土 >>> n.
+
+earthquake >>> 地震 >>> n.
+
+east >>> 東方；東方的 >>> n./adj./adv.
+
+Easter >>> 復活節 >>> n.
+
+easy >>> 容易的；簡單的 >>> adj.
+
+eat >>> 吃 >>> v.
+
+edge >>> 邊緣 >>> n.
+
+education >>> 教育 >>> n.
+
+effort >>> 努力 >>> n.
+
+egg >>> 蛋 >>> n.
+
+eight >>> 八 >>> num.
+
+eighteen >>> 十八 >>> num.
+
+eighth >>> 第八 >>> num.
+
+eighty >>> 八十 >>> num.
+
+either >>> 兩者之一；也（否定） >>> adj./pron./adv.
+
+elder >>> 年長的；長輩 >>> adj./n.
+
+elect >>> 選舉；推選 >>> v.
+
+electric >>> 電的；電動的 >>> adj.
+
+elementary >>> 初級的；基本的 >>> adj.
+
+elephant >>> 大象 >>> n.
+
+eleven >>> 十一 >>> num.
+
+else >>> 其他的；另外 >>> adj./adv.
+
+email >>> 電子郵件 >>> n./v.
+
+embarrassed >>> 尷尬的；難為情的 >>> adj.
+
+emergency >>> 緊急情況 >>> n.
+
+emotion >>> 情感；情緒 >>> n.
+
+emphasize >>> 強調 >>> v.
+
+employ >>> 雇用；使用 >>> v.
+
+empty >>> 空的；倒空 >>> adj./v.
+
+encourage >>> 鼓勵 >>> v.
+
+end >>> 結束；末端 >>> v./n.
+
+enemy >>> 敵人 >>> n.
+
+energy >>> 精力；能源 >>> n.
+
+engine >>> 引擎；發動機 >>> n.
+
+engineer >>> 工程師 >>> n.
+
+English >>> 英文；英國人 >>> n./adj.
+
+enjoy >>> 享受；喜歡 >>> v.
+
+enough >>> 足夠的；充分地 >>> adj./adv.
+
+enter >>> 進入；輸入 >>> v.
+
+entrance >>> 入口 >>> n.
+
+envelope >>> 信封 >>> n.
+
+environment >>> 環境 >>> n.
+
+equal >>> 相等的；平等的 >>> adj./v.
+
+eraser >>> 橡皮擦 >>> n.
+
+error >>> 錯誤 >>> n.
+
+escape >>> 逃跑；逃脫 >>> v./n.
+
+especially >>> 特別；尤其 >>> adv.
+
+eve >>> 前夕 >>> n.
+
+even >>> 甚至；平坦的 >>> adv./adj.
+
+evening >>> 傍晚；晚上 >>> n.
+
+event >>> 事件；比賽項目 >>> n.
+
+ever >>> 曾經；永遠 >>> adv.
+
+every >>> 每一個的 >>> adj.
+
+everybody >>> 每個人 >>> pron.
+
+everyday >>> 每天的；日常的 >>> adj.
+
+everyone >>> 每個人 >>> pron.
+
+everything >>> 每件事；一切 >>> pron.
+
+everywhere >>> 到處；處處 >>> adv.
+
+exact >>> 精確的；確切的 >>> adj.
+
+exam >>> 考試 >>> n.
+
+example >>> 例子；榜樣 >>> n.
+
+excellent >>> 極好的；優秀的 >>> adj.
+
+except >>> 除了…之外 >>> prep.
+
+excite >>> 使興奮；激起 >>> v.
+
+excited >>> 感到興奮的 >>> adj.
+
+exciting >>> 令人興奮的 >>> adj.
+
+excuse >>> 原諒；藉口 >>> v./n.
+
+exercise >>> 運動；練習 >>> n./v.
+
+exist >>> 存在 >>> v.
+
+exit >>> 出口；離開 >>> n./v.
+
+expect >>> 期待；預料 >>> v.
+
+expensive >>> 昂貴的 >>> adj.
+
+experience >>> 經驗；經歷 >>> n./v.
+
+explain >>> 解釋；說明 >>> v.
+
+express >>> 表達；快車 >>> v./n.
+
+extra >>> 額外的 >>> adj.
+
+eye >>> 眼睛 >>> n.
+
+face >>> 臉；面對 >>> n./v.
+
+fact >>> 事實 >>> n.
+
+factory >>> 工廠 >>> n.
+
+fail >>> 失敗；不及格 >>> v.
+
+fair >>> 公平的；市集 >>> adj./n.
+
+fall >>> 掉落；秋天 >>> v./n.
+
+false >>> 錯誤的；假的 >>> adj.
+
+family >>> 家庭；家人 >>> n.
+
+famous >>> 有名的；著名的 >>> adj.
+
+fan >>> 風扇；迷；粉絲 >>> n.
+
+fantastic >>> 極好的；奇異的 >>> adj.
+
+far >>> 遠的；遙遠地 >>> adj./adv.
+
+farm >>> 農場；耕種 >>> n./v.
+
+farmer >>> 農夫 >>> n.
+
+fashion >>> 時尚；流行 >>> n.
+
+fast >>> 快的；迅速地 >>> adj./adv.
+
+fat >>> 胖的；脂肪 >>> adj./n.
+
+father >>> 父親；爸爸 >>> n.
+
+fault >>> 過錯；缺點 >>> n.
+
+favor >>> 幫助；喜愛 >>> n.
+
+favorite >>> 最喜愛的 >>> adj./n.
+
+fear >>> 害怕；恐懼 >>> v./n.
+
+February >>> 二月 >>> n.
+
+feed >>> 餵養；進食 >>> v.
+
+feel >>> 感覺；覺得 >>> v.
+
+feeling >>> 感覺；情感 >>> n.
+
+fellow >>> 同伴；傢伙 >>> n.
+
+female >>> 女性的；雌性的 >>> adj./n.
+
+fence >>> 圍籬；柵欄 >>> n.
+
+festival >>> 節日；慶典 >>> n.
+
+fever >>> 發燒 >>> n.
+
+few >>> 很少的；幾個 >>> adj./pron.
+
+field >>> 田野；領域 >>> n.
+
+fifteen >>> 十五 >>> num.
+
+fifth >>> 第五 >>> num.
+
+fifty >>> 五十 >>> num.
+
+fight >>> 打架；戰鬥 >>> v./n.
+
+fill >>> 裝滿；填滿 >>> v.
+
+film >>> 電影；底片 >>> n.
+
+final >>> 最後的；決賽 >>> adj./n.
+
+finally >>> 最後；終於 >>> adv.
+
+find >>> 找到；發現 >>> v.
+
+fine >>> 好的；晴朗的；罰款 >>> adj./n.
+
+finger >>> 手指 >>> n.
+
+finish >>> 完成；結束 >>> v./n.
+
+fire >>> 火；解僱 >>> n./v.
+
+first >>> 第一；首先 >>> num./adv.
+
+fish >>> 魚；釣魚 >>> n./v.
+
+fisherman >>> 漁夫 >>> n.
+
+fit >>> 適合；健康的 >>> v./adj.
+
+five >>> 五 >>> num.
+
+fix >>> 修理；固定 >>> v.
+
+flag >>> 旗幟 >>> n.
+
+flash >>> 閃光；閃現 >>> n./v.
+
+flat >>> 平坦的；公寓 >>> adj./n.
+
+flight >>> 飛行；航班 >>> n.
+
+floor >>> 地板；樓層 >>> n.
+
+flour >>> 麵粉 >>> n.
+
+flower >>> 花 >>> n.
+
+flu >>> 流行性感冒 >>> n.
+
+flute >>> 長笛；橫笛 >>> n.
+
+fly >>> 飛；蒼蠅 >>> v./n.
+
+focus >>> 專注；焦點 >>> v./n.
+
+fog >>> 霧 >>> n.
+
+foggy >>> 有霧的 >>> adj.
+
+follow >>> 跟隨；遵循 >>> v.
+
+food >>> 食物 >>> n.
+
+fool >>> 傻瓜；愚弄 >>> n./v.
+
+foolish >>> 愚蠢的 >>> adj.
+
+foot >>> 腳；英尺 >>> n.
+
+football >>> 足球；美式足球 >>> n.
+
+for >>> 為了；給；因為 >>> prep./conj.
+
+force >>> 強迫；力量 >>> v./n.
+
+foreign >>> 外國的 >>> adj.
+
+foreigner >>> 外國人 >>> n.
+
+forest >>> 森林 >>> n.
+
+forever >>> 永遠 >>> adv.
+
+forget >>> 忘記 >>> v.
+
+forgive >>> 原諒；寬恕 >>> v.
+
+fork >>> 叉子 >>> n.
+
+form >>> 表格；形成 >>> n./v.
+
+formal >>> 正式的 >>> adj.
+
+former >>> 以前的；前者的 >>> adj.
+
+forty >>> 四十 >>> num.
+
+forward >>> 向前 >>> adv.
+
+four >>> 四 >>> num.
+
+fourteen >>> 十四 >>> num.
+
+fourth >>> 第四 >>> num.
+
+fox >>> 狐狸 >>> n.
+
+free >>> 自由的；免費的；空閒的 >>> adj.
+
+freedom >>> 自由 >>> n.
+
+freeze >>> 結冰；冷凍 >>> v.
+
+fresh >>> 新鮮的 >>> adj.
+
+Friday >>> 星期五 >>> n.
+
+friend >>> 朋友 >>> n.
+
+friendly >>> 友善的 >>> adj.
+
+friendship >>> 友誼 >>> n.
+
+frighten >>> 使驚嚇 >>> v.
+
+frog >>> 青蛙 >>> n.
+
+from >>> 從；來自 >>> prep.
+
+front >>> 前面；前方的 >>> n./adj.
+
+fruit >>> 水果 >>> n.
+
+fry >>> 油炸；煎 >>> v.
+
+full >>> 滿的；飽的 >>> adj.
+
+fun >>> 樂趣；有趣的 >>> n./adj.
+
+funny >>> 好笑的；滑稽的 >>> adj.
+
+furniture >>> 家具 >>> n.
+
+future >>> 未來；將來 >>> n./adj.
+
+gain >>> 獲得；增加 >>> v./n.
+
+game >>> 遊戲；比賽 >>> n.
+
+garage >>> 車庫；修車廠 >>> n.
+
+garbage >>> 垃圾 >>> n.
+
+garden >>> 花園 >>> n.
+
+gas >>> 瓦斯；汽油 >>> n.
+
+gate >>> 大門；登機門 >>> n.
+
+gather >>> 聚集；收集 >>> v.
+
+general >>> 一般的；將軍 >>> adj./n.
+
+generous >>> 慷慨的；大方的 >>> adj.
+
+gentle >>> 溫和的；輕柔的 >>> adj.
+
+gentleman >>> 紳士 >>> n.
+
+geography >>> 地理 >>> n.
+
+gesture >>> 手勢；姿勢 >>> n.
+
+get >>> 得到；變得 >>> v.
+
+ghost >>> 鬼；幽靈 >>> n.
+
+giant >>> 巨人；巨大的 >>> n./adj.
+
+gift >>> 禮物；天賦 >>> n.
+
+giraffe >>> 長頸鹿 >>> n.
+
+girl >>> 女孩 >>> n.
+
+give >>> 給 >>> v.
+
+glad >>> 高興的；樂意的 >>> adj.
+
+glass >>> 玻璃；玻璃杯 >>> n.
+
+glasses >>> 眼鏡 >>> n.
+
+glove >>> 手套 >>> n.
+
+glue >>> 膠水；黏貼 >>> n./v.
+
+go >>> 去；走 >>> v.
+
+goal >>> 目標；球門 >>> n.
+
+goat >>> 山羊 >>> n.
+
+god >>> 神；上帝 >>> n.
+
+gold >>> 黃金；金色的 >>> n./adj.
+
+golden >>> 金色的；珍貴的 >>> adj.
+
+golf >>> 高爾夫球 >>> n.
+
+good >>> 好的 >>> adj.
+
+goodbye >>> 再見 >>> int./n.
+
+goose >>> 鵝 >>> n.
+
+government >>> 政府 >>> n.
+
+grade >>> 年級；成績 >>> n.
+
+gram >>> 公克 >>> n.
+
+grandfather >>> 祖父；外祖父 >>> n.
+
+grandma >>> 奶奶；外婆 >>> n.
+
+grandmother >>> 祖母；外祖母 >>> n.
+
+grandpa >>> 爺爺；外公 >>> n.
+
+grape >>> 葡萄 >>> n.
+
+grass >>> 草；草地 >>> n.
+
+gray >>> 灰色的；灰色 >>> adj./n.
+
+great >>> 很棒的；偉大的 >>> adj.
+
+greedy >>> 貪心的 >>> adj.
+
+green >>> 綠色的；綠色 >>> adj./n.
+
+greet >>> 問候；迎接 >>> v.
+
+ground >>> 地面；土地 >>> n.
+
+group >>> 群體；團體 >>> n.
+
+grow >>> 生長；種植 >>> v.
+
+guard >>> 守衛；保護 >>> n./v.
+
+guava >>> 番石榴；芭樂 >>> n.
+
+guess >>> 猜測 >>> v./n.
+
+guest >>> 客人；賓客 >>> n.
+
+guide >>> 導遊；引導 >>> n./v.
+
+guitar >>> 吉他 >>> n.
+
+gun >>> 槍 >>> n.
+
+guy >>> 傢伙；人 >>> n.
+
+gym >>> 體育館；健身房 >>> n.
+
+habit >>> 習慣 >>> n.
+
+hair >>> 頭髮 >>> n.
+
+half >>> 一半 >>> n./adj.
+
+hall >>> 大廳；走廊 >>> n.
+
+Halloween >>> 萬聖節 >>> n.
+
+ham >>> 火腿 >>> n.
+
+hamburger >>> 漢堡 >>> n.
+
+hammer >>> 鐵鎚；敲打 >>> n./v.
+
+hand >>> 手；遞交 >>> n./v.
+
+handkerchief >>> 手帕 >>> n.
+
+handle >>> 處理；把手 >>> v./n.
+
+handsome >>> 英俊的 >>> adj.
+
+hang >>> 懸掛；吊 >>> v.
+
+happen >>> 發生 >>> v.
+
+happy >>> 快樂的；幸福的 >>> adj.
+
+hard >>> 困難的；硬的；努力地 >>> adj./adv.
+
+hardly >>> 幾乎不 >>> adv.
+
+hat >>> 帽子 >>> n.
+
+hate >>> 討厭；憎恨 >>> v./n.
+
+have >>> 有；吃；必須 >>> v.
+
+he >>> 他 >>> pron.
+
+head >>> 頭；首領；前往 >>> n./v.
+
+headache >>> 頭痛 >>> n.
+
+health >>> 健康 >>> n.
+
+healthy >>> 健康的 >>> adj.
+
+hear >>> 聽見 >>> v.
+
+heart >>> 心臟；內心 >>> n.
+
+heat >>> 熱氣；加熱 >>> n./v.
+
+heaven >>> 天堂；天空 >>> n.
+
+heavy >>> 重的 >>> adj.
+
+height >>> 高度；身高 >>> n.
+
+helicopter >>> 直升機 >>> n.
+
+hello >>> 哈囉；你好 >>> int.
+
+help >>> 幫助 >>> v./n.
+
+helpful >>> 有幫助的 >>> adj.
+
+hen >>> 母雞 >>> n.
+
+her >>> 她的；她（受格） >>> pron.
+
+here >>> 這裡 >>> adv.
+
+hero >>> 英雄；男主角 >>> n.
+
+hers >>> 她的（所有格代名詞） >>> pron.
+
+herself >>> 她自己 >>> pron.
+
+hey >>> 嘿；嗨 >>> int.
+
+hi >>> 嗨 >>> int.
+
+hide >>> 躲藏；隱藏 >>> v.
+
+high >>> 高的 >>> adj./adv.
+
+highway >>> 公路；高速公路 >>> n.
+
+hike >>> 健行；徒步旅行 >>> v./n.
+
+hill >>> 小山；丘陵 >>> n.
+
+him >>> 他（受格） >>> pron.
+
+himself >>> 他自己 >>> pron.
+
+hippo >>> 河馬 >>> n.
+
+his >>> 他的 >>> pron.
+
+history >>> 歷史 >>> n.
+
+hit >>> 打；擊中 >>> v./n.
+
+hobby >>> 嗜好；業餘愛好 >>> n.
+
+hold >>> 握住；舉辦 >>> v.
+
+hole >>> 洞；孔 >>> n.
+
+holiday >>> 假日；節日 >>> n.
+
+home >>> 家；回家 >>> n./adv.
+
+homesick >>> 想家的 >>> adj.
+
+homework >>> 家庭作業 >>> n.
+
+honest >>> 誠實的 >>> adj.
+
+honey >>> 蜂蜜；親愛的 >>> n.
+
+hop >>> 單腳跳 >>> v.
+
+hope >>> 希望 >>> v./n.
+
+horrible >>> 可怕的；糟糕的 >>> adj.
+
+horse >>> 馬 >>> n.
+
+hospital >>> 醫院 >>> n.
+
+host >>> 主人；主持人 >>> n./v.
+
+hot >>> 熱的；辣的 >>> adj.
+
+hotel >>> 旅館；飯店 >>> n.
+
+hour >>> 小時 >>> n.
+
+house >>> 房子；住宅 >>> n.
+
+housewife >>> 家庭主婦 >>> n.
+
+housework >>> 家事 >>> n.
+
+how >>> 如何；多少 >>> adv.
+
+however >>> 然而；不過 >>> adv.
+
+hug >>> 擁抱 >>> v./n.
+
+human >>> 人類；人的 >>> n./adj.
+
+humorous >>> 幽默的 >>> adj.
+
+hundred >>> 一百 >>> num.
+
+hunger >>> 飢餓 >>> n.
+
+hungry >>> 飢餓的 >>> adj.
+
+hunt >>> 打獵；搜尋 >>> v.
+
+hunter >>> 獵人 >>> n.
+
+hurry >>> 趕快；匆忙 >>> v./n.
+
+hurt >>> 傷害；疼痛 >>> v.
+
+husband >>> 丈夫 >>> n.
+
+I >>> 我 >>> pron.
+
+ice >>> 冰；冰塊 >>> n.
+
+idea >>> 主意；想法 >>> n.
+
+if >>> 如果；是否 >>> conj.
+
+ignore >>> 忽視；不理睬 >>> v.
+
+ill >>> 生病的 >>> adj.
+
+imagine >>> 想像 >>> v.
+
+important >>> 重要的 >>> adj.
+
+impossible >>> 不可能的 >>> adj.
+
+improve >>> 改善；進步 >>> v.
+
+in >>> 在…裡面 >>> prep./adv.
+
+inch >>> 英吋 >>> n.
+
+include >>> 包含；包括 >>> v.
+
+income >>> 收入 >>> n.
+
+increase >>> 增加 >>> v./n.
+
+indeed >>> 確實；真正地 >>> adv.
+
+independent >>> 獨立的 >>> adj.
+
+indicate >>> 指出；顯示 >>> v.
+
+influence >>> 影響 >>> v./n.
+
+information >>> 資訊；消息 >>> n.
+
+ink >>> 墨水 >>> n.
+
+insect >>> 昆蟲 >>> n.
+
+inside >>> 在…裡面 >>> prep./adv./n.
+
+insist >>> 堅持 >>> v.
+
+instance >>> 例子；事例 >>> n.
+
+instead >>> 反而；代替 >>> adv.
+
+instrument >>> 樂器；儀器 >>> n.
+
+intelligent >>> 聰明的；有才智的 >>> adj.
+
+interest >>> 興趣；使感興趣 >>> n./v.
+
+interested >>> 感興趣的 >>> adj.
+
+interesting >>> 有趣的 >>> adj.
+
+international >>> 國際的 >>> adj.
+
+Internet >>> 網際網路 >>> n.
+
+interview >>> 面談；採訪 >>> v./n.
+
+into >>> 進入；到…裡面 >>> prep.
+
+introduce >>> 介紹 >>> v.
+
+invent >>> 發明 >>> v.
+
+invitation >>> 邀請；請帖 >>> n.
+
+invite >>> 邀請 >>> v.
+
+iron >>> 鐵；熨斗；燙平 >>> n./v.
+
+is >>> 是（be動詞第三人稱單數） >>> v.
+
+island >>> 島嶼 >>> n.
+
+it >>> 它 >>> pron.
+
+its >>> 它的 >>> pron.
+
+itself >>> 它自己 >>> pron.
+
+jacket >>> 夾克；外套 >>> n.
+
+jam >>> 果醬；堵塞 >>> n./v.
+
+January >>> 一月 >>> n.
+
+Japan >>> 日本 >>> n.
+
+Japanese >>> 日文的；日本人 >>> adj./n.
+
+jar >>> 罐子 >>> n.
+
+jazz >>> 爵士樂 >>> n.
+
+jeans >>> 牛仔褲 >>> n.
+
+jelly >>> 果凍 >>> n.
+
+job >>> 工作；職業 >>> n.
+
+jog >>> 慢跑 >>> v.
+
+join >>> 加入；參加 >>> v.
+
+joke >>> 笑話；開玩笑 >>> n./v.
+
+journalist >>> 新聞記者 >>> n.
+
+journey >>> 旅程；旅行 >>> n.
+
+joy >>> 歡樂；喜悅 >>> n.
+
+judge >>> 法官；判斷 >>> n./v.
+
+juice >>> 果汁 >>> n.
+
+July >>> 七月 >>> n.
+
+jump >>> 跳躍 >>> v./n.
+
+June >>> 六月 >>> n.
+
+just >>> 剛才；只是；公正的 >>> adv./adj.
+
+kangaroo >>> 袋鼠 >>> n.
+
+keep >>> 保持；保留；飼養 >>> v.
+
+ketchup >>> 番茄醬 >>> n.
+
+key >>> 鑰匙；關鍵 >>> n.
+
+kick >>> 踢 >>> v./n.
+
+kid >>> 小孩；開玩笑 >>> n./v.
+
+kill >>> 殺死 >>> v.
+
+kilogram >>> 公斤 >>> n.
+
+kilometer >>> 公里 >>> n.
+
+kind >>> 仁慈的；種類 >>> adj./n.
+
+king >>> 國王 >>> n.
+
+kingdom >>> 王國 >>> n.
+
+kiss >>> 親吻 >>> v./n.
+
+kitchen >>> 廚房 >>> n.
+
+kite >>> 風箏 >>> n.
+
+kitten >>> 小貓 >>> n.
+
+knee >>> 膝蓋 >>> n.
+
+knife >>> 刀子 >>> n.
+
+knock >>> 敲；撞擊 >>> v./n.
+
+know >>> 知道；認識 >>> v.
+
+knowledge >>> 知識；學問 >>> n.
+
+koala >>> 無尾熊 >>> n.
+
+lack >>> 缺乏；缺少 >>> v./n.
+
+lady >>> 女士；淑女 >>> n.
+
+lake >>> 湖泊 >>> n.
+
+lamb >>> 小羊；羔羊肉 >>> n.
+
+lamp >>> 檯燈；燈 >>> n.
+
+land >>> 陸地；降落 >>> n./v.
+
+language >>> 語言 >>> n.
+
+lantern >>> 燈籠 >>> n.
+
+large >>> 大的 >>> adj.
+
+last >>> 最後的；持續 >>> adj./v.
+
+late >>> 晚的；遲到的 >>> adj./adv.
+
+later >>> 稍後；後來 >>> adv.
+
+latest >>> 最新的；最近的 >>> adj.
+
+laugh >>> 笑；大笑 >>> v./n.
+
+law >>> 法律 >>> n.
+
+lawyer >>> 律師 >>> n.
+
+lay >>> 放置；下蛋 >>> v.
+
+lazy >>> 懶惰的 >>> adj.
+
+lead >>> 引導；領導 >>> v.
+
+leader >>> 領袖；領導者 >>> n.
+
+leaf >>> 葉子 >>> n.
+
+learn >>> 學習 >>> v.
+
+least >>> 最少的；最少 >>> adj./adv.
+
+leave >>> 離開；留下 >>> v.
+
+left >>> 左邊的；左邊 >>> adj./n.
+
+leg >>> 腿 >>> n.
+
+lemon >>> 檸檬 >>> n.
+
+lend >>> 借出 >>> v.
+
+less >>> 較少的；較少地 >>> adj./adv.
+
+lesson >>> 課；教訓 >>> n.
+
+let >>> 讓；允許 >>> v.
+
+letter >>> 信；字母 >>> n.
+
+lettuce >>> 萵苣；生菜 >>> n.
+
+level >>> 水平；程度 >>> n.
+
+library >>> 圖書館 >>> n.
+
+lick >>> 舔 >>> v.
+
+lid >>> 蓋子 >>> n.
+
+lie >>> 說謊；躺；謊言 >>> v./n.
+
+life >>> 生命；生活 >>> n.
+
+lift >>> 舉起；電梯 >>> v./n.
+
+light >>> 光線；輕的；點燃 >>> n./adj./v.
+
+lightning >>> 閃電 >>> n.
+
+like >>> 喜歡；像 >>> v./prep.
+
+likely >>> 可能的 >>> adj./adv.
+
+limit >>> 限制；極限 >>> v./n.
+
+line >>> 線；排隊 >>> n./v.
+
+lion >>> 獅子 >>> n.
+
+lip >>> 嘴唇 >>> n.
+
+list >>> 清單；列舉 >>> n./v.
+
+listen >>> 聽；聆聽 >>> v.
+
+little >>> 小的；一點點 >>> adj./adv.
+
+live >>> 居住；活著的 >>> v./adj.
+
+lively >>> 活潑的；生動的 >>> adj.
+
+local >>> 當地的；本地的 >>> adj.
+
+lock >>> 鎖；鎖上 >>> n./v.
+
+lonely >>> 寂寞的；孤獨的 >>> adj.
+
+long >>> 長的；渴望 >>> adj./v.
+
+look >>> 看；看起來 >>> v./n.
+
+lose >>> 遺失；輸掉 >>> v.
+
+loud >>> 大聲的 >>> adj./adv.
+
+love >>> 愛；喜愛 >>> v./n.
+
+lovely >>> 可愛的；動人的 >>> adj.
+
+low >>> 低的；矮的 >>> adj./adv.
+
+luck >>> 運氣 >>> n.
+
+lucky >>> 幸運的 >>> adj.
+
+lunch >>> 午餐 >>> n.
+
+machine >>> 機器 >>> n.
+
+mad >>> 生氣的；發瘋的 >>> adj.
+
+magazine >>> 雜誌 >>> n.
+
+magic >>> 魔術；有魔力的 >>> n./adj.
+
+mail >>> 郵件；寄信 >>> n./v.
+
+mailman >>> 郵差 >>> n.
+
+main >>> 主要的 >>> adj.
+
+major >>> 主要的；主修 >>> adj./v./n.
+
+make >>> 製造；使得 >>> v.
+
+male >>> 男性的；雄性的 >>> adj./n.
+
+mall >>> 購物中心 >>> n.
+
+man >>> 男人；人類 >>> n.
+
+manage >>> 管理；設法做到 >>> v.
+
+manager >>> 經理；管理人 >>> n.
+
+mango >>> 芒果 >>> n.
+
+manner >>> 方式；禮貌 >>> n.
+
+many >>> 許多的 >>> adj./pron.
+
+map >>> 地圖 >>> n.
+
+March >>> 三月 >>> n.
+
+mark >>> 記號；分數；做記號 >>> n./v.
+
+market >>> 市場 >>> n.
+
+marriage >>> 婚姻 >>> n.
+
+married >>> 已婚的 >>> adj.
+
+marry >>> 結婚 >>> v.
+
+mask >>> 面具；口罩 >>> n.
+
+mat >>> 墊子；蓆子 >>> n.
+
+match >>> 比賽；火柴；相配 >>> n./v.
+
+math >>> 數學 >>> n.
+
+matter >>> 事情；要緊 >>> n./v.
+
+may >>> 可以；可能 >>> aux.
+
+May >>> 五月 >>> n.
+
+maybe >>> 也許；可能 >>> adv.
+
+me >>> 我（受格） >>> pron.
+
+meal >>> 一餐；膳食 >>> n.
+
+mean >>> 意指；吝嗇的 >>> v./adj.
+
+meaning >>> 意義；意思 >>> n.
+
+meat >>> 肉類 >>> n.
+
+medicine >>> 藥；醫學 >>> n.
+
+medium >>> 中等的；媒體 >>> adj./n.
+
+meet >>> 遇見；開會 >>> v.
+
+meeting >>> 會議；集會 >>> n.
+
+member >>> 成員；會員 >>> n.
+
+memory >>> 記憶；回憶 >>> n.
+
+menu >>> 菜單 >>> n.
+
+message >>> 訊息；留言 >>> n.
+
+metal >>> 金屬 >>> n.
+
+meter >>> 公尺；儀表 >>> n.
+
+method >>> 方法 >>> n.
+
+middle >>> 中間；中間的 >>> n./adj.
+
+midnight >>> 午夜 >>> n.
+
+might >>> 可能（may過去式） >>> aux.
+
+mile >>> 英里 >>> n.
+
+milk >>> 牛奶 >>> n.
+
+million >>> 百萬 >>> num.
+
+mind >>> 介意；心智 >>> v./n.
+
+mine >>> 我的（所有格代名詞）；礦坑 >>> pron./n.
+
+minute >>> 分鐘；片刻 >>> n.
+
+mirror >>> 鏡子 >>> n.
+
+miss >>> 想念；錯過；小姐 >>> v./n.
+
+mistake >>> 錯誤 >>> n./v.
+
+mix >>> 混合 >>> v.
+
+model >>> 模型；模特兒 >>> n.
+
+modern >>> 現代的 >>> adj.
+
+mom >>> 媽媽 >>> n.
+
+moment >>> 片刻；瞬間 >>> n.
+
+Monday >>> 星期一 >>> n.
+
+money >>> 錢 >>> n.
+
+monkey >>> 猴子 >>> n.
+
+month >>> 月份 >>> n.
+
+moon >>> 月亮 >>> n.
+
+mop >>> 拖把；拖地 >>> n./v.
+
+more >>> 更多的；更 >>> adj./adv.
+
+morning >>> 早晨；上午 >>> n.
+
+mosquito >>> 蚊子 >>> n.
+
+most >>> 大多數的；最 >>> adj./adv.
+
+mother >>> 母親；媽媽 >>> n.
+
+motion >>> 動作；移動 >>> n.
+
+motorcycle >>> 機車；摩托車 >>> n.
+
+mountain >>> 山 >>> n.
+
+mouse >>> 老鼠；滑鼠 >>> n.
+
+mouth >>> 嘴巴 >>> n.
+
+move >>> 移動；搬家 >>> v.
+
+movement >>> 運動；移動 >>> n.
+
+movie >>> 電影 >>> n.
+
+much >>> 許多的；非常 >>> adj./adv.
+
+mud >>> 泥巴 >>> n.
+
+museum >>> 博物館 >>> n.
+
+music >>> 音樂 >>> n.
+
+musician >>> 音樂家 >>> n.
+
+must >>> 必須 >>> aux.
+
+my >>> 我的 >>> pron.
+
+myself >>> 我自己 >>> pron.
+
+nail >>> 釘子；指甲 >>> n.
+
+name >>> 名字；命名 >>> n./v.
+
+napkin >>> 餐巾紙 >>> n.
+
+narrow >>> 狹窄的 >>> adj.
+
+nation >>> 國家；民族 >>> n.
+
+national >>> 國家的；民族的 >>> adj.
+
+natural >>> 自然的；天然的 >>> adj.
+
+nature >>> 自然；本性 >>> n.
+
+near >>> 接近；在…附近 >>> prep./adj./adv.
+
+nearly >>> 幾乎；差不多 >>> adv.
+
+necessary >>> 必要的 >>> adj.
+
+neck >>> 脖子 >>> n.
+
+necklace >>> 項鍊 >>> n.
+
+need >>> 需要 >>> v./n.
+
+needle >>> 針 >>> n.
+
+neighbor >>> 鄰居 >>> n.
+
+neither >>> 兩者都不 >>> adj./pron./conj.
+
+nephew >>> 姪子；外甥 >>> n.
+
+nervous >>> 緊張的 >>> adj.
+
+nest >>> 鳥巢 >>> n.
+
+net >>> 網子；網路 >>> n.
+
+never >>> 從不；絕不 >>> adv.
+
+new >>> 新的 >>> adj.
+
+news >>> 新聞；消息 >>> n.
+
+newspaper >>> 報紙 >>> n.
+
+next >>> 下一個的；緊接著 >>> adj./adv.
+
+nice >>> 好的；愉快的 >>> adj.
+
+niece >>> 姪女；外甥女 >>> n.
+
+night >>> 夜晚 >>> n.
+
+nine >>> 九 >>> num.
+
+nineteen >>> 十九 >>> num.
+
+ninety >>> 九十 >>> num.
+
+ninth >>> 第九 >>> num.
+
+no >>> 不；沒有 >>> adv./adj.
+
+nobody >>> 沒有人 >>> pron.
+
+nod >>> 點頭 >>> v./n.
+
+noise >>> 噪音 >>> n.
+
+noisy >>> 吵鬧的 >>> adj.
+
+none >>> 沒有一個 >>> pron.
+
+noodle >>> 麵條 >>> n.
+
+noon >>> 中午 >>> n.
+
+nor >>> 也不 >>> conj.
+
+north >>> 北方；北方的 >>> n./adj./adv.
+
+nose >>> 鼻子 >>> n.
+
+not >>> 不是；不 >>> adv.
+
+note >>> 筆記；便條；注意 >>> n./v.
+
+notebook >>> 筆記本 >>> n.
+
+nothing >>> 沒有什麼 >>> pron.
+
+notice >>> 注意到；通知 >>> v./n.
+
+novel >>> 小說 >>> n.
+
+November >>> 十一月 >>> n.
+
+now >>> 現在 >>> adv.
+
+number >>> 數字；號碼 >>> n.
+
+nurse >>> 護士；護理師 >>> n.
+
+nut >>> 堅果 >>> n.
+
+obey >>> 服從；遵守 >>> v.
+
+object >>> 物體；反對 >>> n./v.
+
+ocean >>> 海洋 >>> n.
+
+October >>> 十月 >>> n.
+
+of >>> …的 >>> prep.
+
+off >>> 離開；關掉 >>> adv./prep.
+
+offer >>> 提供；提議 >>> v./n.
+
+office >>> 辦公室 >>> n.
+
+officer >>> 軍官；警官；官員 >>> n.
+
+often >>> 常常；經常 >>> adv.
+
+oil >>> 油；石油 >>> n.
+
+old >>> 老的；舊的 >>> adj.
+
+on >>> 在…上面；開啟 >>> prep./adv.
+
+once >>> 一次；曾經 >>> adv./conj.
+
+one >>> 一；一個 >>> num./pron.
+
+onion >>> 洋蔥 >>> n.
+
+only >>> 只有；唯一的 >>> adv./adj.
+
+open >>> 打開；開放的 >>> v./adj.
+
+operate >>> 操作；動手術 >>> v.
+
+opinion >>> 意見；看法 >>> n.
+
+opposite >>> 對面的；相反的 >>> adj./prep.
+
+or >>> 或者；否則 >>> conj.
+
+orange >>> 柳橙；橘色的 >>> n./adj.
+
+order >>> 命令；點餐；順序 >>> v./n.
+
+ordinary >>> 普通的；平凡的 >>> adj.
+
+other >>> 其他的；另外的 >>> adj./pron.
+
+our >>> 我們的 >>> pron.
+
+ours >>> 我們的（所有格代名詞） >>> pron.
+
+ourselves >>> 我們自己 >>> pron.
+
+out >>> 向外；在外面 >>> adv./prep.
+
+outside >>> 在外面；外面的 >>> adv./prep./adj.
+
+oven >>> 烤箱 >>> n.
+
+over >>> 在…上方；結束 >>> prep./adv.
+
+overseas >>> 在海外；國外的 >>> adv./adj.
+
+own >>> 自己的；擁有 >>> adj./v.
+
+owner >>> 擁有者；主人 >>> n.
+
+ox >>> 公牛 >>> n.
+
+pack >>> 打包；一包 >>> v./n.
+
+package >>> 包裹 >>> n.
+
+page >>> 頁 >>> n.
+
+pain >>> 疼痛；痛苦 >>> n.
+
+painful >>> 痛苦的 >>> adj.
+
+paint >>> 油漆；繪畫 >>> v./n.
+
+painter >>> 畫家；油漆工 >>> n.
+
+painting >>> 畫作；繪畫 >>> n.
+
+pair >>> 一雙；一對 >>> n.
+
+pajamas >>> 睡衣 >>> n.
+
+pale >>> 蒼白的 >>> adj.
+
+pan >>> 平底鍋 >>> n.
+
+panda >>> 熊貓 >>> n.
+
+pants >>> 褲子；長褲 >>> n.
+
+papaya >>> 木瓜 >>> n.
+
+paper >>> 紙；報告 >>> n.
+
+pardon >>> 原諒；請再說一遍 >>> v./n.
+
+parent >>> 父母之一 >>> n.
+
+park >>> 公園；停車 >>> n./v.
+
+parrot >>> 鸚鵡 >>> n.
+
+part >>> 部分；分開 >>> n./v.
+
+partner >>> 夥伴；搭檔 >>> n.
+
+party >>> 派對；政黨 >>> n.
+
+pass >>> 通過；及格；傳遞 >>> v.
+
+passenger >>> 乘客 >>> n.
+
+past >>> 過去；經過 >>> n./adj./prep.
+
+paste >>> 漿糊；黏貼 >>> n./v.
+
+path >>> 小徑；道路 >>> n.
+
+patient >>> 有耐心的；病人 >>> adj./n.
+
+pattern >>> 圖案；模式 >>> n.
+
+pause >>> 暫停 >>> v./n.
+
+pay >>> 付款；薪水 >>> v./n.
+
+peace >>> 和平；平靜 >>> n.
+
+peaceful >>> 和平的；寧靜的 >>> adj.
+
+peach >>> 桃子 >>> n.
+
+pear >>> 梨子 >>> n.
+
+pen >>> 筆；原子筆 >>> n.
+
+pencil >>> 鉛筆 >>> n.
+
+people >>> 人們；民族 >>> n.
+
+pepper >>> 胡椒；青椒 >>> n.
+
+perfect >>> 完美的 >>> adj.
+
+perform >>> 表演；執行 >>> v.
+
+perhaps >>> 也許；可能 >>> adv.
+
+period >>> 時期；句點 >>> n.
+
+person >>> 人 >>> n.
+
+personal >>> 個人的；私人的 >>> adj.
+
+pet >>> 寵物 >>> n.
+
+photo >>> 照片 >>> n.
+
+physics >>> 物理學 >>> n.
+
+piano >>> 鋼琴 >>> n.
+
+pick >>> 挑選；撿起；採摘 >>> v.
+
+picnic >>> 野餐 >>> n./v.
+
+picture >>> 圖片；照片 >>> n.
+
+pie >>> 派；餡餅 >>> n.
+
+piece >>> 一片；一塊；一件 >>> n.
+
+pig >>> 豬 >>> n.
+
+pigeon >>> 鴿子 >>> n.
+
+pile >>> 一堆；堆積 >>> n./v.
+
+pillow >>> 枕頭 >>> n.
+
+pin >>> 大頭針；別針 >>> n.
+
+pineapple >>> 鳳梨 >>> n.
+
+pink >>> 粉紅色的；粉紅色 >>> adj./n.
+
+pipe >>> 管子；菸斗 >>> n.
+
+pizza >>> 披薩 >>> n.
+
+place >>> 地方；放置 >>> n./v.
+
+plain >>> 平原；樸素的 >>> n./adj.
+
+plan >>> 計畫 >>> n./v.
+
+planet >>> 行星 >>> n.
+
+plant >>> 植物；種植 >>> n./v.
+
+plastic >>> 塑膠；塑膠的 >>> n./adj.
+
+plate >>> 盤子 >>> n.
+
+play >>> 玩；演奏；戲劇 >>> v./n.
+
+player >>> 選手；玩家；播放器 >>> n.
+
+playground >>> 操場；遊樂場 >>> n.
+
+pleasant >>> 令人愉快的 >>> adj.
+
+please >>> 請；使高興 >>> int./v.
+
+pleasure >>> 愉快；樂趣 >>> n.
+
+pocket >>> 口袋 >>> n.
+
+poem >>> 詩 >>> n.
+
+point >>> 點；指著 >>> n./v.
+
+poison >>> 毒藥；毒害 >>> n./v.
+
+police >>> 警察 >>> n.
+
+polite >>> 有禮貌的 >>> adj.
+
+pollute >>> 污染 >>> v.
+
+pollution >>> 污染 >>> n.
+
+pond >>> 池塘 >>> n.
+
+pool >>> 水池；游泳池 >>> n.
+
+poor >>> 貧窮的；可憐的 >>> adj.
+
+popcorn >>> 爆米花 >>> n.
+
+popular >>> 受歡迎的；流行的 >>> adj.
+
+population >>> 人口 >>> n.
+
+pork >>> 豬肉 >>> n.
+
+port >>> 港口 >>> n.
+
+position >>> 位置；職位 >>> n.
+
+positive >>> 正面的；積極的 >>> adj.
+
+possible >>> 可能的 >>> adj.
+
+post >>> 郵寄；貼文；柱子 >>> v./n.
+
+postcard >>> 明信片 >>> n.
+
+pot >>> 鍋子；壺 >>> n.
+
+potato >>> 馬鈴薯 >>> n.
+
+pound >>> 磅；英鎊 >>> n.
+
+pour >>> 倒；傾瀉 >>> v.
+
+powder >>> 粉末 >>> n.
+
+power >>> 力量；權力；電力 >>> n.
+
+practice >>> 練習 >>> v./n.
+
+praise >>> 讚美；稱讚 >>> v./n.
+
+pray >>> 祈禱 >>> v.
+
+precious >>> 珍貴的；寶貴的 >>> adj.
+
+prepare >>> 準備 >>> v.
+
+present >>> 禮物；目前的；出席的 >>> n./adj.
+
+president >>> 總統；校長；總裁 >>> n.
+
+press >>> 按；壓；新聞界 >>> v./n.
+
+pretty >>> 漂亮的；相當 >>> adj./adv.
+
+prevent >>> 預防；阻止 >>> v.
+
+price >>> 價格；價錢 >>> n.
+
+pride >>> 驕傲；自豪 >>> n.
+
+priest >>> 牧師；神父 >>> n.
+
+primary >>> 主要的；初級的 >>> adj.
+
+prince >>> 王子 >>> n.
+
+princess >>> 公主 >>> n.
+
+principal >>> 校長；主要的 >>> n./adj.
+
+print >>> 列印；印刷 >>> v.
+
+prison >>> 監獄 >>> n.
+
+private >>> 私人的；秘密的 >>> adj.
+
+prize >>> 獎品；獎項 >>> n.
+
+probably >>> 大概；很可能 >>> adv.
+
+problem >>> 問題；難題 >>> n.
+
+produce >>> 生產；製造 >>> v.
+
+product >>> 產品 >>> n.
+
+professor >>> 教授 >>> n.
+
+program >>> 節目；程式；計畫 >>> n.
+
+progress >>> 進步；進展 >>> n./v.
+
+project >>> 專案；計畫 >>> n.
+
+promise >>> 承諾；答應 >>> v./n.
+
+pronounce >>> 發音 >>> v.
+
+protect >>> 保護 >>> v.
+
+proud >>> 驕傲的；自豪的 >>> adj.
+
+prove >>> 證明 >>> v.
+
+provide >>> 提供 >>> v.
+
+public >>> 公共的；大眾 >>> adj./n.
+
+pull >>> 拉；拖 >>> v./n.
+
+pumpkin >>> 南瓜 >>> n.
+
+punish >>> 處罰；懲罰 >>> v.
+
+puppy >>> 小狗 >>> n.
+
+purple >>> 紫色的；紫色 >>> adj./n.
+
+purpose >>> 目的；意圖 >>> n.
+
+purse >>> 女用皮包；錢包 >>> n.
+
+push >>> 推 >>> v./n.
+
+put >>> 放；擺置 >>> v.
+
+puzzle >>> 謎題；拼圖 >>> n.
+
+quality >>> 品質；特質 >>> n.
+
+quarter >>> 四分之一；十五分鐘 >>> n.
+
+queen >>> 皇后；女王 >>> n.
+
+question >>> 問題；詢問 >>> n./v.
+
+quick >>> 快速的 >>> adj.
+
+quiet >>> 安靜的 >>> adj.
+
+quit >>> 放棄；辭職；停止 >>> v.
+
+quite >>> 相當；十分 >>> adv.
+
+quiz >>> 小考；測驗 >>> n.
+
+rabbit >>> 兔子 >>> n.
+
+race >>> 賽跑；種族 >>> n./v.
+
+radio >>> 收音機；廣播 >>> n.
+
+railway >>> 鐵路 >>> n.
+
+rain >>> 雨；下雨 >>> n./v.
+
+rainbow >>> 彩虹 >>> n.
+
+raincoat >>> 雨衣 >>> n.
+
+rainy >>> 多雨的；下雨的 >>> adj.
+
+raise >>> 舉起；飼養；籌募 >>> v.
+
+rat >>> 大老鼠 >>> n.
+
+rather >>> 相當；寧願 >>> adv.
+
+reach >>> 到達；伸手觸及 >>> v.
+
+read >>> 閱讀 >>> v.
+
+ready >>> 準備好的 >>> adj.
+
+real >>> 真實的；真正的 >>> adj.
+
+realize >>> 了解；實現 >>> v.
+
+really >>> 真正地；非常 >>> adv.
+
+reason >>> 理由；原因 >>> n.
+
+receive >>> 收到；接到 >>> v.
+
+recent >>> 最近的 >>> adj.
+
+record >>> 紀錄；錄音 >>> n./v.
+
+recorder >>> 錄音機；直笛 >>> n.
+
+recover >>> 恢復；痊癒 >>> v.
+
+recycle >>> 回收再利用 >>> v.
+
+red >>> 紅色的；紅色 >>> adj./n.
+
+refrigerator >>> 冰箱 >>> n.
+
+refuse >>> 拒絕 >>> v.
+
+regret >>> 後悔；遺憾 >>> v./n.
+
+regular >>> 規律的；定期的 >>> adj.
+
+reject >>> 拒絕；排斥 >>> v.
+
+relation >>> 關係；親戚 >>> n.
+
+relative >>> 親戚；相對的 >>> n./adj.
+
+relax >>> 放鬆 >>> v.
+
+remain >>> 保持；剩餘 >>> v.
+
+remember >>> 記得 >>> v.
+
+remind >>> 提醒 >>> v.
+
+remove >>> 移除；搬走 >>> v.
+
+rent >>> 租用；租金 >>> v./n.
+
+repair >>> 修理；修補 >>> v./n.
+
+repeat >>> 重複 >>> v.
+
+reply >>> 回覆；回答 >>> v./n.
+
+report >>> 報告；報導 >>> n./v.
+
+reporter >>> 記者 >>> n.
+
+represent >>> 代表 >>> v.
+
+request >>> 請求；要求 >>> n./v.
+
+require >>> 需要；要求 >>> v.
+
+rescue >>> 救援；營救 >>> v./n.
+
+research >>> 研究；調查 >>> n./v.
+
+respect >>> 尊敬；尊重 >>> v./n.
+
+responsible >>> 負責任的 >>> adj.
+
+rest >>> 休息；剩餘部分 >>> v./n.
+
+restaurant >>> 餐廳 >>> n.
+
+restroom >>> 洗手間；廁所 >>> n.
+
+result >>> 結果 >>> n.
+
+return >>> 返回；歸還 >>> v./n.
+
+review >>> 複習；評論 >>> v./n.
+
+rice >>> 米；飯 >>> n.
+
+rich >>> 富有的；豐富的 >>> adj.
+
+ride >>> 騎；搭乘 >>> v./n.
+
+right >>> 正確的；右邊；權利 >>> adj./n.
+
+ring >>> 戒指；鈴響；打電話 >>> n./v.
+
+rise >>> 上升；起身 >>> v.
+
+risk >>> 風險；冒險 >>> n./v.
+
+river >>> 河流 >>> n.
+
+road >>> 道路；馬路 >>> n.
+
+roast >>> 烘烤；烤肉 >>> v./adj.
+
+rob >>> 搶劫 >>> v.
+
+robot >>> 機器人 >>> n.
+
+rock >>> 岩石；搖滾樂；搖晃 >>> n./v.
+
+role >>> 角色；職責 >>> n.
+
+roll >>> 滾動；捲 >>> v./n.
+
+roof >>> 屋頂 >>> n.
+
+room >>> 房間；空間 >>> n.
+
+root >>> 根；根源 >>> n.
+
+rope >>> 粗繩；繩索 >>> n.
+
+rose >>> 玫瑰花 >>> n.
+
+round >>> 圓的；回合 >>> adj./n.
+
+row >>> 一排；划船 >>> n./v.
+
+rub >>> 摩擦；擦拭 >>> v.
+
+rubber >>> 橡膠；橡皮擦 >>> n.
+
+rude >>> 粗魯的；無禮的 >>> adj.
+
+ruin >>> 毀壞；廢墟 >>> v./n.
+
+rule >>> 規則；統治 >>> n./v.
+
+ruler >>> 尺；統治者 >>> n.
+
+run >>> 跑；經營 >>> v.
+
+rush >>> 衝；急忙 >>> v./n.
+
+sad >>> 難過的；悲傷的 >>> adj.
+
+safe >>> 安全的；保險箱 >>> adj./n.
+
+safety >>> 安全 >>> n.
+
+sail >>> 航行；帆 >>> v./n.
+
+sailor >>> 水手；船員 >>> n.
+
+salad >>> 沙拉 >>> n.
+
+sale >>> 拍賣；特價；銷售 >>> n.
+
+salesman >>> 售貨員；推銷員 >>> n.
+
+salt >>> 鹽 >>> n.
+
+same >>> 相同的 >>> adj.
+
+sand >>> 沙子 >>> n.
+
+sandwich >>> 三明治 >>> n.
+
+satisfy >>> 使滿意 >>> v.
+
+Saturday >>> 星期六 >>> n.
+
+sauce >>> 醬汁；調味料 >>> n.
+
+save >>> 拯救；節省；存錢 >>> v.
+
+say >>> 說 >>> v.
+
+scare >>> 使驚嚇 >>> v.
+
+scared >>> 感到害怕的 >>> adj.
+
+scarf >>> 圍巾 >>> n.
+
+scene >>> 場景；風景 >>> n.
+
+school >>> 學校 >>> n.
+
+science >>> 科學 >>> n.
+
+scientist >>> 科學家 >>> n.
+
+scissors >>> 剪刀 >>> n.
+
+score >>> 分數；得分 >>> n./v.
+
+screen >>> 螢幕；銀幕 >>> n.
+
+sea >>> 大海；海洋 >>> n.
+
+search >>> 搜尋；尋找 >>> v./n.
+
+season >>> 季節 >>> n.
+
+seat >>> 座位 >>> n.
+
+second >>> 第二；秒 >>> num./n.
+
+secret >>> 秘密；秘密的 >>> n./adj.
+
+secretary >>> 秘書 >>> n.
+
+section >>> 部分；章節 >>> n.
+
+see >>> 看見；明白 >>> v.
+
+seed >>> 種子 >>> n.
+
+seek >>> 尋找；尋求 >>> v.
+
+seem >>> 似乎；好像 >>> v.
+
+seesaw >>> 蹺蹺板 >>> n.
+
+seldom >>> 很少；不常 >>> adv.
+
+select >>> 選擇；挑選 >>> v.
+
+sell >>> 賣；銷售 >>> v.
+
+send >>> 寄送；派遣 >>> v.
+
+senior >>> 年長的；高年級的 >>> adj./n.
+
+sense >>> 感覺；意義 >>> n.
+
+sentence >>> 句子；判決 >>> n.
+
+separate >>> 分開；各自的 >>> v./adj.
+
+September >>> 九月 >>> n.
+
+serious >>> 嚴肅的；嚴重的 >>> adj.
+
+servant >>> 僕人 >>> n.
+
+serve >>> 服務；端上（食物） >>> v.
+
+service >>> 服務 >>> n.
+
+set >>> 設定；放置；一套 >>> v./n.
+
+seven >>> 七 >>> num.
+
+seventeen >>> 十七 >>> num.
+
+seventh >>> 第七 >>> num.
+
+seventy >>> 七十 >>> num.
+
+several >>> 幾個的；數個 >>> adj./pron.
+
+shake >>> 搖動；握手 >>> v.
+
+shall >>> 將；應該 >>> aux.
+
+shape >>> 形狀；塑造 >>> n./v.
+
+share >>> 分享；分擔 >>> v./n.
+
+shark >>> 鯊魚 >>> n.
+
+sharp >>> 尖銳的；準時的 >>> adj.
+
+she >>> 她 >>> pron.
+
+sheep >>> 綿羊 >>> n.
+
+sheet >>> 床單；一張（紙） >>> n.
+
+shelf >>> 架子；書架 >>> n.
+
+shine >>> 照耀；發光 >>> v.
+
+ship >>> 船；運送 >>> n./v.
+
+shirt >>> 襯衫 >>> n.
+
+shock >>> 震驚；休克 >>> n./v.
+
+shoe >>> 鞋子 >>> n.
+
+shoot >>> 射擊；投籃；拍攝 >>> v.
+
+shop >>> 商店；購物 >>> n./v.
+
+shopkeeper >>> 店主；老闆 >>> n.
+
+shore >>> 岸；海濱 >>> n.
+
+short >>> 短的；矮的 >>> adj.
+
+shorts >>> 短褲 >>> n.
+
+should >>> 應該 >>> aux.
+
+shoulder >>> 肩膀 >>> n.
+
+shout >>> 喊叫；呼喊 >>> v./n.
+
+show >>> 展示；表演；節目 >>> v./n.
+
+shower >>> 淋浴；陣雨 >>> n.
+
+shut >>> 關閉 >>> v.
+
+shy >>> 害羞的 >>> adj.
+
+sick >>> 生病的 >>> adj.
+
+side >>> 邊；側面 >>> n.
+
+sidewalk >>> 人行道 >>> n.
+
+sight >>> 視力；景象 >>> n.
+
+sign >>> 標誌；簽名 >>> n./v.
+
+silence >>> 沉默；寂靜 >>> n.
+
+silent >>> 安靜的；沉默的 >>> adj.
+
+silk >>> 絲綢 >>> n.
+
+silly >>> 愚蠢的；傻的 >>> adj.
+
+silver >>> 銀；銀色的 >>> n./adj.
+
+similar >>> 相似的；類似的 >>> adj.
+
+simple >>> 簡單的 >>> adj.
+
+since >>> 自從；因為 >>> prep./conj.
+
+sing >>> 唱歌 >>> v.
+
+singer >>> 歌手 >>> n.
+
+single >>> 單一的；單身的 >>> adj.
+
+sink >>> 水槽；下沉 >>> n./v.
+
+sir >>> 先生；長官 >>> n.
+
+sister >>> 姊妹 >>> n.
+
+sit >>> 坐 >>> v.
+
+six >>> 六 >>> num.
+
+sixteen >>> 十六 >>> num.
+
+sixth >>> 第六 >>> num.
+
+sixty >>> 六十 >>> num.
+
+size >>> 尺寸；大小 >>> n.
+
+skate >>> 溜冰；冰鞋 >>> v./n.
+
+ski >>> 滑雪 >>> v./n.
+
+skill >>> 技巧；技能 >>> n.
+
+skin >>> 皮膚；果皮 >>> n.
+
+skirt >>> 裙子 >>> n.
+
+sky >>> 天空 >>> n.
+
+sleep >>> 睡覺 >>> v./n.
+
+sleepy >>> 想睡的；睏倦的 >>> adj.
+
+slide >>> 滑動；滑梯 >>> v./n.
+
+slim >>> 苗條的；纖細的 >>> adj.
+
+slow >>> 慢的 >>> adj.
+
+small >>> 小的 >>> adj.
+
+smart >>> 聰明的；時髦的 >>> adj.
+
+smell >>> 聞；氣味 >>> v./n.
+
+smile >>> 微笑 >>> v./n.
+
+smoke >>> 煙；抽菸；冒煙 >>> n./v.
+
+smooth >>> 光滑的；順利的 >>> adj.
+
+snack >>> 點心；零食 >>> n.
+
+snake >>> 蛇 >>> n.
+
+snow >>> 雪；下雪 >>> n./v.
+
+snowy >>> 下雪的；多雪的 >>> adj.
+
+so >>> 如此；所以 >>> adv./conj.
+
+soap >>> 肥皂 >>> n.
+
+soccer >>> 足球 >>> n.
+
+social >>> 社會的；社交的 >>> adj.
+
+society >>> 社會；社團 >>> n.
+
+sock >>> 短襪 >>> n.
+
+soda >>> 汽水；蘇打 >>> n.
+
+sofa >>> 沙發 >>> n.
+
+soft >>> 柔軟的；輕柔的 >>> adj.
+
+soldier >>> 軍人；士兵 >>> n.
+
+solve >>> 解決；解答 >>> v.
+
+some >>> 一些 >>> adj./pron.
+
+somebody >>> 某人；有人 >>> pron.
+
+someone >>> 某人；有人 >>> pron.
+
+something >>> 某事；某物 >>> pron.
+
+sometimes >>> 有時候 >>> adv.
+
+somewhere >>> 某處 >>> adv.
+
+son >>> 兒子 >>> n.
+
+song >>> 歌曲 >>> n.
+
+soon >>> 很快；不久 >>> adv.
+
+sore >>> 疼痛的；酸痛的 >>> adj.
+
+sorry >>> 抱歉的；對不起 >>> adj.
+
+soul >>> 靈魂；心靈 >>> n.
+
+sound >>> 聲音；聽起來 >>> n./v.
+
+soup >>> 湯 >>> n.
+
+sour >>> 酸的 >>> adj.
+
+south >>> 南方；南方的 >>> n./adj./adv.
+
+space >>> 空間；太空 >>> n.
+
+spaghetti >>> 義大利麵 >>> n.
+
+speak >>> 說；演講 >>> v.
+
+speaker >>> 演講者；喇叭 >>> n.
+
+special >>> 特別的；特殊的 >>> adj.
+
+speech >>> 演講；言語 >>> n.
+
+speed >>> 速度 >>> n./v.
+
+spell >>> 拼字 >>> v.
+
+spend >>> 花費；度過 >>> v.
+
+spider >>> 蜘蛛 >>> n.
+
+spirit >>> 精神；心靈 >>> n.
+
+spoon >>> 湯匙 >>> n.
+
+sport >>> 運動 >>> n.
+
+spring >>> 春天；泉水；彈簧 >>> n.
+
+square >>> 正方形；廣場 >>> n./adj.
+
+stairs >>> 樓梯 >>> n.
+
+stamp >>> 郵票；蓋章 >>> n./v.
+
+stand >>> 站立；忍受 >>> v.
+
+star >>> 星星；明星 >>> n.
+
+start >>> 開始；出發 >>> v./n.
+
+state >>> 州；國家；狀態 >>> n.
+
+station >>> 車站；局 >>> n.
+
+stay >>> 停留；待在 >>> v./n.
+
+steak >>> 牛排 >>> n.
+
+steal >>> 偷竊 >>> v.
+
+steam >>> 蒸氣；蒸 >>> n./v.
+
+step >>> 腳步；步驟；踩 >>> n./v.
+
+stick >>> 棍子；黏貼 >>> n./v.
+
+still >>> 仍然；靜止的 >>> adv./adj.
+
+stomach >>> 胃；肚子 >>> n.
+
+stone >>> 石頭 >>> n.
+
+stop >>> 停止；車站 >>> v./n.
+
+store >>> 商店；儲存 >>> n./v.
+
+storm >>> 暴風雨 >>> n.
+
+story >>> 故事；樓層 >>> n.
+
+stove >>> 爐子；火爐 >>> n.
+
+straight >>> 直的；直接地 >>> adj./adv.
+
+strange >>> 奇怪的；陌生的 >>> adj.
+
+stranger >>> 陌生人 >>> n.
+
+straw >>> 吸管；稻草 >>> n.
+
+strawberry >>> 草莓 >>> n.
+
+stream >>> 小溪；水流 >>> n.
+
+street >>> 街道 >>> n.
+
+strength >>> 力量；優點 >>> n.
+
+strict >>> 嚴格的 >>> adj.
+
+strike >>> 罷工；敲擊 >>> v./n.
+
+strong >>> 強壯的；強烈的 >>> adj.
+
+student >>> 學生 >>> n.
+
+study >>> 學習；書房 >>> v./n.
+
+stupid >>> 愚蠢的；笨的 >>> adj.
+
+style >>> 風格；樣式 >>> n.
+
+subject >>> 科目；主題 >>> n.
+
+succeed >>> 成功 >>> v.
+
+success >>> 成功 >>> n.
+
+successful >>> 成功的 >>> adj.
+
+such >>> 如此的；這樣的 >>> adj./pron.
+
+sudden >>> 突然的 >>> adj.
+
+suddenly >>> 突然地 >>> adv.
+
+sugar >>> 糖 >>> n.
+
+suggest >>> 建議；提議 >>> v.
+
+suit >>> 西裝；套裝；適合 >>> n./v.
+
+summer >>> 夏天 >>> n.
+
+sun >>> 太陽 >>> n.
+
+Sunday >>> 星期日 >>> n.
+
+sunny >>> 晴朗的 >>> adj.
+
+supermarket >>> 超級市場 >>> n.
+
+supper >>> 晚餐 >>> n.
+
+support >>> 支持；支撐 >>> v./n.
+
+sure >>> 確定的；當然 >>> adj./adv.
+
+surf >>> 衝浪；上網瀏覽 >>> v.
+
+surface >>> 表面 >>> n.
+
+surprise >>> 驚訝；使驚奇 >>> n./v.
+
+surprised >>> 感到驚訝的 >>> adj.
+
+sweater >>> 毛衣 >>> n.
+
+sweep >>> 打掃；清掃 >>> v.
+
+sweet >>> 甜的；糖果 >>> adj./n.
+
+swim >>> 游泳 >>> v./n.
+
+swing >>> 鞦韆；搖擺 >>> n./v.
+
+symbol >>> 象徵；符號 >>> n.
+
+system >>> 系統；制度 >>> n.
+
+table >>> 桌子；表格 >>> n.
+
+tail >>> 尾巴 >>> n.
+
+Taiwan >>> 台灣 >>> n.
+
+take >>> 拿；帶；花費 >>> v.
+
+talent >>> 天賦；才能 >>> n.
+
+talk >>> 說話；交談 >>> v./n.
+
+tall >>> 高的 >>> adj.
+
+tape >>> 膠帶；錄音帶 >>> n.
+
+target >>> 目標；靶子 >>> n.
+
+task >>> 任務；工作 >>> n.
+
+taste >>> 味道；品嚐 >>> n./v.
+
+taxi >>> 計程車 >>> n.
+
+tea >>> 茶 >>> n.
+
+teach >>> 教；教導 >>> v.
+
+teacher >>> 老師；教師 >>> n.
+
+team >>> 團隊；隊伍 >>> n.
+
+tear >>> 眼淚；撕破 >>> n./v.
+
+teenager >>> 青少年 >>> n.
+
+telephone >>> 電話 >>> n.
+
+television >>> 電視 >>> n.
+
+tell >>> 告訴；辨別 >>> v.
+
+temperature >>> 溫度；體溫 >>> n.
+
+temple >>> 寺廟；神殿 >>> n.
+
+ten >>> 十 >>> num.
+
+tennis >>> 網球 >>> n.
+
+tent >>> 帳篷 >>> n.
+
+tenth >>> 第十 >>> num.
+
+term >>> 學期；術語 >>> n.
+
+terrible >>> 可怕的；糟糕的 >>> adj.
+
+test >>> 測驗；考試 >>> n./v.
+
+textbook >>> 課本；教科書 >>> n.
+
+than >>> 比 >>> conj./prep.
+
+thank >>> 感謝 >>> v.
+
+that >>> 那個 >>> pron./adj./conj.
+
+the >>> 這；那（定冠詞） >>> art.
+
+theater >>> 戲院；劇場 >>> n.
+
+their >>> 他們的 >>> pron.
+
+theirs >>> 他們的（所有格代名詞） >>> pron.
+
+them >>> 他們（受格） >>> pron.
+
+themselves >>> 他們自己 >>> pron.
+
+then >>> 然後；當時 >>> adv.
+
+there >>> 那裡 >>> adv.
+
+therefore >>> 因此；所以 >>> adv.
+
+these >>> 這些 >>> pron./adj.
+
+they >>> 他們 >>> pron.
+
+thick >>> 厚的；濃的 >>> adj.
+
+thief >>> 小偷 >>> n.
+
+thin >>> 瘦的；薄的 >>> adj.
+
+thing >>> 東西；事情 >>> n.
+
+think >>> 想；認為 >>> v.
+
+third >>> 第三 >>> num.
+
+thirsty >>> 口渴的 >>> adj.
+
+thirteen >>> 十三 >>> num.
+
+thirty >>> 三十 >>> num.
+
+this >>> 這個 >>> pron./adj.
+
+those >>> 那些 >>> pron./adj.
+
+though >>> 雖然；儘管 >>> conj./adv.
+
+thought >>> 想法；思考 >>> n.
+
+thousand >>> 一千 >>> num.
+
+thread >>> 線；絲線 >>> n.
+
+three >>> 三 >>> num.
+
+throat >>> 喉嚨 >>> n.
+
+through >>> 穿過；透過 >>> prep./adv.
+
+throw >>> 丟；投擲 >>> v.
+
+thumb >>> 拇指 >>> n.
+
+thunder >>> 雷；打雷 >>> n./v.
+
+Thursday >>> 星期四 >>> n.
+
+thus >>> 因此；如此 >>> adv.
+
+ticket >>> 票；罰單 >>> n.
+
+tidy >>> 整潔的；整理 >>> adj./v.
+
+tie >>> 領帶；綁；平手 >>> n./v.
+
+tiger >>> 老虎 >>> n.
+
+tight >>> 緊的 >>> adj./adv.
+
+time >>> 時間；次數 >>> n.
+
+tiny >>> 極小的；微小的 >>> adj.
+
+tip >>> 尖端；小費；秘訣 >>> n.
+
+tired >>> 疲倦的；累的 >>> adj.
+
+title >>> 標題；頭銜 >>> n.
+
+to >>> 到；向；為了 >>> prep.
+
+toast >>> 吐司；乾杯 >>> n./v.
+
+today >>> 今天 >>> n./adv.
+
+toe >>> 腳趾 >>> n.
+
+together >>> 一起；共同 >>> adv.
+
+toilet >>> 馬桶；廁所 >>> n.
+
+tomato >>> 番茄 >>> n.
+
+tomorrow >>> 明天 >>> n./adv.
+
+tongue >>> 舌頭；語言 >>> n.
+
+tonight >>> 今晚 >>> n./adv.
+
+too >>> 也；太 >>> adv.
+
+tool >>> 工具 >>> n.
+
+tooth >>> 牙齒 >>> n.
+
+top >>> 頂端；最高的 >>> n./adj.
+
+topic >>> 主題；話題 >>> n.
+
+total >>> 總計；全部的 >>> n./adj.
+
+touch >>> 觸摸；感動 >>> v./n.
+
+tour >>> 觀光；旅行 >>> n./v.
+
+tourist >>> 觀光客；遊客 >>> n.
+
+toward >>> 朝向；向 >>> prep.
+
+towel >>> 毛巾 >>> n.
+
+tower >>> 塔 >>> n.
+
+town >>> 城鎮 >>> n.
+
+toy >>> 玩具 >>> n.
+
+trace >>> 追蹤；痕跡 >>> v./n.
+
+track >>> 軌道；足跡 >>> n.
+
+trade >>> 貿易；交換 >>> n./v.
+
+tradition >>> 傳統 >>> n.
+
+traditional >>> 傳統的 >>> adj.
+
+traffic >>> 交通 >>> n.
+
+train >>> 火車；訓練 >>> n./v.
+
+training >>> 訓練 >>> n.
+
+translate >>> 翻譯 >>> v.
+
+transportation >>> 交通運輸 >>> n.
+
+trash >>> 垃圾 >>> n.
+
+travel >>> 旅行 >>> v./n.
+
+treasure >>> 寶藏；珍愛 >>> n./v.
+
+treat >>> 對待；治療；款待 >>> v./n.
+
+tree >>> 樹 >>> n.
+
+trick >>> 詭計；惡作劇 >>> n./v.
+
+trip >>> 旅行 >>> n.
+
+trouble >>> 麻煩；困難 >>> n./v.
+
+truck >>> 卡車 >>> n.
+
+true >>> 真實的；正確的 >>> adj.
+
+trust >>> 信任；信賴 >>> v./n.
+
+truth >>> 真相；真理 >>> n.
+
+try >>> 嘗試；努力 >>> v./n.
+
+tub >>> 浴缸；盆 >>> n.
+
+Tuesday >>> 星期二 >>> n.
+
+tunnel >>> 隧道 >>> n.
+
+turkey >>> 火雞 >>> n.
+
+turn >>> 轉彎；輪流 >>> v./n.
+
+turtle >>> 烏龜 >>> n.
+
+twelve >>> 十二 >>> num.
+
+twenty >>> 二十 >>> num.
+
+twice >>> 兩次；兩倍 >>> adv.
+
+two >>> 二 >>> num.
+
+type >>> 類型；打字 >>> n./v.
+
+typhoon >>> 颱風 >>> n.
+
+ugly >>> 醜陋的 >>> adj.
+
+umbrella >>> 雨傘 >>> n.
+
+uncle >>> 叔叔；伯伯；舅舅 >>> n.
+
+under >>> 在…下面 >>> prep./adv.
+
+underline >>> 在…下方畫線 >>> v.
+
+understand >>> 了解；明白 >>> v.
+
+unhappy >>> 不快樂的 >>> adj.
+
+uniform >>> 制服 >>> n.
+
+unit >>> 單元；單位 >>> n.
+
+universe >>> 宇宙 >>> n.
+
+university >>> 大學 >>> n.
+
+until >>> 直到…為止 >>> prep./conj.
+
+up >>> 向上；在上面 >>> adv./prep.
+
+upon >>> 在…之上 >>> prep.
+
+upper >>> 上面的；較高的 >>> adj.
+
+upstairs >>> 在樓上；往樓上 >>> adv./adj.
+
+us >>> 我們（受格） >>> pron.
+
+use >>> 使用；用途 >>> v./n.
+
+useful >>> 有用的 >>> adj.
+
+user >>> 使用者 >>> n.
+
+usual >>> 通常的；平常的 >>> adj.
+
+usually >>> 通常；經常 >>> adv.
+
+vacation >>> 假期；休假 >>> n.
+
+valley >>> 山谷 >>> n.
+
+valuable >>> 有價值的；貴重的 >>> adj.
+
+value >>> 價值；重視 >>> n./v.
+
+vegetable >>> 蔬菜 >>> n.
+
+vest >>> 背心 >>> n.
+
+victory >>> 勝利 >>> n.
+
+video >>> 影片；錄影 >>> n.
+
+view >>> 風景；觀點 >>> n./v.
+
+village >>> 村莊 >>> n.
+
+violin >>> 小提琴 >>> n.
+
+visit >>> 拜訪；參觀 >>> v./n.
+
+visitor >>> 訪客；遊客 >>> n.
+
+vocabulary >>> 字彙；詞彙 >>> n.
+
+voice >>> 聲音（人聲） >>> n.
+
+volunteer >>> 志工；自願 >>> n./v.
+
+vote >>> 投票；選票 >>> v./n.
+
+waist >>> 腰部 >>> n.
+
+wait >>> 等待 >>> v.
+
+waiter >>> 男服務生 >>> n.
+
+waitress >>> 女服務生 >>> n.
+
+wake >>> 醒來；叫醒 >>> v.
+
+walk >>> 走路；散步 >>> v./n.
+
+wall >>> 牆壁 >>> n.
+
+wallet >>> 皮夾；錢包 >>> n.
+
+want >>> 想要 >>> v.
+
+war >>> 戰爭 >>> n.
+
+warm >>> 溫暖的；使暖和 >>> adj./v.
+
+warn >>> 警告 >>> v.
+
+wash >>> 洗；清洗 >>> v.
+
+waste >>> 浪費；廢棄物 >>> v./n.
+
+watch >>> 手錶；觀看 >>> n./v.
+
+water >>> 水；澆水 >>> n./v.
+
+watermelon >>> 西瓜 >>> n.
+
+wave >>> 波浪；揮手 >>> n./v.
+
+way >>> 方法；道路 >>> n.
+
+we >>> 我們 >>> pron.
+
+weak >>> 虛弱的；弱的 >>> adj.
+
+wealth >>> 財富 >>> n.
+
+wear >>> 穿著；戴著 >>> v.
+
+weather >>> 天氣 >>> n.
+
+wedding >>> 婚禮 >>> n.
+
+Wednesday >>> 星期三 >>> n.
+
+week >>> 星期；週 >>> n.
+
+weekend >>> 週末 >>> n.
+
+weigh >>> 稱重；重達 >>> v.
+
+weight >>> 重量；體重 >>> n.
+
+welcome >>> 歡迎；受歡迎的 >>> v./adj./int.
+
+well >>> 很好地；健康的；水井 >>> adv./adj./n.
+
+west >>> 西方；西方的 >>> n./adj./adv.
+
+wet >>> 潮濕的 >>> adj.
+
+whale >>> 鯨魚 >>> n.
+
+what >>> 什麼 >>> pron./adj.
+
+wheel >>> 輪子；方向盤 >>> n.
+
+when >>> 何時；當…時 >>> adv./conj.
+
+where >>> 哪裡 >>> adv./conj.
+
+whether >>> 是否 >>> conj.
+
+which >>> 哪一個 >>> pron./adj.
+
+while >>> 當…的時候；一會兒 >>> conj./n.
+
+white >>> 白色的；白色 >>> adj./n.
+
+who >>> 誰 >>> pron.
+
+whole >>> 全部的；整個 >>> adj./n.
+
+whose >>> 誰的 >>> pron./adj.
+
+why >>> 為什麼 >>> adv.
+
+wide >>> 寬廣的 >>> adj.
+
+wife >>> 妻子；太太 >>> n.
+
+wild >>> 野生的；狂野的 >>> adj.
+
+will >>> 將會；意志 >>> aux./n.
+
+win >>> 贏得；獲勝 >>> v.
+
+wind >>> 風；纏繞 >>> n./v.
+
+window >>> 窗戶 >>> n.
+
+windy >>> 多風的；風大的 >>> adj.
+
+wine >>> 葡萄酒；酒 >>> n.
+
+wing >>> 翅膀 >>> n.
+
+winner >>> 贏家；優勝者 >>> n.
+
+winter >>> 冬天 >>> n.
+
+wipe >>> 擦拭 >>> v.
+
+wire >>> 電線；金屬線 >>> n.
+
+wise >>> 有智慧的；明智的 >>> adj.
+
+wish >>> 希望；祝願 >>> v./n.
+
+with >>> 和…一起；用 >>> prep.
+
+within >>> 在…之內 >>> prep.
+
+without >>> 沒有 >>> prep.
+
+wolf >>> 狼 >>> n.
+
+woman >>> 女人；婦女 >>> n.
+
+wonder >>> 想知道；奇蹟 >>> v./n.
+
+wonderful >>> 美妙的；極好的 >>> adj.
+
+wood >>> 木頭；樹林 >>> n.
+
+word >>> 單字；話語 >>> n.
+
+work >>> 工作；運作 >>> v./n.
+
+workbook >>> 作業簿；練習本 >>> n.
+
+worker >>> 工人；工作者 >>> n.
+
+world >>> 世界 >>> n.
+
+worry >>> 擔心；煩惱 >>> v./n.
+
+worth >>> 值得的；價值 >>> adj./n.
+
+would >>> 將會（will過去式） >>> aux.
+
+wound >>> 傷口；使受傷 >>> n./v.
+
+write >>> 寫；寫作 >>> v.
+
+writer >>> 作家；作者 >>> n.
+
+wrong >>> 錯誤的 >>> adj.
+
+yard >>> 院子；碼 >>> n.
+
+yeah >>> 是的 >>> adv.
+
+year >>> 年；歲 >>> n.
+
+yellow >>> 黃色的；黃色 >>> adj./n.
+
+yes >>> 是；對 >>> adv.
+
+yesterday >>> 昨天 >>> n./adv.
+
+yet >>> 尚未；然而 >>> adv./conj.
+
+you >>> 你；你們 >>> pron.
+
+young >>> 年輕的 >>> adj.
+
+your >>> 你的；你們的 >>> pron.
+
+yours >>> 你的（所有格代名詞） >>> pron.
+
+yourself >>> 你自己 >>> pron.
+
+yourselves >>> 你們自己 >>> pron.
+
+youth >>> 青春；年輕人 >>> n.
+
+zebra >>> 斑馬 >>> n.
+
+zero >>> 零 >>> num./n.
+
+zone >>> 區域；地帶 >>> n.
+
+zoo >>> 動物園 >>> n.
