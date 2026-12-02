@@ -40,7 +40,7 @@
   .cloze-input { font-family: "Times New Roman", sans-serif; font-size: 26px; padding: 10px 16px; border: 2px solid #2563eb; border-radius: 8px; width: 100%; max-width: 380px; }
   .cloze-feedback { margin-top: 14px; font-size: 22px; font-weight: bold; }
 
-  /* 底部四顆選擇按鈕（已移除放棄按鈕） */
+  /* 底部四顆選擇按鈕 */
   .bottom-dock { background: #f3f4f6; border-top: 1px solid #d1d5db; padding: 8px 10px 4px 10px; }
   .key-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 6px; }
   .key-btn { height: 54px; font-size: 22px; font-family: "Times New Roman", serif; font-weight: bold; background: linear-gradient(to bottom, #ffffff, #e5e7eb); border: 1px solid #9ca3af; border-radius: 6px; cursor: pointer; color: #111827; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
@@ -141,7 +141,7 @@
   </div>
 
   <div class="main-stage">
-    <div class="credit-banner">感謝 NTUT SPELLER 開發者陳偉凱，本系統是以NTUT SPELLER系統為基礎進行開發。</div>
+    <div class="credit-banner">感謝 NTUT SPELLER 開發者陳偉凱，本系統為基於此基礎進行開發。</div>
     <div class="mode-tag" id="status-hint">請選擇任課教師、題庫、題型、年級班級座號與字母範圍後按「開始」</div>
     
     <!-- 四選一選擇題區 -->
@@ -211,6 +211,10 @@ document.addEventListener('DOMContentLoaded', function() {
   let currentTeacherAccount = "";
   let currentTeacherName = "";
 
+  const WRONG_STORAGE_KEY = 'vocab_quiz_wrong_history_v1';
+  const PROFILE_KEY = 'vocab_student_profile_v1';
+  const SIXTY_DAYS_MS = 60 * 24 * 60 * 60 * 1000; // 60天（約2個月）自動過期
+
   const teacherSelect = document.getElementById('teacher-select');
   const bankSelect = document.getElementById('bank-select');
   const quizTypeSelect = document.getElementById('quiz-type-select');
@@ -223,13 +227,84 @@ document.addEventListener('DOMContentLoaded', function() {
   const btnTeacher = document.getElementById('btn-teacher');
   const statusMsg = document.getElementById('status-msg');
 
+  // 自動記憶並還原學生上次選擇的「任課教師、年級、班級、座號」
+  function saveStudentProfile() {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        teacher: teacherSelect.value,
+        grade: document.getElementById('grade-select').value,
+        className: document.getElementById('class-select').value,
+        seat: document.getElementById('seat-select').value
+      }));
+    } catch (e) {}
+  }
+
+  function restoreStudentProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      if (saved.grade) document.getElementById('grade-select').value = saved.grade;
+      if (saved.className) document.getElementById('class-select').value = saved.className;
+      if (saved.seat) document.getElementById('seat-select').value = saved.seat;
+      if (saved.teacher && teacherSelect.querySelector('option[value="' + saved.teacher + '"]')) {
+        teacherSelect.value = saved.teacher;
+      }
+    } catch (e) {}
+  }
+
+  ['teacher-select', 'grade-select', 'class-select', 'seat-select'].forEach(function(id) {
+    document.getElementById(id).addEventListener('change', saveStudentProfile);
+  });
+
+  // 讀取並自動清除超過 60 天的舊錯題
+  function getSavedWrongHistory() {
+    try {
+      const raw = localStorage.getItem(WRONG_STORAGE_KEY);
+      if (!raw) return [];
+      const list = JSON.parse(raw);
+      const now = Date.now();
+      const validList = list.filter(function(item) {
+        return item.timestamp && (now - item.timestamp <= SIXTY_DAYS_MS);
+      });
+      if (validList.length !== list.length) {
+        localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(validList));
+      }
+      return validList;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // 將新錯題存入平板本地紀錄（重複錯的字會更新時間並排到最前面）
+  function saveWrongToHistory(q, userChoice) {
+    try {
+      const list = getSavedWrongHistory();
+      const bankName = bankSelect.options[bankSelect.selectedIndex].text.replace(/^★\s*/, '');
+      const dateStr = new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' });
+      const filtered = list.filter(function(item) { return item.word.toLowerCase() !== q.word.toLowerCase(); });
+      filtered.unshift({
+        word: q.word,
+        chosen: userChoice,
+        correct: q.meaning,
+        bank: bankName,
+        date: dateStr,
+        timestamp: Date.now()
+      });
+      localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(filtered));
+      updateWrongBadge();
+    } catch (e) {}
+  }
+
+  function updateWrongBadge() {
+    document.getElementById('wrong-count').textContent = getSavedWrongHistory().length;
+  }
+
   bankSelect.addEventListener('change', loadSelectedBank);
   rangeStart.addEventListener('change', function() { updateAvailableInfo(); });
   rangeEnd.addEventListener('change', function() { updateAvailableInfo(); });
   btnStart.addEventListener('click', startQuiz);
   btnStop.addEventListener('click', function() { stopQuiz(false); });
   btnSpeak.addEventListener('click', speakCurrentWord);
-  btnWrongList.addEventListener('click', function() { openResultModal('錯誤清單', false); });
+  btnWrongList.addEventListener('click', openPersistentWrongModal);
   btnTeacher.addEventListener('click', openTeacherAuthModal);
 
   for (let i = 0; i < 4; i++) {
@@ -249,7 +324,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // 載入教師名單與教師自建題庫
   function loadInitCloudData() {
     fetch(GAS_URL + '?action=getInitData&t=' + Date.now())
       .then(function(r) { return r.json(); })
@@ -262,10 +336,9 @@ document.addEventListener('DOMContentLoaded', function() {
               teacherSelect.add(new Option(t.name, t.account));
             });
           } else {
-            teacherSelect.add(new Option('尚未建立教師帳號', ''));
+            teacherSelect.add(new Option('尚未建立教師帳號（請點右側教師後台註冊）', ''));
           }
 
-          // 保留預設 3 個檔案題庫，並加入雲端自建題庫
           const currentVal = bankSelect.value;
           bankSelect.innerHTML = 
             '<option value="file:國中A1000.txt">國中A1000</option>' +
@@ -279,10 +352,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
           }
           if (currentVal) bankSelect.value = currentVal;
+          restoreStudentProfile();
         }
       })
       .catch(function() {
         teacherSelect.innerHTML = '<option value="">無法讀取教師名單</option>';
+        restoreStudentProfile();
       });
   }
 
@@ -385,6 +460,8 @@ document.addEventListener('DOMContentLoaded', function() {
       alert('題庫尚未載入或沒有單字！');
       return;
     }
+    saveStudentProfile();
+
     let sCode = rangeStart.value.charCodeAt(0);
     let eCode = rangeEnd.value.charCodeAt(0);
     if (sCode > eCode) { const tmp = sCode; sCode = eCode; eCode = tmp; }
@@ -407,7 +484,6 @@ document.addEventListener('DOMContentLoaded', function() {
     isRunning = true;
     elapsedSeconds = 0;
 
-    document.getElementById('wrong-count').textContent = '0';
     btnStart.disabled = true;
     btnStop.disabled = false;
     btnSpeak.disabled = false;
@@ -432,7 +508,6 @@ document.addEventListener('DOMContentLoaded', function() {
     renderQuestion();
   }
 
-  // 產生首尾字母提示（例如 interview -> i _ _ _ _ _ _ _ w）
   function buildClozeHint(word) {
     if (word.length <= 1) return '_';
     if (word.length === 2) return word[0] + ' _';
@@ -485,7 +560,6 @@ document.addEventListener('DOMContentLoaded', function() {
         listEl.appendChild(div);
       });
     } else {
-      // 克漏字拼字模式
       document.getElementById('cloze-meaning').textContent = q.meaning;
       document.getElementById('cloze-hint').textContent = buildClozeHint(q.word);
       const inp = document.getElementById('cloze-input');
@@ -544,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function recordWrong(q, userChoice) {
     wrongRecords.push({ word: q.word, chosen: userChoice, correct: q.meaning });
-    document.getElementById('wrong-count').textContent = wrongRecords.length;
+    saveWrongToHistory(q, userChoice);
   }
 
   function nextStep() {
@@ -565,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setPadDisabled(true);
     if (isFinished) {
       statusMsg.textContent = '測驗完成！正在上傳成績...';
-      openResultModal('測驗結算成績', true);
+      openResultModal('本次測驗結算成績', true);
     }
   }
 
@@ -589,6 +663,53 @@ document.addEventListener('DOMContentLoaded', function() {
     window.speechSynthesis.speak(u);
   }
 
+  // ==================== 60 天個人專屬錯題本（保留 2 個月自動清除） ====================
+  function openPersistentWrongModal() {
+    const history = getSavedWrongHistory();
+    document.getElementById('modal-title').textContent = '📋 個人累積錯題本（保留 60 天自動清除）';
+    let html = '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
+      '<span style="color:#475569;">目前共累積 <strong>' + history.length + '</strong> 個待複習單字（系統將於答錯滿 60 天後自動清除）</span>' +
+      (history.length > 0 ? '<button type="button" id="btn-clear-history" class="tool-btn danger" style="padding:4px 10px; font-size:13px;">🗑️ 清空全部錯題</button>' : '') +
+    '</div>';
+
+    if (history.length === 0) {
+      html += '<p style="color:#16a34a; font-weight:bold; padding:20px 0; text-align:center;">太棒了！目前沒有累積的錯誤單字！</p>';
+    } else {
+      html += '<table><thead><tr><th>日期</th><th>題庫</th><th>單字（點擊發音）</th><th>當時作答</th><th>正確中文</th></tr></thead><tbody>';
+      history.forEach(function(r) {
+        html += '<tr>' +
+          '<td style="white-space:nowrap;">' + (r.date || '') + '</td>' +
+          '<td>' + (r.bank || '') + '</td>' +
+          '<td><strong style="color:#1d4ed8; cursor:pointer;" onclick="window.speakWordText(\'' + r.word.replace(/'/g, "\\'") + '\')">🔊 ' + r.word + '</strong></td>' +
+          '<td style="color:#dc2626;">' + r.chosen + '</td>' +
+          '<td style="color:#16a34a;">' + r.correct + '</td>' +
+        '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    document.getElementById('modal-body').innerHTML = html;
+    document.getElementById('modal-backdrop').style.display = 'flex';
+
+    window.speakWordText = function(w) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(w);
+      u.lang = 'en-US'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    };
+
+    const btnClear = document.getElementById('btn-clear-history');
+    if (btnClear) {
+      btnClear.addEventListener('click', function() {
+        if (confirm('確定要清空所有累積的錯題紀錄嗎？')) {
+          localStorage.removeItem(WRONG_STORAGE_KEY);
+          updateWrongBadge();
+          openPersistentWrongModal();
+        }
+      });
+    }
+  }
+
   function openResultModal(title, shouldUpload) {
     document.getElementById('modal-title').textContent = title;
     const total = quizList.length || 1;
@@ -602,8 +723,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (wrongRecords.length === 0) {
-      html += '<p style="color:#16a34a;font-weight:bold;">太棒了！全部答對，沒有錯誤題目！</p>';
+      html += '<p style="color:#16a34a;font-weight:bold;">太棒了！本次全部答對，沒有錯誤題目！</p>';
     } else {
+      html += '<p style="color:#475569; font-size:13px;">（以下錯題已自動存入上方「📋 錯誤清單」，將為您保留 60 天以便複習）</p>';
       html += '<table><thead><tr><th>單字</th><th>你的作答</th><th>正確中文</th></tr></thead><tbody>';
       wrongRecords.forEach(function(r) {
         html += '<tr><td><strong>' + r.word + '</strong></td><td style="color:#dc2626;">' + r.chosen + '</td><td style="color:#16a34a;">' + r.correct + '</td></tr>';
@@ -827,7 +949,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<span>座號：</span>' +
           '<select id="filter-seat"><option value="ALL">全部</option></select>' +
           '<span>題庫：</span>' +
-          '<select id="filter-bank"><option value="ALL">全部</option><option value="國中A1000">國中A1000</option><option value="國中B1000">國中B1000</option><option value="國中B1200">國中B1200</option></select>' +
+          '<select id="filter-bank"><option value="ALL">全部</option><option value="國中A1000">國中A1000</option><option value="國中B1000">國中B1000</option><option value="國中1200單全">國中1200單全</option></select>' +
           '<button type="button" id="btn-delete-selected" class="tool-btn danger" style="margin-left:auto;">🗑️ 刪除勾選成績</button>' +
           '<button type="button" id="btn-export-csv" class="tool-btn">📥 匯出 CSV</button>' +
         '</div>' +
@@ -840,7 +962,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       '<!-- 分頁 2：教師新增自建題庫 -->' +
       '<div id="dpane-bank" style="display:none; max-width:640px;">' +
-        '<div class="form-field"><label>新題庫名稱（例如：七上第一次段考）</label><input type="text" id="new-bank-name" placeholder="輸入名稱（若與現有自建題庫同名則會覆蓋更新）"></div>' +
+        '<div class="form-field"><label>新題庫名稱（例如：八上第一課單字）</label><input type="text" id="new-bank-name" placeholder="輸入名稱（若與現有自建題庫同名則會覆蓋更新）"></div>' +
         '<div class="form-field"><label>單字內容（每行一題，格式：英文單字 >>> 中文意義 >>> 詞性）</label>' +
           '<textarea id="new-bank-content" rows="10" placeholder="範例：\napple >>> 蘋果 >>> noun\nbeautiful >>> 漂亮的 >>> adj.\nchallenge >>> 挑戰 >>> noun"></textarea>' +
         '</div>' +
@@ -857,13 +979,11 @@ document.addEventListener('DOMContentLoaded', function() {
         '<p id="pwd-change-msg" style="font-weight:bold; margin-top:10px;"></p>' +
       '</div>';
 
-    // 填入座號篩選 1~30 號與自建題庫篩選
     const fSeat = document.getElementById('filter-seat');
     for (let s = 1; s <= 30; s++) fSeat.add(new Option(s + '號', s + '號'));
     const fBank = document.getElementById('filter-bank');
     Object.keys(customBanksMap).forEach(function(bName) { fBank.add(new Option(bName, bName)); });
 
-    // 切換後台分頁
     const dtabs = ['scores', 'bank', 'pwd'];
     dtabs.forEach(function(t) {
       document.getElementById('dtab-' + t).addEventListener('click', function() {
@@ -1032,6 +1152,8 @@ document.addEventListener('DOMContentLoaded', function() {
     else if (key === 'D' || key === '4') triggerChoice(3);
   });
 
+  restoreStudentProfile();
+  updateWrongBadge();
   loadInitCloudData();
   loadSelectedBank();
 });
