@@ -326,7 +326,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function loadInitCloudData() {
     fetch(GAS_URL + '?action=getInitData&t=' + Date.now())
-      .then(function(r) { return r.json(); })
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then(function(res) {
         if (res.status === 'success') {
           teacherSelect.innerHTML = '';
@@ -353,10 +356,12 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           if (currentVal) bankSelect.value = currentVal;
           restoreStudentProfile();
+        } else {
+          teacherSelect.innerHTML = '<option value="">後端回應異常，請重新整理</option>';
         }
       })
       .catch(function() {
-        teacherSelect.innerHTML = '<option value="">無法讀取教師名單</option>';
+        teacherSelect.innerHTML = '<option value="">無法連線至教師資料庫（請重新整理）</option>';
         restoreStudentProfile();
       });
   }
@@ -649,7 +654,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
