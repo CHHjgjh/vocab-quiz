@@ -7,7 +7,6 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; height: 100%; font-family: "PMingLiU", "新細明體", "Microsoft JhengHei", sans-serif; background: #f0f0f0; overflow: hidden; }
-  
   .app-wrapper { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #ffffff; }
 
   /* 頂部工具列 */
@@ -23,7 +22,6 @@
   /* 中間白底藍字測驗主區 */
   .main-stage { flex: 1; padding: 24px 32px; overflow-y: auto; background: #ffffff; position: relative; }
   .mode-tag { font-size: 15px; color: #2563eb; margin-bottom: 14px; }
-  
   .question-title { font-family: "Times New Roman", "PMingLiU", serif; font-size: clamp(26px, 4vw, 38px); color: #00008b; margin-bottom: 16px; font-weight: bold; }
   .choice-label { font-size: clamp(20px, 3vw, 28px); color: #00008b; margin-bottom: 14px; }
   
@@ -57,19 +55,16 @@
 <body>
 
 <div class="app-wrapper">
-  <!-- 頂部工具列 -->
   <div class="toolbar">
-    <!-- 1. 預設題庫選擇 -->
     <div class="tool-group">
       <span>題庫：</span>
-      <select id="bank-select" onchange="loadSelectedBank()">
+      <select id="bank-select">
         <option value="國中A1000.txt">國中A1000</option>
         <option value="國中B1000.txt">國中B1000</option>
         <option value="國中B1200.txt">國中B1200</option>
       </select>
     </div>
 
-    <!-- 2. 年級、班級、座號 -->
     <div class="tool-group">
       <span>年級：</span>
       <select id="grade-select">
@@ -78,32 +73,64 @@
         <option value="三年級">三年級</option>
       </select>
       <span>班級：</span>
-      <select id="class-select"></select>
+      <select id="class-select">
+        <option value="1班">1 班</option>
+        <option value="2班">2 班</option>
+        <option value="3班">3 班</option>
+        <option value="4班">4 班</option>
+        <option value="5班">5 班</option>
+        <option value="6班" selected>6 班</option>
+        <option value="7班">7 班</option>
+        <option value="8班">8 班</option>
+        <option value="9班">9 班</option>
+        <option value="10班">10 班</option>
+        <option value="11班">11 班</option>
+        <option value="12班">12 班</option>
+      </select>
       <span>座號：</span>
-      <select id="seat-select"></select>
+      <select id="seat-select">
+        <option value="1號">1 號</option><option value="2號">2 號</option><option value="3號">3 號</option><option value="4號">4 號</option><option value="5號">5 號</option>
+        <option value="6號">6 號</option><option value="7號">7 號</option><option value="8號">8 號</option><option value="9號">9 號</option><option value="10號">10 號</option>
+        <option value="11號">11 號</option><option value="12號">12 號</option><option value="13號">13 號</option><option value="14號">14 號</option><option value="15號">15 號</option>
+        <option value="16號">16 號</option><option value="17號">17 號</option><option value="18號">18 號</option><option value="19號">19 號</option><option value="20號">20 號</option>
+        <option value="21號">21 號</option><option value="22號">22 號</option><option value="23號">23 號</option><option value="24號">24 號</option><option value="25號">25 號</option>
+        <option value="26號">26 號</option><option value="27號">27 號</option><option value="28號">28 號</option><option value="29號">29 號</option><option value="30號">30 號</option>
+        <option value="31號">31 號</option><option value="32號">32 號</option><option value="33號">33 號</option><option value="34號">34 號</option><option value="35號">35 號</option>
+        <option value="36號">36 號</option><option value="37號">37 號</option><option value="38號">38 號</option><option value="39號">39 號</option><option value="40號">40 號</option>
+      </select>
     </div>
 
-    <!-- 3. A~Z 範圍與題數 -->
     <div class="tool-group">
       <span>範圍從</span>
-      <select id="range-start" onchange="updateAvailableInfo()"></select>
+      <select id="range-start">
+        <option value="A" selected>A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+        <option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+        <option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="O">O</option>
+        <option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option>
+        <option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option>
+        <option value="Z">Z</option>
+      </select>
       <span>至</span>
-      <select id="range-end" onchange="updateAvailableInfo()"></select>
+      <select id="range-end">
+        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+        <option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+        <option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="O">O</option>
+        <option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option>
+        <option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option>
+        <option value="Z" selected>Z</option>
+      </select>
       <span>題數</span>
       <input type="number" id="question-count" value="20" min="1" max="500" style="width:66px;">
     </div>
 
-    <!-- 4. 操作按鈕 -->
-    <button id="btn-start" class="tool-btn start" onclick="startQuiz()">▶️ 開始</button>
-    <button id="btn-stop" class="tool-btn stop" onclick="stopQuiz(false)" disabled>⏹️ 結束</button>
-    <button id="btn-speak" class="tool-btn" onclick="speakCurrentWord()" disabled>🔊 發音</button>
-    <button id="btn-wrong-list" class="tool-btn" onclick="openModal('錯誤清單')">📋 錯誤清單 (<span id="wrong-count">0</span>)</button>
+    <button type="button" id="btn-start" class="tool-btn start">▶️ 開始</button>
+    <button type="button" id="btn-stop" class="tool-btn stop" disabled>⏹️ 結束</button>
+    <button type="button" id="btn-speak" class="tool-btn" disabled>🔊 發音</button>
+    <button type="button" id="btn-wrong-list" class="tool-btn">📋 錯誤清單 (<span id="wrong-count">0</span>)</button>
   </div>
 
-  <!-- 中間白底藍字主畫面 -->
   <div class="main-stage">
     <div class="mode-tag" id="status-hint">選擇題（請選擇題庫、年級班級座號與字母範圍後按「開始」）</div>
-    
     <div id="quiz-content" style="display:none;">
       <div class="question-title">題目： <span id="q-word">interview</span></div>
       <div class="choice-label">選擇：</div>
@@ -111,28 +138,361 @@
     </div>
   </div>
 
-  <!-- 底部觸控按鈕與狀態列 -->
   <div class="bottom-dock">
     <div class="key-row">
-      <button class="key-btn" id="pad-0" onclick="triggerChoice(0)" disabled>A</button>
-      <button class="key-btn" id="pad-1" onclick="triggerChoice(1)" disabled>B</button>
-      <button class="key-btn" id="pad-2" onclick="triggerChoice(2)" disabled>C</button>
-      <button class="key-btn" id="pad-3" onclick="triggerChoice(3)" disabled>D</button>
-      <button class="key-btn skip" id="pad-skip" onclick="triggerSkip()" disabled>放棄</button>
+      <button type="button" class="key-btn" id="pad-0" disabled>A</button>
+      <button type="button" class="key-btn" id="pad-1" disabled>B</button>
+      <button type="button" class="key-btn" id="pad-2" disabled>C</button>
+      <button type="button" class="key-btn" id="pad-3" disabled>D</button>
+      <button type="button" class="key-btn skip" id="pad-skip" disabled>放棄</button>
     </div>
     <div class="status-bar">
       <div id="status-progress">題數：0 / 0 時間：00:00</div>
-      <div id="status-msg">準備載入題庫...</div>
+      <div id="status-msg">正在連接題庫...</div>
     </div>
   </div>
 </div>
 
-<!-- 錯題清單與結算視窗 -->
-<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal-box" id="modal-box">
     <div class="modal-header">
       <span id="modal-title">測驗結果</span>
-      <button onclick="document.getElementById('modal-backdrop').style.display='none'" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+      <button type="button" id="modal-close" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <div class="modal-body" id="modal-body"></div>
   </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  let allWords = [];
+  let wordsByLetter = {};
+  let quizList = [];
+  let currentIndex = 0;
+  let currentOptions = [];
+  let correctCount = 0;
+  let wrongRecords = [];
+  let isRunning = false;
+  let isLocked = false;
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+
+  const bankSelect = document.getElementById('bank-select');
+  const rangeStart = document.getElementById('range-start');
+  const rangeEnd = document.getElementById('range-end');
+  const btnStart = document.getElementById('btn-start');
+  const btnStop = document.getElementById('btn-stop');
+  const btnSpeak = document.getElementById('btn-speak');
+  const btnWrongList = document.getElementById('btn-wrong-list');
+  const statusMsg = document.getElementById('status-msg');
+
+  // 綁定事件
+  bankSelect.addEventListener('change', loadSelectedBank);
+  rangeStart.addEventListener('change', function() { updateAvailableInfo(); });
+  rangeEnd.addEventListener('change', function() { updateAvailableInfo(); });
+  btnStart.addEventListener('click', startQuiz);
+  btnStop.addEventListener('click', function() { stopQuiz(false); });
+  btnSpeak.addEventListener('click', speakCurrentWord);
+  btnWrongList.addEventListener('click', function() { openModal('錯誤清單'); });
+
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('pad-' + i).addEventListener('click', function() { triggerChoice(i); });
+  }
+  document.getElementById('pad-skip').addEventListener('click', triggerSkip);
+
+  document.getElementById('modal-close').addEventListener('click', function() {
+    document.getElementById('modal-backdrop').style.display = 'none';
+  });
+  document.getElementById('modal-backdrop').addEventListener('click', function(e) {
+    if (e.target.id === 'modal-backdrop') {
+      document.getElementById('modal-backdrop').style.display = 'none';
+    }
+  });
+
+  function loadSelectedBank() {
+    if (isRunning) stopQuiz(false);
+    const fileName = bankSelect.value;
+    const bankName = bankSelect.options[bankSelect.selectedIndex].text;
+    statusMsg.textContent = '正在載入「' + bankName + '」...';
+
+    fetch(encodeURI(fileName) + '?v=' + Date.now())
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(text) {
+        parseTxt(text);
+        updateAvailableInfo(bankName);
+      })
+      .catch(function(err) {
+        allWords = [];
+        wordsByLetter = {};
+        statusMsg.textContent = '⚠️ 找不到 ' + fileName + '（請確認該 .txt 檔已上傳至 GitHub 同一層目錄）';
+      });
+  }
+
+  function parseTxt(text) {
+    allWords = [];
+    wordsByLetter = {};
+    const lines = text.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const clean = lines[i].trim();
+      if (!clean) continue;
+
+      let word = '';
+      let meaning = '';
+
+      if (clean.indexOf('>>>') !== -1) {
+        const parts = clean.split('>>>').map(function(s) { return s.trim(); });
+        word = parts[0];
+        if (parts.length >= 3 && parts[2]) {
+          meaning = '[' + parts[2] + '] ' + parts[1];
+        } else if (parts.length >= 2) {
+          meaning = parts[1];
+        }
+      } else if (clean.indexOf('|') !== -1) {
+        const parts = clean.split('|').map(function(s) { return s.trim(); });
+        word = parts[0];
+        meaning = parts.slice(1).join(' ');
+      }
+
+      if (word && meaning) {
+        const first = word.charAt(0).toUpperCase();
+        if (first >= 'A' && first <= 'Z') {
+          const item = { word: word, meaning: meaning, first: first };
+          allWords.push(item);
+          if (!wordsByLetter[first]) wordsByLetter[first] = [];
+          wordsByLetter[first].push(item);
+        }
+      }
+    }
+  }
+
+  function updateAvailableInfo(bankLabel) {
+    const name = bankLabel || bankSelect.options[bankSelect.selectedIndex].text;
+    let sCode = rangeStart.value.charCodeAt(0);
+    let eCode = rangeEnd.value.charCodeAt(0);
+    if (sCode > eCode) { const tmp = sCode; sCode = eCode; eCode = tmp; }
+
+    let rangeCount = 0;
+    for (let c = sCode; c <= eCode; c++) {
+      const ch = String.fromCharCode(c);
+      if (wordsByLetter[ch]) rangeCount += wordsByLetter[ch].length;
+    }
+    statusMsg.textContent = '題庫【' + name + '】總字數 ' + allWords.length + '，目前範圍符合 ' + rangeCount + ' 題';
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function getStudentLabel() {
+    return document.getElementById('grade-select').value + ' ' +
+           document.getElementById('class-select').value + ' ' +
+           document.getElementById('seat-select').value;
+  }
+
+  function startQuiz() {
+    if (allWords.length === 0) {
+      alert('題庫尚未載入！請確認 GitHub 上是否有「' + bankSelect.value + '」這個檔案，並稍候 1 分鐘重新整理。');
+      return;
+    }
+    let sCode = rangeStart.value.charCodeAt(0);
+    let eCode = rangeEnd.value.charCodeAt(0);
+    if (sCode > eCode) { const tmp = sCode; sCode = eCode; eCode = tmp; }
+
+    let pool = [];
+    for (let c = sCode; c <= eCode; c++) {
+      const ch = String.fromCharCode(c);
+      if (wordsByLetter[ch]) pool = pool.concat(wordsByLetter[ch]);
+    }
+    if (pool.length === 0) {
+      alert('所選字母範圍內沒有單字，請調整範圍！');
+      return;
+    }
+
+    const count = Math.max(1, parseInt(document.getElementById('question-count').value, 10) || 20);
+    quizList = shuffle(pool.slice()).slice(0, count);
+    currentIndex = 0;
+    correctCount = 0;
+    wrongRecords = [];
+    isRunning = true;
+    elapsedSeconds = 0;
+
+    document.getElementById('wrong-count').textContent = '0';
+    btnStart.disabled = true;
+    btnStop.disabled = false;
+    btnSpeak.disabled = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    setPadDisabled(false);
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(function() {
+      elapsedSeconds++;
+      updateStatusBar();
+    }, 1000);
+
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    isLocked = false;
+    const q = quizList[currentIndex];
+    const bankName = bankSelect.options[bankSelect.selectedIndex].text;
+    
+    document.getElementById('q-word').textContent = q.word;
+    document.getElementById('status-hint').textContent = '選擇題｜題庫：' + bankName + '｜' + getStudentLabel();
+    updateStatusBar();
+    speakCurrentWord();
+
+    let sameLetter = (wordsByLetter[q.first] || []).filter(function(item) { return item.meaning !== q.meaning; });
+    shuffle(sameLetter);
+    let distractors = sameLetter.slice(0, 3).map(function(item) { return item.meaning; });
+
+    if (distractors.length < 3) {
+      let others = allWords.filter(function(item) {
+        return item.meaning !== q.meaning && distractors.indexOf(item.meaning) === -1;
+      });
+      shuffle(others);
+      distractors = distractors.concat(others.slice(0, 3 - distractors.length).map(function(item) { return item.meaning; }));
+    }
+
+    currentOptions = shuffle([
+      { text: q.meaning, isCorrect: true }
+    ].concat(distractors.map(function(t) { return { text: t, isCorrect: false }; })));
+
+    const letters = ['(A)', '(B)', '(C)', '(D)'];
+    const listEl = document.getElementById('option-list');
+    listEl.innerHTML = '';
+
+    currentOptions.forEach(function(opt, idx) {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      div.id = 'opt-' + idx;
+      div.textContent = letters[idx] + ' ' + opt.text;
+      div.addEventListener('click', function() { triggerChoice(idx); });
+      listEl.appendChild(div);
+    });
+  }
+
+  function triggerChoice(idx) {
+    if (!isRunning || isLocked || !currentOptions[idx]) return;
+    isLocked = true;
+    const chosen = currentOptions[idx];
+    const q = quizList[currentIndex];
+
+    if (chosen.isCorrect) {
+      document.getElementById('opt-' + idx).classList.add('correct');
+      correctCount++;
+      statusMsg.textContent = '⭕ 答對！';
+    } else {
+      document.getElementById('opt-' + idx).classList.add('wrong');
+      recordWrong(q, chosen.text);
+      currentOptions.forEach(function(o, i) {
+        if (o.isCorrect) document.getElementById('opt-' + i).classList.add('correct');
+      });
+      statusMsg.textContent = '❌ 答錯！正確答案：' + q.meaning;
+    }
+    setTimeout(nextStep, 850);
+  }
+
+  function triggerSkip() {
+    if (!isRunning || isLocked) return;
+    isLocked = true;
+    const q = quizList[currentIndex];
+    recordWrong(q, '（放棄）');
+    currentOptions.forEach(function(o, i) {
+      if (o.isCorrect) document.getElementById('opt-' + i).classList.add('correct');
+    });
+    statusMsg.textContent = '⏭️ 已放棄，正確答案：' + q.meaning;
+    setTimeout(nextStep, 850);
+  }
+
+  function recordWrong(q, userChoice) {
+    wrongRecords.push({ word: q.word, chosen: userChoice, correct: q.meaning });
+    document.getElementById('wrong-count').textContent = wrongRecords.length;
+  }
+
+  function nextStep() {
+    currentIndex++;
+    if (currentIndex < quizList.length) {
+      renderQuestion();
+    } else {
+      stopQuiz(true);
+    }
+  }
+
+  function stopQuiz(isFinished) {
+    isRunning = false;
+    clearInterval(timerInterval);
+    btnStart.disabled = false;
+    btnStop.disabled = true;
+    btnSpeak.disabled = true;
+    setPadDisabled(true);
+    if (isFinished) {
+      statusMsg.textContent = '測驗完成！';
+      openModal('測驗結算成績');
+    }
+  }
+
+  function setPadDisabled(disabled) {
+    for (let i = 0; i < 4; i++) document.getElementById('pad-' + i).disabled = disabled;
+    document.getElementById('pad-skip').disabled = disabled;
+  }
+
+  function updateStatusBar() {
+    const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60).padStart(2, '0');
+    const displayIdx = Math.min(currentIndex + 1, quizList.length);
+    document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
+  }
+
+  function speakCurrentWord() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(document.getElementById('q-word').textContent);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  function openModal(title) {
+    document.getElementById('modal-title').textContent = title;
+    const total = quizList.length || 1;
+    const score = Math.round((correctCount / total) * 100);
+
+    let html = '<p><strong>學生：</strong>' + getStudentLabel() + ' | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>';
+    
+    if (wrongRecords.length === 0) {
+      html += '<p style="color:#16a34a;font-weight:bold;">目前沒有錯誤題目！</p>';
+    } else {
+      html += '<table><thead><tr><th>單字</th><th>你的選擇</th><th>正確中文</th></tr></thead><tbody>';
+      wrongRecords.forEach(function(r) {
+        html += '<tr><td><strong>' + r.word + '</strong></td><td style="color:#dc2626;">' + r.chosen + '</td><td style="color:#16a34a;">' + r.correct + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    }
+    document.getElementById('modal-body').innerHTML = html;
+    document.getElementById('modal-backdrop').style.display = 'flex';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (!isRunning || isLocked) return;
+    const key = e.key.toUpperCase();
+    if (key === 'A' || key === '1') triggerChoice(0);
+    else if (key === 'B' || key === '2') triggerChoice(1);
+    else if (key === 'C' || key === '3') triggerChoice(2);
+    else if (key === 'D' || key === '4') triggerChoice(3);
+    else if (e.code === 'Space') { e.preventDefault(); triggerSkip(); }
+  });
+
+  // 啟動時自動載入第一個題庫
+  loadSelectedBank();
+});
+</script>
+</body>
+</html>
