@@ -77,9 +77,9 @@
     <div class="tool-group">
       <span>題庫：</span>
       <select id="bank-select">
+        <option value="file:國中1200單全.txt" selected>國中1200單全</option>
         <option value="file:國中A1000.txt">國中A1000</option>
         <option value="file:國中B1000.txt">國中B1000</option>
-        <option value="file:國中1200單全.txt">國中1200單全</option>
       </select>
       <span>題型：</span>
       <select id="quiz-type-select">
@@ -341,9 +341,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
           const currentVal = bankSelect.value;
           bankSelect.innerHTML = 
+            '<option value="file:國中1200單全.txt">國中1200單全</option>' +
             '<option value="file:國中A1000.txt">國中A1000</option>' +
-            '<option value="file:國中B1000.txt">國中B1000</option>' +
-            '<option value="file:國中1200單全.txt">國中1200單全</option>';
+            '<option value="file:國中B1000.txt">國中B1000</option>';
           customBanksMap = {};
           if (res.customBanks && res.customBanks.length > 0) {
             res.customBanks.forEach(function(b) {
@@ -649,7 +649,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
@@ -949,7 +949,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<span>座號：</span>' +
           '<select id="filter-seat"><option value="ALL">全部</option></select>' +
           '<span>題庫：</span>' +
-          '<select id="filter-bank"><option value="ALL">全部</option><option value="國中A1000">國中A1000</option><option value="國中B1000">國中B1000</option><option value="國中1200單全">國中1200單全</option></select>' +
+          '<select id="filter-bank"><option value="ALL">全部</option><option value="國中1200單全">國中1200單全</option><option value="國中A1000">國中A1000</option><option value="國中B1000">國中B1000</option></select>' +
           '<button type="button" id="btn-delete-selected" class="tool-btn danger" style="margin-left:auto;">🗑️ 刪除勾選成績</button>' +
           '<button type="button" id="btn-export-csv" class="tool-btn">📥 匯出 CSV</button>' +
         '</div>' +
