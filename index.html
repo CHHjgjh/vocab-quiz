@@ -79,7 +79,7 @@
       <select id="bank-select">
         <option value="file:國中A1000.txt">國中A1000</option>
         <option value="file:國中B1000.txt">國中B1000</option>
-        <option value="file:國中B1200.txt">國中B1200</option>
+        <option value="file:國中B1200.txt">國中1200單全</option>
       </select>
       <span>題型：</span>
       <select id="quiz-type-select">
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
           bankSelect.innerHTML = 
             '<option value="file:國中A1000.txt">國中A1000</option>' +
             '<option value="file:國中B1000.txt">國中B1000</option>' +
-            '<option value="file:國中B1200.txt">國中B1200</option>';
+            '<option value="file:國中B1200.txt">國中1200單全</option>';
           customBanksMap = {};
           if (res.customBanks && res.customBanks.length > 0) {
             res.customBanks.forEach(function(b) {
