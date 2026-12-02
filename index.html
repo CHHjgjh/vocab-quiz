@@ -462,7 +462,11 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   function loadInitCloudData() {
-    fetch(GAS_URL + '?action=getInitData&t=' + Date.now())
+    fetch(GAS_URL + '?action=getInitData&t=' + Date.now(), {
+      method: 'GET',
+      redirect: 'follow',
+      cache: 'no-store'
+    })
       .then(function(r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -494,7 +498,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       })
       .catch(function() {
-        teacherSelect.innerHTML = '<option value="">無法連線至教師資料庫（請重新整理）</option>';
+        teacherSelect.innerHTML = '<option value="">無法連線至教師資料庫（請確認 GAS 權限為「所有人」）</option>';
         restoreStudentProfile();
       });
   }
@@ -929,7 +933,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
