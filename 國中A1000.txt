@@ -1,0 +1,1099 @@
+﻿a                    >>> 一個                                    
+a few                >>> 一些                                    
+a lot                >>> 很多                                    
+a little             >>> 一點                                    
+able                 >>> 能夠的                                   >>> adj.
+about                >>> 關於                                     >>> prep.
+above                >>> 之上                                     >>> adv. prep.
+afraid               >>> 害怕的                                   >>> adj.
+after                >>> 在...之後                                >>> prep. conj.
+afternoon            >>> 下午                                     >>> noun
+again                >>> 再一次                                   >>> adv.
+age                  >>> 年齡                                     >>> noun
+ago                  >>> 以前                                     >>> adv.
+agree                >>> 同意                                     >>> verb
+air                  >>> 空氣                                     >>> noun
+airplane             >>> 飛機                                     >>> noun
+airport              >>> 飛機場                                   >>> noun
+all                  >>> 全部                                     >>> adj. pron. noun adv.
+almost               >>> 幾乎                                     >>> adv.
+along                >>> 沿著                                     >>> adv.
+already              >>> 已經                                     >>> adv.
+also                 >>> 也                                       >>> adv.
+although             >>> 雖然                                     >>> conj.
+always               >>> 總是                                     >>> adv.
+am                   >>> 是                                       >>> verb
+a.m.                 >>> 上午                                    
+America              >>> 美國                                     >>> noun
+American             >>> 美國人                                   >>> noun
+an                   >>> 一個                                    
+and                  >>> 和                                       >>> conj.
+angry                >>> 生氣                                     >>> adj.
+animal               >>> 動物                                     >>> noun
+another              >>> 另一個                                   >>> adj.
+answer               >>> 回答                                     >>> noun verb
+any                  >>> 任何                                     >>> adj.
+anybody              >>> 任何人                                   >>> noun
+anyone               >>> 任何人                                   >>> noun
+anything             >>> 任何事物                                 >>> noun
+apartment            >>> 公寓                                     >>> noun
+appear               >>> 出現                                     >>> verb
+apple                >>> 蘋果                                     >>> noun
+April                >>> 四月                                     >>> noun
+are                  >>> 是                                       >>> verb
+arm                  >>> 手臂                                     >>> noun
+around               >>> 環繞，圍繞                               >>> prep. adv.
+arrive               >>> 到達                                     >>> verb
+art                  >>> 藝術                                     >>> noun
+arts                 >>> 藝術形式(複數)                           >>> noun
+as                   >>> 如同，像...                              >>> adv. prep. conj.
+ask                  >>> 問，請求                                 >>> verb
+at                   >>> 在                                       >>> prep.
+August               >>> 八月                                     >>> noun
+aunt                 >>> 阿姨                                     >>> noun
+autumn               >>> 秋天(季)                                 >>> noun
+away                 >>> 在遠處，離...多遠                        >>> adv.
+axe                  >>> 斧頭                                     >>> noun
+babies               >>> 嬰兒(複數)                               >>> noun
+baby                 >>> 嬰兒                                     >>> noun
+back                 >>> 背部，後面的                             >>> noun adj.
+bad                  >>> 壞的，不好的                             >>> adj.
+bag                  >>> 袋子，包包                               >>> noun
+bakery               >>> 麵包店                                   >>> noun
+ball                 >>> 球                                       >>> noun
+banana               >>> 香蕉                                     >>> noun
+band                 >>> 樂團                                     >>> noun
+bank                 >>> 銀行                                     >>> noun
+baseball             >>> 棒球                                     >>> noun
+basket               >>> 籃子                                     >>> noun
+basketball           >>> 籃球                                     >>> noun
+bath                 >>> 洗澡                                     >>> noun
+bathroom             >>> 浴室                                     >>> noun
+be                   >>> 是                                       >>> verb
+beach                >>> 海灘 ，沙灘                              >>> noun
+bear                 >>> 熊(名)，忍受(動)                         >>> noun verb
+beautiful            >>> 漂亮的                                   >>> adj.
+because              >>> 因為                                     >>> prep.
+become               >>> 變成                                     >>> verb
+bed                  >>> 床                                       >>> noun
+bedroom              >>> 臥室，臥房                               >>> noun
+bee                  >>> 蜜蜂                                     >>> noun
+beef                 >>> 牛肉                                     >>> noun
+been                 >>> 是                                       >>> verb
+before               >>> 在…之前                                 >>> adv. conj. prep.
+begin                >>> 開始                                     >>> verb
+behind               >>> 在…後面                                 >>> prep. adv.
+believe              >>> 相信                                     >>> verb
+bell                 >>> 鐘；鈴                                   >>> noun
+belong               >>> 屬於                                     >>> verb
+below                >>> 在…的下面                               >>> prep. adv.
+belt                 >>> 皮帶                                     >>> noun
+beside               >>> 在…旁邊                                 >>> prep.
+between              >>> 在…之間                                 >>> adv. prep.
+bicycle              >>> 腳踏車                                   >>> noun
+bike                 >>> 腳踏車                                   >>> noun
+big                  >>> 大的                                     >>> adj.
+bird                 >>> 鳥                                       >>> noun
+birthday             >>> 生日                                     >>> noun
+bite                 >>> 咬，叮                                   >>> verb
+black                >>> 黑色/黑色的                              >>> noun adj.
+blackboard           >>> 黑板                                     >>> noun
+blind                >>> 盲的，瞎的                               >>> adj.
+block                >>> 整塊的、街區的(名)，封閉(動)             >>> noun verb
+blow                 >>> 吹                                       >>> verb
+blue                 >>> 藍色/藍色的                              >>> noun adj.
+boat                 >>> 船                                       >>> noun
+bodies               >>> 身體(複數)                               >>> noun
+body                 >>> 身體                                     >>> noun
+book                 >>> 書                                       >>> noun
+bookstore            >>> 書店                                     >>> noun
+bored                >>> 感到無聊的；厭煩的                       >>> adj.
+boring               >>> 無聊的                                   >>> adj.
+born                 >>> 出生的                                   >>> adj.
+borrow               >>> 借入                                     >>> verb
+boss                 >>> 老闆                                     >>> noun
+both                 >>> 兩個的，兩者，雙方                       >>> adv. pron. adj.
+bottle               >>> 瓶                                       >>> noun
+bottom               >>> 底部，末端                               >>> noun
+bowl                 >>> 碗                                       >>> noun
+box                  >>> 盒子；箱子                               >>> noun
+boxes                >>> 盒子；箱子(複數)                         >>> noun
+boy                  >>> 男孩                                     >>> noun
+brand                >>> 品牌                                     >>> noun
+bread                >>> 麵包                                     >>> noun
+break                >>> 打破，弄壞                               >>> verb
+breakfast            >>> 早餐                                     >>> noun
+breakfasts           >>> 早餐(複數)                               >>> noun
+bridge               >>> 橋梁                                     >>> noun
+bright               >>> 明亮的                                   >>> adj.
+bring                >>> 帶來                                     >>> verb
+brother              >>> 兄弟                                     >>> noun
+brown                >>> 棕色，褐色(的)                           >>> noun adj.
+brush                >>> 刷(動)，刷子(名)                         >>> noun verb
+build                >>> 建造，蓋                                 >>> verb
+burn                 >>> 燃燒                                     >>> verb
+bus                  >>> 公車(巴士)                               >>> noun
+buses                >>> 公車(巴士)(複數)                         >>> noun
+business             >>> 生意                                     >>> noun
+businessman          >>> 生意人，商人                             >>> noun
+businessmen          >>> 生意人，商人(複數)                       >>> noun
+busy                 >>> 忙碌的                                   >>> adj.
+but                  >>> 但是                                     >>> conj.
+butter               >>> 奶油                                     >>> noun
+buy                  >>> 買                                       >>> verb
+by                   >>> 用…/藉/搭乘/經過                        >>> prep.
+bye-bye              >>> 再見                                    
+cake                 >>> 蛋糕                                     >>> noun
+call                 >>> 叫，喊；打電話                           >>> verb noun
+camera               >>> 照相機；攝影機                           >>> noun
+camp                 >>> 露營；據守                               >>> noun verb
+can                  >>> 可以，能                                 >>> v.aux
+could                >>> 可以，能                                 >>> v.aux
+candy                >>> 糖果                                     >>> noun
+cap                  >>> 帽子                                     >>> noun
+car                  >>> 車；汽車                                 >>> noun
+card                 >>> 卡片                                     >>> noun
+care                 >>> 照顧                                     >>> noun verb
+careful              >>> 小心的，謹慎的                           >>> adj.
+carry                >>> 提，拿，攜帶                             >>> verb
+case                 >>> 盒子，箱子                               >>> noun
+cat                  >>> 貓                                       >>> noun
+catch                >>> 抓，捉                                   >>> verb noun
+celebrate            >>> 慶祝                                     >>> verb
+cellphone            >>> 手機                                     >>> noun
+cent                 >>> 分(錢幣)                                 >>> noun
+center               >>> 中心區，中央                             >>> noun
+chair                >>> 椅子                                     >>> noun
+chalk                >>> 粉筆                                     >>> noun
+chance               >>> 機會                                     >>> noun
+change               >>> 改變／零錢                               >>> verb noun
+cheap                >>> 便宜的                                   >>> adj.
+cheat                >>> 作弊，欺騙                               >>> verb
+check                >>> 檢查(動)，支票(名)                       >>> verb noun
+cheer                >>> 喝采，歡呼                               >>> verb noun
+Cheers               >>> 乾杯                                    
+cheese               >>> 起司，乳酪                               >>> noun
+chicken              >>> 雞                                       >>> noun
+child                >>> 小孩                                     >>> noun
+China                >>> 中國，瓷器                               >>> noun
+Chinese              >>> 中國人，中文                             >>> noun
+chocolate            >>> 巧克力                                   >>> noun
+chopsticks           >>> 筷子(複數)                               >>> noun
+Christmas            >>> 聖誕節                                   >>> noun
+church               >>> 教堂                                     >>> noun
+circle               >>> 圓圈                                     >>> noun
+city                 >>> 城市                                     >>> noun
+class                >>> 班級／級別／課堂                         >>> noun
+classmate            >>> 同班同學                                 >>> noun
+classroom            >>> 教室                                     >>> noun
+clean                >>> 乾淨的(形)，清理(動)                     >>> verb adj.
+clear                >>> 清楚的／晴朗的                           >>> adj.
+climb                >>> 爬，攀爬                                 >>> verb
+clock                >>> 時鐘                                     >>> noun
+close                >>> 關閉                                     >>> verb
+clothes              >>> 衣服                                     >>> noun
+cloudy               >>> 多雲的                                   >>> adj.
+club                 >>> 社團／俱樂部                             >>> noun
+coat                 >>> 外套                                     >>> noun
+coffee               >>> 咖啡                                     >>> noun
+coffees              >>> 咖啡(複數)                               >>> noun
+Coke                 >>> 可樂                                     >>> noun
+cold                 >>> 冷的                                     >>> adj.
+collect              >>> 收集                                     >>> verb
+color                >>> 顏色                                     >>> noun
+come                 >>> 來                                       >>> verb
+comfortable          >>> 舒服的                                   >>> adj.
+comic                >>> 漫畫                                     >>> noun adj.
+comics               >>> 連環漫畫(複數)                           >>> noun
+common               >>> 共同的, 或普通的                         >>> adj.
+computer             >>> 電腦                                     >>> noun
+convenient           >>> 方便的                                   >>> adj.
+cook                 >>> 煮(動)，廚師(名)                         >>> noun verb
+cookie               >>> 餅乾                                     >>> noun
+cookies              >>> 餅乾(複數)                               >>> noun
+cool                 >>> 涼的，或酷的                             >>> adj.
+copies               >>> 複製品(複數)                             >>> noun
+copy                 >>> 影印，複製，拷貝                         >>> verb noun
+correct              >>> 正確的(形)，修正(動)                     >>> verb adj.
+cost                 >>> 花費，值(多少錢)                         >>> verb noun
+couch                >>> 長沙發                                   >>> noun
+couches              >>> 長沙發(複數)                             >>> noun
+count                >>> 數/算(動)，總數(名)                      >>> noun verb
+countries            >>> 國家，鄉村(複數)                         >>> noun
+country              >>> 國家，鄉村                               >>> noun
+cousin               >>> 堂(表)兄弟姐妹                           >>> noun
+cover                >>> 覆蓋，掩護(動)／封面(名)                 >>> noun verb
+cow                  >>> 母牛                                     >>> noun
+crazy                >>> 瘋狂的                                   >>> adj.
+cross                >>> 越過(動)，十字、路口(名)                 >>> verb noun
+crosses              >>> 十字、路口(複數)                         >>> noun
+cry                  >>> 哭                                       >>> verb
+cup                  >>> 杯子                                     >>> noun
+cut                  >>> 剪、切、割(動)，傷口(名)                 >>> noun verb
+cute                 >>> 可愛的                                   >>> adj.
+dad                  >>> 爸爸                                     >>> noun
+daddy                >>> 爸爸                                     >>> noun
+dance                >>> 跳舞                                     >>> noun verb
+dangerous            >>> 危險的                                   >>> adj.
+dark                 >>> 黑暗的(形)，黑暗(名)                     >>> adj. noun
+date                 >>> 日期                                     >>> noun
+daughter             >>> 女兒                                     >>> noun
+day                  >>> 天，日，白天                             >>> noun
+dead                 >>> 死亡的                                   >>> adj.
+dear                 >>> 親愛的                                   >>> adj.
+December             >>> 十二月                                   >>> noun
+decide               >>> 決定                                     >>> verb
+delicious            >>> 美味的                                   >>> adj.
+department store     >>> 百貨公司                                
+desk                 >>> 書桌                                     >>> noun
+dictionary           >>> 字典                                     >>> noun
+did                  >>> 做(過去式)                               >>> verb v.aux
+dictionaries         >>> 字典(複數)                               >>> noun
+die                  >>> 死亡                                     >>> verb
+different            >>> 不同的                                   >>> adj.
+difficult            >>> 困難的                                   >>> adj.
+dig                  >>> 挖掘                                     >>> verb
+dining room          >>> 飯廳                                     >>> noun
+dinner               >>> 晚餐                                     >>> noun
+dirty                >>> 髒的                                     >>> adj.
+dish                 >>> 盤，碟／菜餚，食物                       >>> noun
+dishes               >>> 盤，碟／菜餚，食物(複數)                 >>> noun
+do                   >>> 做                                       >>> verb v.aux
+does                 >>> 做(第三人稱單數)                         >>> v.aux verb
+doctor               >>> 醫生                                     >>> noun
+dog                  >>> 狗                                       >>> noun
+doll                 >>> 洋娃娃                                   >>> noun
+dollar               >>> 元                                       >>> noun
+done                 >>> 做(過去分詞)                             >>> verb
+door                 >>> 門                                       >>> noun
+down                 >>> 向下，往下                               >>> adv.
+dozen                >>> 一打                                     >>> noun adj.
+draw                 >>> 畫                                       >>> verb
+dream                >>> 夢                                       >>> noun verb
+dress                >>> 服裝(名)，穿著(動)                       >>> verb noun
+dresses              >>> 服裝(複數名)                             >>> noun
+drink                >>> 喝(動)，飲料(名)                         >>> noun verb
+drive                >>> 開車                                     >>> verb
+driver               >>> 司機，駕駛人                             >>> noun
+drop                 >>> 掉落(動)，水滴(名)                       >>> verb noun
+dry                  >>> 乾的                                     >>> adj.
+during               >>> 在...期間                                >>> prep.
+each                 >>> 每個；每人                               >>> pron. adj.
+ear                  >>> 耳朵                                     >>> noun
+early                >>> 早的，提早的                             >>> adv. adj.
+earth                >>> 地球                                     >>> noun
+east                 >>> 東方                                     >>> noun
+easy                 >>> 簡單的，容易的                           >>> adj.
+eat                  >>> 吃                                       >>> verb
+egg                  >>> 蛋                                       >>> noun
+eight                >>> 八                                       >>> noun adj.
+eighteen             >>> 十八                                     >>> noun adj.
+eighth               >>> 第八                                     >>> noun adj.
+eighty               >>> 八十                                     >>> noun adj.
+either               >>> 兩者之中一個                             >>> adj.
+elementary school    >>> 小學                                     >>> noun
+elephant             >>> 大象                                     >>> noun
+eleven               >>> 十一                                     >>> noun adj.
+else                 >>> 其他的                                   >>> adj.
+e-mail               >>> 電子郵件                                 >>> noun
+end                  >>> 結束／終止                               >>> verb noun
+English              >>> 英文，英語                               >>> noun
+enjoy                >>> 享受                                     >>> verb
+enough               >>> 足夠的                                   >>> adj.
+enter                >>> 進入                                     >>> verb
+eraser               >>> 橡皮擦，板擦                             >>> noun
+eve                  >>> (節日的、事件的)前夕                     >>> noun
+even                 >>> 甚至，即使                               >>> adv.
+evening              >>> 傍晚，黃昏                               >>> noun
+ever                 >>> 曾經                                     >>> adv.
+every                >>> 每一個                                   >>> adj.
+everybody            >>> 每個人                                   >>> noun
+everyone             >>> 每個人                                   >>> noun
+everything           >>> 每件事物，一切                           >>> noun
+example              >>> 例子                                     >>> noun
+excellent            >>> 極好的；優秀的                           >>> adj.
+except               >>> 除了…之外                               >>> prep.
+excited              >>> 感到興奮的                               >>> adj.
+exciting             >>> 令人興奮的                               >>> adj.
+excuse               >>> 藉口／原諒                               >>> noun
+exercise             >>> 練習，習題／運動                         >>> verb noun
+expensive            >>> 昂貴的                                   >>> adj.
+experience           >>> 經驗，體驗                               >>> noun
+eye                  >>> 眼睛                                     >>> noun
+face                 >>> 臉                                       >>> noun
+fact                 >>> 事實                                     >>> noun
+factories            >>> 工廠(複數)                               >>> noun
+factory              >>> 工廠                                     >>> noun
+fall                 >>> 秋天(名)，掉下倒下(動)                   >>> noun verb
+families             >>> 家庭，家人(複數)                         >>> noun
+family               >>> 家庭，家人                               >>> noun
+famous               >>> 知名的，有名的                           >>> adj.
+fan                  >>> 電風扇／歌迷、影迷                       >>> noun
+farm                 >>> 農場                                     >>> noun
+farmer               >>> 農夫                                     >>> noun
+fast                 >>> 快的                                     >>> adv. adj.
+fat                  >>> 胖的                                     >>> adj.
+father               >>> 父親                                     >>> noun
+favorite             >>> 最喜愛的                                 >>> adj.
+February             >>> 二月                                     >>> noun
+feel                 >>> 感覺，覺得                               >>> verb
+feet                 >>> foot的複數                               >>> noun
+festival             >>> 慶典，節慶                               >>> noun
+few                  >>> 極少的                                   >>> adj.
+fifteen              >>> 十五                                     >>> noun adj.
+fifth                >>> 第五                                     >>> noun adj.
+fifty                >>> 五十                                     >>> noun adj.
+fill                 >>> 裝滿                                     >>> verb
+final                >>> 最後的(形)(名)                           >>> noun adj.
+finally              >>> 最後，終於(副)                           >>> adv.
+find                 >>> 找，發現                                 >>> verb
+fine                 >>> 好／晴朗                                 >>> adj.
+finger               >>> 手指                                     >>> noun
+finish               >>> 完成                                     >>> verb
+fire                 >>> 火                                       >>> noun
+first                >>> 第一                                     >>> adj. noun
+fish                 >>> 魚                                       >>> noun
+fisherman            >>> 漁夫                                     >>> noun
+five                 >>> 五                                       >>> noun adj.
+fix                  >>> 修理                                     >>> verb
+flies                >>> 飛(動)、蒼蠅(名)                         >>> verb noun
+floor                >>> 地板／樓層                               >>> noun
+flower               >>> 花                                       >>> noun
+fly                  >>> 飛(動)、蒼蠅(名)                         >>> verb noun
+follow               >>> 跟隨                                     >>> verb
+food                 >>> 食物                                     >>> noun
+foot                 >>> 腳；英呎                                 >>> noun
+for                  >>> 給；為了；對於                           >>> prep.
+foreign              >>> 外國的                                   >>> adj.
+foreigner            >>> 外國人                                   >>> noun
+forget               >>> 忘記                                     >>> verb
+fork                 >>> 叉子                                     >>> noun
+forty                >>> 四十                                     >>> noun adj.
+four                 >>> 四                                       >>> noun adj.
+fourteen             >>> 十四                                     >>> noun adj.
+fourth               >>> 第四                                     >>> adj. noun
+free                 >>> 免費的，自由的，空閒的                   >>> adj.
+fresh                >>> 新鮮的                                   >>> adj.
+Friday               >>> 星期五                                   >>> noun
+friend               >>> 朋友                                     >>> noun
+friendly             >>> 友善的                                   >>> adj.
+from                 >>> 來自；從...來                            >>> prep.
+front                >>> 前面的                                   >>> noun adj.
+fruit                >>> 水果                                     >>> noun
+full                 >>> (充)滿的                                 >>> adj.
+fun                  >>> 趣味，樂趣                               >>> noun
+funny                >>> 好笑的                                   >>> adj.
+future               >>> 未來，將來                               >>> noun
+game                 >>> 遊戲／比賽                               >>> noun
+garbage              >>> 垃圾，廚房的剩菜殘渣                     >>> noun
+garden               >>> 花園                                     >>> noun
+gas                  >>> 瓦斯                                     >>> noun
+get                  >>> 得到，獲得                               >>> verb
+gift                 >>> 禮物                                     >>> noun
+girl                 >>> 女孩                                     >>> noun
+give                 >>> 給                                       >>> verb
+glad                 >>> 樂意的，高興的                           >>> adj.
+glass                >>> 玻璃，玻璃杯                             >>> noun
+glasses              >>> 眼鏡(複數)                               >>> noun
+glove                >>> 手套                                     >>> noun
+go                   >>> 去                                       >>> verb
+goat                 >>> 山羊                                     >>> noun
+good                 >>> 好的                                     >>> adj.
+good-bye             >>> 再見                                    
+goodbye              >>> 再見                                    
+grade                >>> 年級；成績                               >>> noun
+grandfather          >>> 祖父                                     >>> noun
+grandpa              >>> 祖父                                     >>> noun
+grandma              >>> 祖母                                     >>> noun
+grandmother          >>> 祖母                                     >>> noun
+grass                >>> 草，草原                                 >>> noun
+grasses              >>> 草(複數)                                 >>> noun
+gray                 >>> 灰色                                     >>> noun adj.
+great                >>> 極好的／偉大的                           >>> adj.
+greats               >>> 偉人(複數)                               >>> noun
+green                >>> 綠色                                     >>> noun adj.
+greens               >>> 草地，綠葉，綠枝(複數)                   >>> noun
+ground               >>> 地面                                     >>> noun
+group                >>> 群；團體                                 >>> noun
+grow                 >>> 成長；種植                               >>> verb
+guess                >>> 猜                                       >>> noun verb
+habit                >>> 習慣                                     >>> noun
+hair                 >>> 頭髮                                     >>> noun
+had                  >>> 有，擁有(過去式)                         >>> verb
+half                 >>> 一半                                     >>> adj. noun
+ham                  >>> 火腿                                     >>> noun
+hamburger            >>> 漢堡                                     >>> noun
+hand                 >>> 手                                       >>> noun
+handsome             >>> 英俊的                                   >>> adj.
+happen               >>> 發生                                     >>> verb
+happy                >>> 開心的，快樂的                           >>> adj.
+hard                 >>> 堅硬的／困難的                           >>> adj. adv.
+hard-working         >>> 努力工作的，用功的                       >>> adj.
+has                  >>> 有，擁有(第三人稱單數)                   >>> verb
+hat                  >>> 帽子                                     >>> noun
+hate                 >>> 討厭，厭惡                               >>> verb
+have                 >>> 有，擁有                                 >>> verb
+he                   >>> 他                                       >>> pron.
+head                 >>> 頭，頭部                                 >>> noun
+headache             >>> 頭痛                                     >>> noun
+health               >>> 健康                                     >>> noun
+healthy              >>> 健康的                                   >>> adj.
+hear                 >>> 聽到                                     >>> verb
+heart                >>> 心，心臟                                 >>> noun
+heat                 >>> 熱，熱度                                 >>> noun
+heavy                >>> 重的                                     >>> adj.
+hello                >>> 哈囉(你好)                              
+help                 >>> 幫助                                     >>> noun verb
+helpful              >>> 有幫助的，有益的                         >>> adj.
+her                  >>> 她的(所有格)                             >>> pron.
+here                 >>> 這裡                                     >>> adv.
+hers                 >>> 她的東西(所有格代名詞)                   >>> pron.
+herself              >>> 她自己(反身代名詞)                       >>> pron.
+hi                   >>> 嗨(你好)                                
+hide                 >>> 躲，隱藏                                 >>> verb
+high                 >>> 高的                                     >>> adj.
+hill                 >>> 小山丘                                   >>> noun
+him                  >>> 他(受格)                                 >>> pron.
+himself              >>> 他自己(反身代名詞)                       >>> pron.
+history              >>> 歷史                                     >>> noun
+hit                  >>> 打，擊                                   >>> verb
+hobbies              >>> 嗜好(複數)                               >>> noun
+hobby                >>> 嗜好                                     >>> noun
+hold                 >>> 拿著，握住                               >>> verb
+holiday              >>> 假日                                     >>> noun
+home                 >>> 家                                       >>> noun
+homework             >>> 家庭作業                                 >>> noun
+honest               >>> 誠實的                                   >>> adj.
+hope                 >>> 希望                                     >>> verb noun
+horse                >>> 馬                                       >>> noun
+hospital             >>> 醫院                                     >>> noun
+hot                  >>> 熱的，燙的                               >>> adj.
+hot dog              >>> 熱狗                                     >>> noun
+hotel                >>> 旅館，飯店                               >>> noun
+hour                 >>> 小時                                     >>> noun
+house                >>> 房子                                     >>> noun
+how                  >>> 如何                                     >>> adv.
+however              >>> 然而                                     >>> adv.
+hundred              >>> 一百                                     >>> noun adj.
+hungry               >>> 餓的                                     >>> adj.
+hurry                >>> 趕快                                     >>> verb
+hurt                 >>> 受傷、傷害(動)，痛(名)                   >>> noun verb
+husband              >>> 丈夫                                     >>> noun
+I                    >>> 我                                       >>> pron.
+ice                  >>> 冰                                       >>> noun
+ice cream            >>> 冰淇淋                                   >>> noun
+idea                 >>> 主意，想法                               >>> noun
+if                   >>> 如果                                     >>> conj.
+important            >>> 重要的                                   >>> adj.
+in                   >>> 在…之內                                 >>> prep.
+inside               >>> 在…裡面                                 >>> adv. prep. adj.
+interest             >>> 興趣                                     >>> verb noun
+interested           >>> 感興趣的                                 >>> adj.
+interesting          >>> 有趣的                                   >>> adj.
+Internet             >>> 網際網路                                 >>> noun
+into                 >>> 進入，到...裡面                          >>> prep.
+is                   >>> 是                                       >>> verb
+island               >>> 島嶼                                     >>> noun
+it                   >>> 它                                       >>> pron.
+its                  >>> 它的(所有格)                             >>> pron.
+itself               >>> 它自己                                   >>> pron.
+jacket               >>> 夾克;外套                                >>> noun
+January              >>> 一月                                     >>> noun
+jeans                >>> 牛仔褲                                   >>> noun
+job                  >>> 職業;工作                                >>> noun
+jog                  >>> 慢跑                                     >>> verb
+join                 >>> 加入                                     >>> verb
+joy                  >>> 歡喜;樂趣                                >>> noun
+juice                >>> 果汁                                     >>> noun
+July                 >>> 七月                                     >>> noun
+jump                 >>> 跳躍                                     >>> verb
+June                 >>> 六月                                     >>> noun
+junior high school   >>> 國中                                     >>> noun
+just                 >>> 只，正好;剛才                            >>> adv.
+keep                 >>> 保留;保持                                >>> verb
+key                  >>> 鑰匙                                     >>> noun
+kick                 >>> 踢                                       >>> verb
+kid                  >>> 戲弄(動);小孩(名)                        >>> noun verb
+kill                 >>> 殺                                       >>> verb
+kilogram             >>> 公斤                                     >>> noun
+kind                 >>> 仁慈的(形);種類(名)                      >>> adj. noun
+king                 >>> 國王                                     >>> noun
+kiss                 >>> 親吻                                     >>> noun verb
+kitchen              >>> 廚房                                     >>> noun
+kite                 >>> 風箏                                     >>> noun
+knee                 >>> 膝蓋                                     >>> noun
+knife                >>> 刀子                                     >>> noun
+knock                >>> 敲                                       >>> verb
+know                 >>> 知道                                     >>> verb
+knowledge            >>> 學問;知識                                >>> noun
+lake                 >>> 湖                                       >>> noun
+lamp                 >>> 燈                                       >>> noun
+land                 >>> 登陸、著陸(動)，陸地、土地(名)           >>> noun verb
+language             >>> 語言                                     >>> noun
+large                >>> 大的                                     >>> adj.
+last                 >>> 最後(形、副)，持續(動)                   >>> adj. adv. verb
+late                 >>> 晚的;遲的                                >>> adj.
+later                >>> 較晚的，等一下                           >>> adj.
+laugh                >>> 笑                                       >>> verb
+lazy                 >>> 懶惰的                                   >>> adj.
+lead                 >>> 引導                                     >>> verb
+leader               >>> 領袖                                     >>> noun
+learn                >>> 學習                                     >>> verb
+least                >>> 最少(的)                                 >>> adj. noun
+leave                >>> 離開;丟下                                >>> verb
+left                 >>> 左邊(形、名)，留下(動)                   >>> adj. noun verb
+leg                  >>> 腿                                       >>> noun
+lemon                >>> 檸檬                                     >>> noun
+lend                 >>> 出借                                     >>> verb
+less                 >>> 較少的                                   >>> adj.
+lesson               >>> 課;教訓                                  >>> noun
+let                  >>> 讓                                       >>> verb
+letter               >>> 信;字母                                  >>> noun
+library              >>> 圖書館                                   >>> noun
+lie                  >>> 說謊、躺(動)，謊言(名)                   >>> verb noun
+life                 >>> 人生;生命                                >>> noun
+light                >>> 輕的(形);光線、燈(名)                    >>> adj. noun
+like                 >>> 喜歡(動);像(介)                          >>> verb prep.
+line                 >>> 排隊(動);線、隊伍(名詞)                  >>> verb noun
+lion                 >>> 獅子                                     >>> noun
+lip                  >>> 嘴唇                                     >>> noun
+list                 >>> 列成表(動); 單子(名)                     >>> verb noun
+listen               >>> 聆聽                                     >>> verb
+little               >>> 小的，極少的                             >>> adj.
+live                 >>> 住                                       >>> verb
+living room          >>> 客廳                                     >>> noun
+lonely               >>> 寂寞的                                   >>> adj.
+long                 >>> 長的                                     >>> adj.
+look                 >>> 看                                       >>> verb
+lose                 >>> 輸，遺失，失去                           >>> verb
+loud                 >>> 大聲(的)                                 >>> adj. adv.
+love                 >>> 愛，喜愛                                 >>> noun verb
+low                  >>> 低的，矮的                               >>> adj.
+lucky                >>> 幸運的                                   >>> adj.
+lunch                >>> 午餐                                     >>> noun
+lunches              >>> 午餐(複數)                               >>> noun
+machine              >>> 機器                                     >>> noun
+magic                >>> 魔術(的)                                 >>> noun adj.
+mail                 >>> 信件                                     >>> verb noun
+mail-carrier         >>> 郵差                                     >>> noun
+mailman              >>> 郵差                                     >>> noun
+make                 >>> 做，製造                                 >>> verb
+man                  >>> 男人                                     >>> noun
+many                 >>> 很多                                     >>> adj.
+map                  >>> 地圖                                     >>> noun
+March                >>> 三月                                     >>> noun
+mark                 >>> 標誌、記號(名)，做記號(動)               >>> noun verb
+market               >>> 市場                                     >>> noun
+married              >>> 已結婚的                                 >>> adj.
+math                 >>> 數學                                     >>> noun
+mathematics          >>> 數學                                     >>> noun
+matter               >>> 事情，困難，毛病，重要                   >>> noun
+may                  >>> 可以、可能                               >>> v.aux
+May                  >>> 五月                                     >>> noun
+maybe                >>> 可能                                     >>> adv.
+meal                 >>> 餐                                       >>> noun
+mean                 >>> 意指…(動)，兇的(形)                     >>> adj. verb
+meat                 >>> 肉                                       >>> noun
+medicine             >>> 藥                                       >>> noun
+medium               >>> 媒體(名)，中間(名、形)                   >>> adj. noun
+meet                 >>> 遇見                                     >>> verb
+meeting              >>> 會議                                     >>> noun
+men                  >>> 男人(複數)                               >>> noun
+menu                 >>> 菜單、選單                               >>> noun
+might                >>> 可能，可以                               >>> v.aux
+mile                 >>> 英里(哩)                                 >>> noun
+milk                 >>> 牛奶                                     >>> noun
+million              >>> 百萬                                     >>> noun
+mind                 >>> 心意、心靈(名)，介意(動)                 >>> noun verb
+minute               >>> 分鐘                                     >>> noun
+Miss                 >>> 小姐                                    
+miss                 >>> 想念，漏失                               >>> verb
+mistake              >>> 錯誤                                     >>> verb noun
+modern               >>> 現代的                                   >>> adj.
+mom                  >>> 媽媽                                     >>> noun
+moment               >>> 片刻                                     >>> noun
+Monday               >>> 星期一                                   >>> noun
+money                >>> 錢                                       >>> noun
+monkey               >>> 猴子                                     >>> noun
+month                >>> 月                                       >>> noun
+moon                 >>> 月亮                                     >>> noun
+more                 >>> 更多的                                   >>> adj.
+morning              >>> 早晨                                     >>> noun
+most                 >>> 大部份，大多數                           >>> noun adj.
+mother               >>> 母親                                     >>> noun
+motorcycle           >>> 摩托車，機車                             >>> noun
+mountain             >>> 山                                       >>> noun
+mouse                >>> 老鼠                                     >>> noun
+mouth                >>> 嘴                                       >>> noun
+move                 >>> 移動                                     >>> verb
+movie                >>> 電影                                     >>> noun
+Mr.                  >>> 先生                                     >>> noun
+Mrs.                 >>> 太太                                     >>> noun
+Ms.                  >>> 小姐                                     >>> noun
+much                 >>> 很多的                                   >>> adj.
+museum               >>> 博物館                                   >>> noun
+music                >>> 音樂                                     >>> noun
+must                 >>> 必須                                     >>> v.aux
+my                   >>> 我的                                     >>> pron.
+myself               >>> 我自己                                   >>> pron.
+name                 >>> 名字                                     >>> noun
+national             >>> 國家的                                   >>> adj.
+near                 >>> 附近                                     >>> adj.
+neck                 >>> 脖子                                     >>> noun
+need                 >>> 需要                                     >>> noun v.aux verb
+never                >>> 從未                                     >>> adv.
+new                  >>> 新的                                     >>> adj.
+news                 >>> 新聞，消息                               >>> noun
+next                 >>> 下一個                                   >>> adv. adj.
+nice                 >>> 好的，愉快的                             >>> adj.
+night                >>> 夜晚                                     >>> noun
+nine                 >>> 九                                       >>> noun adj.
+nineteen             >>> 十九                                     >>> noun adj.
+ninety               >>> 九十                                     >>> noun adj.
+ninth                >>> 第九                                     >>> noun adj.
+no                   >>> 不／沒有                                 >>> noun adj. adv.
+nobody               >>> 沒有人                                   >>> pron. noun
+nod                  >>> 點頭                                     >>> noun verb
+noise                >>> 噪音                                     >>> verb noun
+noodle               >>> 麵                                       >>> noun
+noon                 >>> 中午                                     >>> noun
+north                >>> 北方                                     >>> adj. adv. noun
+nose                 >>> 鼻子(名)，聞(動)                         >>> verb noun
+not                  >>> 不是                                     >>> adv.
+notebook             >>> 筆記本，筆電                             >>> noun
+nothing              >>> 沒東西／沒事                             >>> adv. noun pron.
+notice               >>> 通知／注意                               >>> verb noun
+November             >>> 十一月                                   >>> noun
+now                  >>> 現在                                     >>> noun adv.
+number               >>> 數字                                     >>> verb noun
+nurse                >>> 護士                                     >>> verb noun
+o'clock              >>> 幾點鐘                                   >>> adv.
+October              >>> 十月                                     >>> noun
+of                   >>> …的                                     >>> prep.
+off                  >>> 取下／關掉／脫離                         >>> adv. prep.
+office               >>> 辦公室                                   >>> noun
+officer              >>> 警官、軍官、官員(名)，指揮(動)           >>> verb noun
+often                >>> 常常，經常                               >>> adv.
+oil                  >>> 油、石油                                 >>> verb noun
+OK                   >>> 好的，可以的                            
+old                  >>> 老(的)                                   >>> noun adj.
+on                   >>> 在…之上                                 >>> prep.
+once                 >>> 一次(副)，一旦(連)                       >>> adv. conj.
+one                  >>> 一／一個                                 >>> noun adj.
+only                 >>> 只有／唯一的                             >>> adv. adj.
+open                 >>> 打開                                     >>> verb adj.
+or                   >>> 或者，否則                               >>> conj.
+orange               >>> 柳橙／橘色的                             >>> noun adj.
+order                >>> 順序／命令／訂單                         >>> verb noun
+other                >>> 其他(的)                                 >>> pron. adj.
+our                  >>> 我們的(所有格)                           >>> pron.
+ours                 >>> 我們的東西(所有格代名詞)                 >>> pron.
+ourselves            >>> 我們自己                                 >>> pron.
+out                  >>> 外出，用完                               >>> prep. adj. adv.
+outside              >>> 外面的                                   >>> adj.
+over                 >>> 在…之上(介副)，結束(形)                 >>> prep. adv. adj.
+own                  >>> 自己的(形)，擁有(動)                     >>> verb adj.
+pack                 >>> 包，包裝                                 >>> verb noun
+package              >>> 包裹／箱                                 >>> noun
+page                 >>> 頁                                       >>> noun
+paint                >>> 顏料／油漆；繪畫                         >>> verb noun
+pair                 >>> 雙／對                                   >>> noun
+pants                >>> 褲子                                     >>> noun
+paper                >>> 紙                                       >>> noun
+parent               >>> 父母／家長                               >>> noun
+park                 >>> 公園／停車                               >>> verb noun
+part                 >>> 分開、部份                               >>> verb noun
+party                >>> 聚會，派對                               >>> noun
+pass                 >>> 通過，經過，傳遞                         >>> verb noun
+past                 >>> 過去                                     >>> prep. adv. noun adj.
+pay                  >>> 付錢，付款，薪水                         >>> noun verb
+PE                   >>> 體育課                                   >>> noun
+pen                  >>> 筆                                       >>> noun
+pencil               >>> 鉛筆                                     >>> noun
+people               >>> 人們                                     >>> noun
+perfect              >>> 完美的                                   >>> adj.
+perhaps              >>> 也許，或許                               >>> adv.
+person               >>> 人                                       >>> noun
+pet                  >>> 寵物                                     >>> verb noun
+phone                >>> (打)電話                                 >>> verb noun
+Physical Education   >>> 體育課                                   >>> noun
+piano                >>> 鋼琴                                     >>> noun
+pick                 >>> 撿起                                     >>> verb noun
+picnic               >>> 野餐                                     >>> verb noun
+picture              >>> 圖片／照片                               >>> noun
+pie                  >>> 派(食物), 或圓狀的東西                   >>> noun
+piece                >>> 一片(塊，張)                             >>> noun
+pig                  >>> 豬                                       >>> noun
+pink                 >>> 粉紅色                                   >>> noun adj.
+pizza                >>> 披薩                                     >>> noun
+place                >>> 放置(動)，地方(名)                       >>> verb noun
+plan                 >>> 計劃                                     >>> verb noun
+plane                >>> 飛機                                     >>> noun
+play                 >>> 玩／演奏／播放，戲劇                     >>> noun verb
+player               >>> 玩者／演奏者／播放器/選手                >>> noun
+playground           >>> 運動場                                   >>> noun
+please               >>> 請(嘆)，取悅(動)                         >>> verb
+p.m.                 >>> 下午                                     >>> noun
+point                >>> 點，指向                                 >>> verb noun
+police               >>> 警察                                     >>> noun
+polite               >>> 有禮貌的                                 >>> adj.
+poor                 >>> 貧窮的，可憐的                           >>> adj.
+popcorn              >>> 爆米花                                   >>> noun
+popular              >>> 受歡迎的                                 >>> adj.
+pork                 >>> 豬肉                                     >>> noun
+possible             >>> 可能的                                   >>> adj.
+post office          >>> 郵局                                     >>> noun
+postcard             >>> 明信片                                   >>> noun
+pound                >>> 磅                                       >>> noun
+practice             >>> 練習                                     >>> verb noun
+prepare              >>> 準備                                     >>> verb
+present              >>> 禮物(名)，表達、呈現(動)，出席的(形)     >>> adj. noun verb
+pretty               >>> 漂亮的                                   >>> adj.
+price                >>> 價錢，價格                               >>> noun
+problem              >>> 問題，難題                               >>> noun
+program              >>> 節目                                     >>> noun
+proud                >>> 驕傲的                                   >>> adj.
+public               >>> 公共的                                   >>> adj.
+pull                 >>> 拉                                       >>> noun verb
+purple               >>> 紫色                                     >>> noun adj.
+push                 >>> 推                                       >>> noun verb
+put                  >>> 放                                       >>> verb
+queen                >>> 皇后，女王                               >>> noun
+question             >>> 問題                                     >>> noun
+quick                >>> 快速的                                   >>> adj.
+quiet                >>> 安靜的                                   >>> adv.
+quite                >>> 相當，十分                               >>> adv.
+rabbit               >>> 兔子                                     >>> noun
+race                 >>> 種族、競賽(名)，競賽(動)                 >>> verb noun
+radio                >>> 收音機，無線電                           >>> noun
+railway              >>> 鐵路                                     >>> noun
+rain                 >>> 雨／下雨                                 >>> noun verb
+rainbow              >>> 彩虹                                     >>> noun
+rainy                >>> 下雨的                                   >>> adj.
+read                 >>> 讀                                       >>> verb
+ready                >>> 準備好的                                 >>> adj.
+real                 >>> 真實的                                   >>> adj.
+really               >>> 真正地                                   >>> adv.
+red                  >>> 紅色                                     >>> noun adj.
+refrigerator         >>> 冰箱                                     >>> noun
+remember             >>> 記得                                     >>> verb
+repeat               >>> 重覆                                     >>> verb
+rest                 >>> 休息                                     >>> noun verb
+restaurant           >>> 餐廳                                     >>> noun
+restroom             >>> 洗手間                                   >>> noun
+rice                 >>> 米，飯                                   >>> noun
+rich                 >>> 富有的                                   >>> adj.
+ride                 >>> 騎                                       >>> verb
+right                >>> 對的／右邊的                             >>> adj.
+ring                 >>> 戒指，或鈴響                             >>> verb noun
+river                >>> 河川                                     >>> noun
+road                 >>> 道路                                     >>> noun
+ROC                  >>> 中華民國                                 >>> noun
+room                 >>> 房間                                     >>> noun
+rose                 >>> 玫瑰                                     >>> noun
+round                >>> 圓的(形)，回合(名)                       >>> adj. noun
+rule                 >>> 規則，統治                               >>> verb noun
+ruler                >>> 尺                                       >>> noun
+run                  >>> 跑                                       >>> verb
+sad                  >>> 難過的                                   >>> adj.
+safe                 >>> 安全的                                   >>> adj.
+salad                >>> 沙拉                                     >>> noun
+sale                 >>> 售賣;特價                                >>> noun
+salt                 >>> 鹽                                       >>> noun
+same                 >>> 相同的                                   >>> adj.
+sandwich             >>> 三明治                                   >>> noun
+Saturday             >>> 星期六                                   >>> noun
+save                 >>> 救;省;存錢                               >>> verb
+say                  >>> 說                                       >>> verb
+school               >>> 學校                                     >>> noun
+sea                  >>> 海                                       >>> noun
+season               >>> 季節                                     >>> noun
+seat                 >>> 座位                                     >>> verb noun
+second               >>> 第二;秒                                  >>> adj. noun
+see                  >>> 看見                                     >>> verb
+seldom               >>> 很少地                                   >>> adv.
+sell                 >>> 賣                                       >>> verb
+send                 >>> 寄發;送                                  >>> verb
+senior high school   >>> 高級中學                                 >>> noun
+sentence             >>> 宣判;判決;句子                           >>> noun
+September            >>> 九月                                     >>> noun
+serious              >>> 嚴肅的;嚴重的;認真的                     >>> adj.
+seven                >>> 七                                       >>> noun adj.
+seventeen            >>> 十七                                     >>> noun adj.
+seventh              >>> 第七                                     >>> noun adj.
+seventies            >>> 七十多歲，七十年代                       >>> noun
+seventy              >>> 七十                                     >>> noun adj.
+several              >>> 好幾個                                   >>> adj.
+shall                >>> 將;應該                                  >>> v.aux
+shape                >>> 形狀                                     >>> noun
+share                >>> 分享                                     >>> verb
+she                  >>> 她                                       >>> pron.
+sheep                >>> 綿羊                                     >>> noun
+ship                 >>> 船                                       >>> noun
+shirt                >>> 襯衫                                     >>> noun
+shoe                 >>> 鞋子                                     >>> noun
+shop                 >>> 購物;商店                                >>> noun verb
+shopkeeper           >>> 店主，老闆                               >>> noun
+short                >>> 矮的;短的                                >>> adj.
+should               >>> 應該                                     >>> v.aux
+shoulder             >>> 肩膀                                     >>> noun
+show                 >>> 表演，節目／展示                         >>> verb noun
+shy                  >>> 害羞的                                   >>> adj.
+sick                 >>> 生病的                                   >>> adj.
+side                 >>> 側，邊，面                               >>> noun
+sidewalk             >>> 行人道                                   >>> noun
+simple               >>> 簡單的                                   >>> adj.
+since                >>> 自從…                                   >>> conj. adv. prep.
+sing                 >>> 唱(歌)                                   >>> verb
+singer               >>> 歌手                                     >>> noun
+sir                  >>> 先生，長官                               >>> noun
+sister               >>> 姐妹                                     >>> noun
+sit                  >>> 坐                                       >>> verb
+six                  >>> 六                                       >>> noun adj.
+sixteen              >>> 十六                                     >>> noun adj.
+sixth                >>> 第六                                     >>> noun adj.
+sixty                >>> 六十                                     >>> noun adj.
+size                 >>> 尺寸，大小                               >>> noun
+skirt                >>> 裙子                                     >>> noun
+sky                  >>> 天空                                     >>> noun
+sleep                >>> 睡覺                                     >>> verb noun
+slow                 >>> 慢的                                     >>> adj.
+small                >>> 小的                                     >>> adj.
+smart                >>> 聰明的                                   >>> adj.
+smell                >>> 聞，氣味                                 >>> verb noun
+smile                >>> 微笑                                     >>> verb noun
+smoke                >>> 冒煙，抽煙，煙                           >>> verb noun
+snack                >>> 點心                                     >>> noun
+snake                >>> 蛇                                       >>> noun
+snow                 >>> 雪／下雪                                 >>> verb noun
+so                   >>> 如此，那麼                               >>> conj. adv.
+sock                 >>> 短襪                                     >>> noun
+sofa                 >>> 沙發                                     >>> noun
+some                 >>> 一些的                                   >>> pron. adj.
+someone              >>> 有人，某人                               >>> pron. noun
+somebody             >>> 有人，某人                               >>> pron. noun
+something            >>> 某些事/東西                              >>> noun
+sometimes            >>> 有時候                                   >>> adv.
+somewhere            >>> 某些地方，某處                           >>> noun adv.
+son                  >>> 兒子                                     >>> noun
+song                 >>> 歌                                       >>> noun
+soon                 >>> 不久，很快                               >>> adv.
+sorry                >>> 對不起，抱歉的，難過的                   >>> adj.
+sound                >>> 聲音(名)／聽起來(動)                     >>> verb noun
+soup                 >>> 湯                                       >>> noun
+south                >>> 南方                                     >>> adv. adj. noun
+space                >>> 空間／太空                               >>> noun
+speak                >>> 說，講                                   >>> verb
+special              >>> 特別的                                   >>> adj.
+spell                >>> 拼字，咒語                               >>> verb noun
+spend                >>> 花費／度過                               >>> verb
+spoon                >>> 湯匙                                     >>> noun
+sport                >>> 運動                                     >>> noun
+spring               >>> 春天，泉，彈簧，跳起                     >>> noun verb
+square               >>> 正方形，廣場                             >>> noun
+stand                >>> 站                                       >>> verb
+star                 >>> 星星                                     >>> noun
+start                >>> 開始                                     >>> verb noun
+station              >>> 車站                                     >>> noun
+stay                 >>> 停留                                     >>> verb noun
+steak                >>> 牛排                                     >>> noun
+still                >>> 仍然                                     >>> adv. adj.
+stomach              >>> 胃，肚子                                 >>> noun
+stop                 >>> 停止，車站                               >>> verb noun
+store                >>> 商店，儲存                               >>> verb noun
+story                >>> 故事，樓層                               >>> noun
+strange              >>> 奇怪的／陌生的                           >>> adj.
+stranger             >>> 陌生人                                   >>> noun
+street               >>> 街道                                     >>> noun
+strong               >>> 強壯的                                   >>> adj.
+student              >>> 學生                                     >>> noun
+study                >>> 研讀                                     >>> verb noun
+stupid               >>> 笨的，愚蠢的                             >>> adj.
+successful           >>> 成功的                                   >>> adj.
+sugar                >>> 糖                                       >>> noun
+summer               >>> 夏天                                     >>> noun
+sun                  >>> 太陽                                     >>> noun
+Sunday               >>> 星期天                                   >>> noun
+sunny                >>> 晴朗的                                   >>> adj.
+supermarket          >>> 超級市場                                 >>> noun
+sure                 >>> 當然，確定的                             >>> adj.
+surprise             >>> 驚訝                                     >>> noun verb
+surprised            >>> 感到驚訝的                               >>> adj.
+surprising           >>> 令人意外的                               >>> adj.
+sweater              >>> 毛衣                                     >>> noun
+sweet                >>> 甜的                                     >>> adj.
+swim                 >>> 游泳                                     >>> verb noun
+table                >>> 餐桌                                     >>> noun
+Taiwan               >>> 台灣                                     >>> noun
+take                 >>> 拿，帶／搭乘                             >>> verb
+talk                 >>> 說話                                     >>> verb
+tall                 >>> 高的                                     >>> adj.
+tape                 >>> 錄音帶／錄影帶，膠帶                     >>> noun
+taste                >>> 味道，品嘗，品味                         >>> noun verb
+taxi                 >>> 計程車                                   >>> noun
+tea                  >>> 茶                                       >>> noun
+teach                >>> 教                                       >>> verb
+teacher              >>> 老師                                     >>> noun
+team                 >>> 團隊                                     >>> noun
+teenager             >>> 青少年                                   >>> noun
+telephone            >>> 電話                                     >>> noun
+television           >>> 電視                                     >>> noun
+tell                 >>> 告訴，說                                 >>> verb
+ten                  >>> 十                                       >>> noun adj.
+tennis               >>> 網球                                     >>> noun
+tenth                >>> 第十                                     >>> noun adj.
+test                 >>> 測試，測驗，考試                         >>> noun verb
+than                 >>> 比…，較…                               >>> conj.
+thank                >>> 感謝                                     >>> verb noun
+that                 >>> 那個                                     >>> pron.
+the                  >>> 這個，那個(定冠詞無義)                  
+theater              >>> 戲院，劇院                               >>> noun
+their                >>> 他們的                                  
+theirs               >>> 他們的(所有格代名詞)                     >>> pron.
+them                 >>> 他們(受格)                               >>> pron.
+themselves           >>> 他們自己                                 >>> pron.
+then                 >>> 然後                                     >>> adv.
+there                >>> 那裡                                     >>> adv.
+these                >>> 這些                                     >>> pron.
+they                 >>> 他們                                     >>> pron.
+thin                 >>> 瘦的                                     >>> adj.
+thing                >>> 東西，事物                               >>> noun
+think                >>> 想，思考                                 >>> verb
+third                >>> 第三                                     >>> noun adj.
+thirsty              >>> 口渴的                                   >>> adj.
+thirteen             >>> 十三                                     >>> noun adj.
+thirties             >>> 三十幾歲，三十年代                       >>> noun
+thirty               >>> 三十                                     >>> noun adj.
+this                 >>> 這個                                     >>> pron.
+those                >>> 那些                                     >>> pron.
+though               >>> 雖然                                     >>> adv. conj.
+thousand             >>> 千                                       >>> noun adj.
+three                >>> 三                                       >>> noun adj.
+Thursday             >>> 星期四                                   >>> noun
+ticket               >>> 票                                       >>> verb noun
+tiger                >>> 老虎                                     >>> noun
+time                 >>> 時間                                     >>> noun
+tired                >>> 累的，疲倦的，厭倦的                     >>> adj.
+to                   >>> 到…，往…                               >>> prep.
+today                >>> 今天                                     >>> noun adv.
+together             >>> 一起                                     >>> adv.
+tomato               >>> 番茄                                     >>> noun
+tomorrow             >>> 明天                                     >>> adv. noun
+tonight              >>> 今晚                                     >>> noun adv.
+too                  >>> 也／太…                                
+tooth                >>> 牙齒                                     >>> noun
+teeth                >>> 牙齒(複數)                               >>> noun
+touch                >>> 觸摸，接觸                               >>> verb noun
+towel                >>> 毛巾                                     >>> noun
+town                 >>> 城鎮                                     >>> noun
+toy                  >>> 玩具                                     >>> noun
+traffic              >>> 交通                                     >>> noun
+train                >>> 火車，訓練                               >>> verb noun
+tree                 >>> 樹                                       >>> noun
+trip                 >>> 短期旅行                                 >>> noun
+trouble              >>> 麻煩／困難                               >>> verb noun
+truck                >>> 卡車                                     >>> noun
+true                 >>> 真實的，對的                             >>> adj.
+try                  >>> 嘗試                                     >>> noun verb
+Tuesday              >>> 星期二                                   >>> noun
+turn                 >>> 轉，轉彎，輪到                           >>> verb noun
+TV                   >>> 電視                                     >>> noun
+twelve               >>> 十二                                     >>> noun adj.
+twenty               >>> 二十                                     >>> noun adj.
+two                  >>> 二                                       >>> noun adj.
+typhoon              >>> 颱風                                     >>> noun
+umbrella             >>> 雨傘                                     >>> noun
+uncle                >>> 叔叔／伯伯／舅舅                         >>> noun
+under                >>> 在…之下                                 >>> prep.
+understand           >>> 了解，明白                               >>> verb
+unhappy              >>> 不開心的，不快樂的                       >>> adj.
+uniform              >>> 制服                                     >>> noun
+until                >>> 直到...才                                >>> conj.
+up                   >>> 向上                                     >>> adv.
+USA                  >>> 美國                                     >>> noun
+use                  >>> 使用，用途                               >>> verb noun
+useful               >>> 有用的，有益的                           >>> adj.
+usually              >>> 經常，通常                               >>> adv.
+vacation             >>> 假期                                     >>> noun
+vegetable            >>> 蔬菜                                     >>> noun
+very                 >>> 很，非常                                 >>> adv.
+video                >>> 錄影，影像                               >>> noun adj.
+visit                >>> 拜訪，參觀                               >>> noun verb
+voice                >>> 聲音(指人聲)                             >>> noun
+wait                 >>> 等待                                     >>> verb noun
+waiter               >>> 男服務生                                 >>> noun
+waitress             >>> 女服務生                                 >>> noun
+wake                 >>> 醒來                                     >>> verb
+walk                 >>> 走                                       >>> verb noun
+wall                 >>> 牆壁                                     >>> noun
+want                 >>> 想要，需要                               >>> noun verb
+warm                 >>> 溫暖的                                   >>> adj.
+was                  >>> 是                                       >>> verb
+wash                 >>> 清洗                                     >>> verb
+watch                >>> 手錶，觀看                               >>> verb noun
+water                >>> 水，澆水                                 >>> verb noun
+way                  >>> 道路／方法                               >>> noun
+we                   >>> 我們                                     >>> pron.
+weak                 >>> 虛弱的                                   >>> adj.
+wear                 >>> 穿，戴                                   >>> verb
+weather              >>> 天氣，氣候                               >>> noun
+Wednesday            >>> 星期三                                   >>> noun
+week                 >>> 星期，週                                 >>> noun
+weekend              >>> 週末                                     >>> noun
+welcome              >>> 歡迎                                     >>> verb
+well                 >>> 很好的／健康的                           >>> adv.
+were                 >>> 是(過去式)                               >>> verb
+west                 >>> 西方                                     >>> noun adj. adv.
+wet                  >>> 溼的                                     >>> adj.
+what                 >>> 什麼                                     >>> adv. pron.
+when                 >>> 何時／當…的時候                         >>> adv.
+where                >>> 哪裡                                     >>> adv.
+whether              >>> 是否，無論如何                           >>> conj.
+which                >>> 哪一個                                   >>> pron.
+white                >>> 白色                                     >>> noun adj.
+who                  >>> 誰                                       >>> pron.
+whose                >>> 誰的                                     >>> pron.
+why                  >>> 為什麼，為何                             >>> adv.
+wife                 >>> 太太，妻子，老婆                         >>> noun
+wives                >>> 妻子(複數)                               >>> noun
+will                 >>> 將，會                                   >>> v.aux
+win                  >>> 贏得，勝利                               >>> verb noun
+wind                 >>> 風                                       >>> noun
+window               >>> 窗戶                                     >>> noun
+windy                >>> 多風的                                   >>> adj.
+winter               >>> 冬天                                     >>> noun
+wise                 >>> 明智的，有智慧的                         >>> adj.
+wish                 >>> 希望，祝福                               >>> noun verb
+with                 >>> 跟，和…在一起                           >>> prep.
+without              >>> 沒有…                                   >>> prep.
+woman                >>> 女人                                     >>> noun
+women                >>> 女人(複數)                               >>> noun
+wonderful            >>> 美好的                                   >>> adj.
+word                 >>> 字                                       >>> noun
+work                 >>> 工作                                     >>> noun verb
+workbook             >>> 工作簿／練習簿                           >>> noun
+worker               >>> 工人                                     >>> noun
+world                >>> 世界                                     >>> noun
+worry                >>> 擔心                                     >>> noun verb
+would                >>> 會                                       >>> v.aux
+write                >>> 寫                                       >>> verb
+writer               >>> 作家                                     >>> noun
+wrong                >>> 錯誤的                                   >>> adj.
+X'mas                >>> 聖誕節                                   >>> noun
+yeah                 >>> =yes                                     >>> adv.
+year                 >>> 年                                       >>> noun
+yellow               >>> 黃色                                     >>> noun adj.
+yes                  >>> 是                                       >>> adv.
+yesterday            >>> 昨天                                     >>> noun adv.
+yet                  >>> 尚未                                     >>> adv.
+you                  >>> 你                                       >>> pron.
+young                >>> 年輕的                                   >>> adj. noun
+younger              >>> 較年輕的                                 >>> adj.
+your                 >>> 你(們)的                                 >>> pron.
+yours                >>> 你(們)的東西                             >>> pron.
+yourself             >>> 你自己                                   >>> pron.
+zebra                >>> 斑馬                                     >>> noun
+zero                 >>> 零；零度                                
+zip                  >>> 有拉鍊的／電腦的壓縮檔                  
+zone                 >>> 範圍，區域                              
+zoo                  >>> 動物園                                   >>> noun
