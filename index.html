@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (res.status === 'success') {
           teacherSelect.innerHTML = '';
           if (res.teachers && res.teachers.length > 0) {
-            teacherSelect.add(new Option('請選擇任課教師', ''));
+            teacherSelect.add(new Option('🌱 自主練習（不上傳成績）', 'PRACTICE'));
             res.teachers.forEach(function(t) {
               teacherSelect.add(new Option(t.name, t.account));
             });
@@ -915,7 +915,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (isFinished) {
       // 防誤傳保護：若總作答題數 <= 3 題，不將成績上傳至教師資料庫
-      if (answeredCount <= 3) {
+      if (teacherSelect.value === 'PRACTICE') {
+  statusMsg.textContent = '🌱 自主練習完成（成績不上傳）';
+  openResultModal('🌱 自主練習結算成績', false);
+} else if (answeredCount <= 3) {
         statusMsg.textContent = '作答未超過 3 題，成績不予上傳登錄';
         openResultModal('測驗結束（作答未滿 4 題不登錄成績）', false);
       } else {
