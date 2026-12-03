@@ -82,7 +82,7 @@
   <div class="toolbar">
     <div class="tool-group">
       <span>任課教師：</span>
-      <select id="teacher-select"><option value="">載入中...</option></select>
+      <select id="teacher-select"><option value="PRACTICE" selected>🌱 自主練習（不上傳成績）</option></select>
     </div>
     <div class="tool-group">
       <span>題庫：</span>
@@ -153,7 +153,7 @@
   <div class="main-stage">
     <div class="credit-banner">感謝 NTUT SPELLER 開發者陳偉凱，本系統為基於此基礎進行開發。</div>
     <div class="status-header-row">
-      <div class="mode-tag" id="status-hint">請選擇任課教師、題庫、題型、年級班級座號與字母範圍後按「開始」</div>
+      <div class="mode-tag" id="status-hint">目前為「🌱 自主練習（不上傳成績）」，可直接按「開始」；要登錄成績請先選任課教師</div>
       <div class="streak-badge" id="streak-badge">🔥 連勝：<span id="streak-num">0</span> 題</div>
     </div>
     
@@ -255,6 +255,10 @@ document.addEventListener('DOMContentLoaded', function() {
   const btnTeacher = document.getElementById('btn-teacher');
   const statusMsg = document.getElementById('status-msg');
 
+  function isPracticeMode() {
+    return teacherSelect.value === 'PRACTICE';
+  }
+
   // ==================== 鎖定 / 解鎖學生身分選單（前3題可改，超過3題鎖定） ====================
   function setIdentityLocked(locked) {
     teacherSelect.disabled = locked;
@@ -266,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // ==================== 依所選任課教師動態刷新題庫下拉選單 ====================
   function rebuildBankOptions(preserveCurrentSelection) {
     const prevVal = preserveCurrentSelection ? bankSelect.value : 'file:國中1200單全.txt';
-    const selectedTeacherAcc = teacherSelect.value;
+    const selectedTeacherAcc = isPracticeMode() ? '' : teacherSelect.value;
 
     bankSelect.innerHTML =
       '<option value="file:國中1200單全.txt">國中1200單全</option>' +
@@ -474,13 +478,11 @@ document.addEventListener('DOMContentLoaded', function() {
       .then(function(res) {
         if (res.status === 'success') {
           teacherSelect.innerHTML = '';
+          teacherSelect.add(new Option('🌱 自主練習（不上傳成績）', 'PRACTICE'));
           if (res.teachers && res.teachers.length > 0) {
-            teacherSelect.add(new Option('請選擇任課教師', ''));
             res.teachers.forEach(function(t) {
               teacherSelect.add(new Option(t.name, t.account));
             });
-          } else {
-            teacherSelect.add(new Option('尚未建立教師帳號（請點右側教師後台註冊）', ''));
           }
 
           customBanksMap = {};
@@ -494,11 +496,11 @@ document.addEventListener('DOMContentLoaded', function() {
           restoreStudentProfile();
           rebuildBankOptions(true);
         } else {
-          teacherSelect.innerHTML = '<option value="">後端回應異常，請重新整理</option>';
+          teacherSelect.innerHTML = '<option value="PRACTICE">🌱 自主練習（不上傳成績）</option>';
         }
       })
       .catch(function() {
-        teacherSelect.innerHTML = '<option value="">無法連線至教師資料庫（請確認 GAS 權限為「所有人」）</option>';
+        teacherSelect.innerHTML = '<option value="PRACTICE">🌱 自主練習（離線／未連教師庫）</option>';
         restoreStudentProfile();
       });
   }
@@ -509,7 +511,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const bankName = bankSelect.options[bankSelect.selectedIndex].text;
     statusMsg.textContent = '正在載入「' + bankName + '」...';
 
-    // 判斷是否為老師統一出的隨堂考卷
     if (val.indexOf('exam:') === 0) {
       isFixedExamMode = true;
       const key = val.substring(5);
@@ -615,15 +616,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateHeaderTag() {
     const bankName = bankSelect.options[bankSelect.selectedIndex].text;
-    const teacherName = teacherSelect.value ? teacherSelect.options[teacherSelect.selectedIndex].text : '未選教師';
     const modeLabel = quizTypeSelect.value === 'choice' ? '四選一選擇題' : '克漏字拼字';
+    if (isPracticeMode()) {
+      document.getElementById('status-hint').textContent = '🌱 自主練習（' + modeLabel + '）｜題庫：' + bankName + '｜成績不上傳';
+      return;
+    }
+    const teacherName = teacherSelect.value ? teacherSelect.options[teacherSelect.selectedIndex].text : '未選教師';
     const lockNote = currentIndex < 3 ? '（前 3 題內若選錯座號仍可修改）' : '（🔒 座號已鎖定）';
     document.getElementById('status-hint').textContent = modeLabel + '｜指導：' + teacherName + '｜題庫：' + bankName + '｜' + getStudentLabel() + ' ' + lockNote;
   }
 
   function startQuiz() {
     if (!teacherSelect.value) {
-      alert('請先在左上角選擇您的「任課教師」再開始測驗！');
+      alert('請先在左上角選擇「🌱 自主練習」或您的「任課教師」再開始測驗！');
       return;
     }
     if (allWords.length === 0) {
@@ -663,7 +668,6 @@ document.addEventListener('DOMContentLoaded', function() {
     isRunning = true;
     elapsedSeconds = 0;
 
-    // 測驗開始時鎖定題庫與範圍，但前 3 題保持座號可微調
     bankSelect.disabled = true;
     quizTypeSelect.disabled = true;
     rangeStart.disabled = true;
@@ -745,7 +749,6 @@ document.addEventListener('DOMContentLoaded', function() {
     clozeAttempts = 0;
     clozeRevealedCount = 0;
 
-    // 超過第 3 題（進入第 4 題，index >= 3）即永久鎖定教師、年級、班級、座號，防止考差偷改座號
     if (currentIndex >= 3) {
       setIdentityLocked(true);
     }
@@ -903,7 +906,6 @@ document.addEventListener('DOMContentLoaded', function() {
     btnSpeak.disabled = true;
     setPadDisabled(true);
 
-    // 恢復工具列選單操作權
     setIdentityLocked(false);
     bankSelect.disabled = false;
     quizTypeSelect.disabled = false;
@@ -914,13 +916,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (isFinished) {
-      // 防誤傳保護：若總作答題數 <= 3 題，不將成績上傳至教師資料庫
-      if (answeredCount <= 3) {
+      if (isPracticeMode()) {
+        statusMsg.textContent = '🌱 自主練習完成（成績不上傳）';
+        openResultModal('🌱 自主練習結算（不上傳成績）', false, true);
+      } else if (answeredCount <= 3) {
         statusMsg.textContent = '作答未超過 3 題，成績不予上傳登錄';
-        openResultModal('測驗結束（作答未滿 4 題不登錄成績）', false);
+        openResultModal('測驗結束（作答未滿 4 題不登錄成績）', false, false);
       } else {
         statusMsg.textContent = '測驗完成！正在上傳成績...';
-        openResultModal('本次測驗結算成績', true);
+        openResultModal('本次測驗結算成績', true, false);
       }
     } else {
       statusMsg.textContent = '測驗已手動中止（未上傳成績）';
@@ -933,7 +937,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
@@ -994,16 +998,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function openResultModal(title, shouldUpload) {
+  function openResultModal(title, shouldUpload, isPractice) {
     document.getElementById('modal-title').textContent = title;
     const total = quizList.length || 1;
     const score = Math.round((correctCount / total) * 100);
     const teacherName = teacherSelect.value ? teacherSelect.options[teacherSelect.selectedIndex].text : '未指定';
+    const studentInfo = isPractice ? '🌱 自主練習' : (teacherName + ' | <strong>學生：</strong>' + getStudentLabel());
 
-    let html = '<p><strong>任課教師：</strong>' + teacherName + ' | <strong>學生：</strong>' + getStudentLabel() + ' | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>最高連勝：</strong>🔥 ' + maxStreak + ' 題 | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>';
+    let html = '<p><strong>模式/教師：</strong>' + studentInfo + ' | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>最高連勝：</strong>🔥 ' + maxStreak + ' 題 | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>';
     
     if (shouldUpload) {
       html += '<div id="upload-status" style="padding:8px 12px; background:#eff6ff; border-radius:6px; color:#1d4ed8; font-weight:bold; margin-bottom:10px;">⏳ 正在將成績傳送給「' + teacherName + '」...</div>';
+    } else if (isPractice) {
+      html += '<div style="padding:8px 12px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:6px; color:#065f46; font-weight:bold; margin-bottom:10px;">🌱 本次為「自主練習」，成績不上傳至教師後台；錯題已自動收入個人錯題本供您複習。</div>';
     } else {
       html += '<div style="padding:8px 12px; background:#fef3c7; border:1px solid #f59e0b; border-radius:6px; color:#92400e; font-weight:bold; margin-bottom:10px;">⚠️ 提醒：本次總作答題數僅 ' + answeredCount + ' 題（未超過 3 題門檻），為避免選錯座號誤傳，系統未將此筆成績登錄至教師後台。</div>';
     }
