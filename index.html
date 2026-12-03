@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return r.json();
       })
       .then(function(res) {
-        if (res && res.status === 'success') {
+        if (res.status === 'success') {
           teacherSelect.innerHTML = '';
           if (res.teachers && res.teachers.length > 0) {
             teacherSelect.add(new Option('請選擇任課教師', ''));
@@ -610,7 +610,7 @@ document.addEventListener('DOMContentLoaded', function() {
       })
       .then(function(text) {
         parseTxt(text);
-        if (allWords.length === 0) loadBackupBank('外部單字檔格式未解析出字詞');
+        if (allWords.length === 0) loadBackupBank('外部單字檔無有效資料');
         else updateAvailableInfo(bankName);
       })
       .catch(function() {
@@ -1501,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', function() {
           msg.style.color = '#15803d';
           msg.textContent = '✅ 已成功抽出 ' + selectedLines.length + ' 題並掛載至「' + currentTeacherName + '」名下！';
           document.getElementById('exam-name').value = '';
-
+          
           classExamsList = classExamsList.filter(function(e) { return !(e.name === examName && e.ownerAccount === currentTeacherAccount); });
           classExamsList.push({
             name: examName,
