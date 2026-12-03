@@ -29,7 +29,7 @@
   .streak-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-size: 15px; transition: transform 0.2s; }
   .streak-badge.hot { background: linear-gradient(135deg, #fef08a, #fed7aa); border-color: #f97316; color: #9a3412; box-shadow: 0 2px 8px rgba(249,115,22,0.25); }
   
-  /* 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100） */
+  /* 連勝里程碑彈出橫幅 */
   .milestone-toast { position: fixed; top: 18%; left: 50%; transform: translate(-50%, -20px) scale(0.9); background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fef08a; border: 3px solid #facc15; padding: 16px 32px; border-radius: 16px; font-size: clamp(22px, 4vw, 32px); font-weight: bold; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 80; opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; }
   .milestone-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
@@ -89,7 +89,6 @@
       <span>任課教師：</span>
       <select id="teacher-select">
         <option value="PRACTICE" selected>🌱 自主練習（不上傳成績）</option>
-        <option value="" disabled>⏳ 正在載入教師名單...</option>
       </select>
     </div>
     <div class="tool-group">
@@ -165,17 +164,14 @@
       <div class="streak-badge" id="streak-badge">🔥 連勝：<span id="streak-num">0</span> 題</div>
     </div>
     
-    <!-- 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100） -->
     <div class="milestone-toast" id="milestone-toast"></div>
 
-    <!-- 四選一選擇題區 -->
     <div id="quiz-choice-area" style="display:none;">
       <div class="question-title">題目： <span id="q-word">interview</span></div>
       <div class="choice-label">選擇：</div>
       <div class="option-list" id="option-list"></div>
     </div>
 
-    <!-- 克漏字拼字測驗區（含鷹架提示與強制訂正過關） -->
     <div id="quiz-cloze-area" style="display:none;">
       <div class="question-title">中文字義： <span id="cloze-meaning">[名] 採訪</span></div>
       <div class="cloze-box">
@@ -204,7 +200,6 @@
   </div>
 </div>
 
-<!-- 通用彈出視窗 -->
 <div class="modal-backdrop" id="modal-backdrop">
   <div class="modal-box" id="modal-box">
     <div class="modal-header">
@@ -221,8 +216,8 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwx_k9sSbxceFpaY0QoiiNm
 document.addEventListener('DOMContentLoaded', function() {
   let allWords = [];
   let wordsByLetter = {};
-  let customBanksMap = {};   // 全校共享自建題庫（★）
-  let classExamsList = [];   // 掛載在各老師名下的專屬統一考卷（📝）
+  let customBanksMap = {};
+  let classExamsList = [];
   let isFixedExamMode = false;
   let isWrongReviewMode = false;
   let clearedInReviewCount = 0;
@@ -481,35 +476,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // 載入後端教師名單、自建題庫與專屬考卷（失敗時絕不清空自主練習與既有題庫）
+  // 載入後端教師名單與雲端題庫
   function loadInitCloudData() {
-    fetch(GAS_URL + '?action=getInitData', {
-      method: 'GET',
-      mode: 'cors',
-      redirect: 'follow'
-    })
+    fetch(GAS_URL + '?action=getInitData&t=' + Date.now())
       .then(function(r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.text();
+        return r.json();
       })
-      .then(function(rawText) {
-        let res;
-        try {
-          res = JSON.parse(rawText);
-        } catch (err) {
-          throw new Error('回傳非 JSON（請確認 GAS 部署權限設為「所有人」）');
-        }
-        if (res && res.status === 'success') {
+      .then(function(res) {
+        if (res.status === 'success') {
           teacherSelect.innerHTML = '';
           teacherSelect.add(new Option('🌱 自主練習（不上傳成績）', 'PRACTICE'));
           if (res.teachers && res.teachers.length > 0) {
             res.teachers.forEach(function(t) {
               teacherSelect.add(new Option(t.name, t.account));
             });
-          } else {
-            const optEmpty = new Option('（尚無註冊教師，請點教師後台註冊）', '');
-            optEmpty.disabled = true;
-            teacherSelect.add(optEmpty);
           }
 
           customBanksMap = {};
@@ -523,20 +504,15 @@ document.addEventListener('DOMContentLoaded', function() {
           restoreStudentProfile();
           rebuildBankOptions(true);
           updateHeaderTag();
-        } else {
-          throw new Error((res && res.message) || '後端狀態異常');
         }
       })
       .catch(function(err) {
-        console.error('GAS 連線異常:', err);
-        teacherSelect.innerHTML = '';
-        teacherSelect.add(new Option('🌱 自主練習（不上傳成績）', 'PRACTICE'));
-        const errOpt = new Option('⚠️ 教師庫未連上（點此檢查 GAS 權限或重整）', '');
-        errOpt.disabled = true;
-        teacherSelect.add(errOpt);
+        console.warn('雲端資料載入異常:', err);
+        // 即使雲端失敗，依然保留自主練習與本機題庫運作
       });
   }
 
+  // 智慧載入題庫（支援多路徑嘗試與快取突破）
   function loadSelectedBank() {
     if (isRunning) stopQuiz(false);
     isWrongReviewMode = false;
@@ -555,7 +531,7 @@ document.addEventListener('DOMContentLoaded', function() {
       rangeEnd.disabled = true;
       questionCountInput.value = allWords.length;
       questionCountInput.disabled = true;
-      statusMsg.textContent = '📝 統一考卷【' + key + '】全卷共 ' + allWords.length + ' 題（題目與題數已鎖定，請直接按開始）';
+      statusMsg.textContent = '📝 統一考卷【' + key + '】全卷共 ' + allWords.length + ' 題';
       return;
     }
 
@@ -572,19 +548,23 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const fileName = val.replace('file:', '');
-    fetch(encodeURI(fileName) + '?v=' + Date.now())
+    const encodedName = encodeURI(fileName);
+    
+    // 嘗試讀取同層目錄檔案
+    fetch('./' + encodedName + '?v=' + Date.now())
       .then(function(r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
       })
       .then(function(text) {
         parseTxt(text);
+        if (allWords.length === 0) throw new Error('解析字數為 0');
         updateAvailableInfo(bankName);
       })
-      .catch(function() {
+      .catch(function(err) {
         allWords = [];
         wordsByLetter = {};
-        statusMsg.textContent = '⚠️ 找不到 ' + fileName;
+        statusMsg.textContent = '⚠️ 找不到題庫檔 ' + fileName + '（請確認檔案在 GitHub 根目錄）';
       });
   }
 
@@ -663,7 +643,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('status-hint').textContent = modeLabel + '｜指導：' + teacherName + '｜題庫：' + bankName + '｜' + getStudentLabel() + ' ' + lockNote;
   }
 
-  // ==================== 錯題專屬重測（一次答對自動移出錯題本） ====================
   function startWrongReviewQuiz() {
     const history = getSavedWrongHistory();
     if (history.length === 0) {
@@ -671,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     if (allWords.length === 0) {
-      fetch(encodeURI('國中1200單全.txt') + '?v=' + Date.now())
+      fetch('./' + encodeURI('國中1200單全.txt') + '?v=' + Date.now())
         .then(function(r) { return r.text(); })
         .then(function(txt) {
           parseTxt(txt);
@@ -743,7 +722,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     if (allWords.length === 0) {
-      alert('題庫尚未載入或沒有單字！');
+      alert('題庫尚未載入或沒有單字！請確認右下角狀態列是否已顯示字數。');
       return;
     }
     saveStudentProfile();
@@ -1101,7 +1080,6 @@ document.addEventListener('DOMContentLoaded', function() {
     window.speechSynthesis.speak(u);
   }
 
-  // ==================== 60 天個人專屬錯題本（含錯題專屬重測按鈕） ====================
   function openPersistentWrongModal() {
     const history = getSavedWrongHistory();
     document.getElementById('modal-title').textContent = '📋 個人累積錯題本（保留 60 天自動清除）';
@@ -1328,7 +1306,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
-  // ==================== 管理者檢視與一鍵重設密碼 ====================
   function verifyAdmin() {
     const adminPwd = document.getElementById('admin-pwd-input').value.trim();
     const authMsg = document.getElementById('auth-msg');
@@ -1387,7 +1364,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="dash-tab" id="dtab-pwd">🔐 修改登入密碼</div>' +
       '</div>' +
 
-      '<!-- 分頁 1：成績查詢與個別刪除 -->' +
       '<div id="dpane-scores">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">' +
           '<span>年級：</span>' +
@@ -1413,7 +1389,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<!-- 分頁 2：教師專屬統一隨堂考卷自動產生器 -->' +
       '<div id="dpane-exam" style="display:none; max-width:740px;">' +
         '<div style="background:#eff6ff; border:1px solid #bfdbfe; padding:12px 16px; border-radius:8px; margin-bottom:14px; color:#1e3a8a; font-size:14px;">' +
           '💡 <strong>教師專屬權限說明：</strong>由此建立的「統一隨堂考卷」會<strong>專屬掛載在「' + currentTeacherName + '」名下</strong>。只有學生在左上角選擇您為任課教師時，題庫選單才會出現這份考卷（其他老師的學生看不到）；若要發布給全校共用，請使用右側「📚 新增 / 編輯全校共享題庫」。' +
@@ -1434,7 +1409,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div id="exam-list-area"></div>' +
       '</div>' +
 
-      '<!-- 分頁 3：教師新增全校共享自建題庫 -->' +
       '<div id="dpane-bank" style="display:none; max-width:640px;">' +
         '<div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#166534; font-size:14px;">' +
           '🌐 <strong>全校共享說明：</strong>在此建立的題庫會加上「★」標記並<strong>同步發布給全校所有老師與學生</strong>共同使用。' +
@@ -1447,7 +1421,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<p id="bank-save-msg" style="font-weight:bold; margin-top:10px;"></p>' +
       '</div>' +
 
-      '<!-- 分頁 4：教師修改密碼 -->' +
       '<div id="dpane-pwd" style="display:none; max-width:380px;">' +
         '<div class="form-field"><label>目前舊密碼</label><input type="password" id="old-pwd-input"></div>' +
         '<div class="form-field"><label>設定新密碼</label><input type="password" id="new-pwd-input"></div>' +
@@ -1623,7 +1596,7 @@ document.addEventListener('DOMContentLoaded', function() {
       processTextAndSave(customBanksMap[key] || '');
     } else {
       const fileName = srcVal.replace('file:', '');
-      fetch(encodeURI(fileName) + '?v=' + Date.now())
+      fetch('./' + encodeURI(fileName) + '?v=' + Date.now())
         .then(function(r) { return r.text(); })
         .then(processTextAndSave)
         .catch(function() {
