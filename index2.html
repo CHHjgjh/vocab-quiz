@@ -29,7 +29,7 @@
   .streak-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-size: 15px; transition: transform 0.2s; }
   .streak-badge.hot { background: linear-gradient(135deg, #fef08a, #fed7aa); border-color: #f97316; color: #9a3412; box-shadow: 0 2px 8px rgba(249,115,22,0.25); }
   
-  /* 連勝里程碑彈出橫幅（5, 10, 15 ... 100, 110 ... 200+） */
+  /* 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100, 110 ... 200+） */
   .milestone-toast { position: fixed; top: 18%; left: 50%; transform: translate(-50%, -20px) scale(0.9); background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fef08a; border: 3px solid #facc15; padding: 16px 32px; border-radius: 16px; font-size: clamp(22px, 4vw, 32px); font-weight: bold; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 80; opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; }
   .milestone-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 跨回合累積連勝激勵系統（5, 10, 15 ... 100, 110 ... 200+） ====================
+  // ==================== 跨回合累積連勝激勵系統（5, 10, 15, 20 ... 100, 110 ... 200+） ====================
   function loadSavedStreak() {
     try {
       const saved = JSON.parse(localStorage.getItem(STREAK_STORAGE_KEY) || '{}');
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (streak >= 300) title = '🌌 宇宙級傳說！連續答對 ' + streak + ' 題達成！';
     else if (streak >= 200) title = '🌟 傳說級神人！連續答對 ' + streak + ' 題達成！';
     else if (streak >= 150) title = '💎 爐火純青！連續答對 ' + streak + ' 題！';
-    else if (streak >= 100) title = '👑 滿分神人！連續答對 ' + streak + ' 題達成！';
+    else if (streak >= 100) title = '👑 滿分神人！連續答對 100 題達成！';
     else if (streak >= 50) title = '🏆 勢不可擋！連續答對 ' + streak + ' 題！';
     else if (streak >= 20) title = '🚀 超強記憶力！連續答對 ' + streak + ' 題！';
     else if (streak >= 10) title = '🔥 手感發燙！連續答對 ' + streak + ' 題！';
@@ -992,7 +992,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
