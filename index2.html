@@ -29,7 +29,7 @@
   .streak-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-size: 15px; transition: transform 0.2s; }
   .streak-badge.hot { background: linear-gradient(135deg, #fef08a, #fed7aa); border-color: #f97316; color: #9a3412; box-shadow: 0 2px 8px rgba(249,115,22,0.25); }
   
-  /* 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100） */
+  /* 連勝里程碑彈出橫幅（5, 10, 15 ... 100, 110 ... 200+） */
   .milestone-toast { position: fixed; top: 18%; left: 50%; transform: translate(-50%, -20px) scale(0.9); background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fef08a; border: 3px solid #facc15; padding: 16px 32px; border-radius: 16px; font-size: clamp(22px, 4vw, 32px); font-weight: bold; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 80; opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; }
   .milestone-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
@@ -165,7 +165,7 @@
       <div class="streak-badge" id="streak-badge">🔥 連勝：<span id="streak-num">0</span> 題</div>
     </div>
     
-    <!-- 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100） -->
+    <!-- 連勝里程碑彈出橫幅（5, 10, 15, 20 ... 100, 110 ... 200+） -->
     <div class="milestone-toast" id="milestone-toast"></div>
 
     <!-- 四選一選擇題區 -->
@@ -245,6 +245,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const WRONG_STORAGE_KEY = 'vocab_quiz_wrong_history_v1';
   const PROFILE_KEY = 'vocab_student_profile_v1';
+  const STREAK_STORAGE_KEY = 'vocab_quiz_streak_v1';
   const SIXTY_DAYS_MS = 60 * 24 * 60 * 60 * 1000;
 
   const modeSelect = document.getElementById('mode-select');
@@ -324,7 +325,26 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 連續答對激勵系統（5, 10, 15, 20 ... 100） ====================
+  // ==================== 跨回合累積連勝激勵系統（5, 10, 15 ... 100, 110 ... 200+） ====================
+  function loadSavedStreak() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STREAK_STORAGE_KEY) || '{}');
+      currentStreak = Number(saved.currentStreak) || 0;
+      maxStreak = Number(saved.maxStreak) || 0;
+      document.getElementById('streak-num').textContent = currentStreak;
+      document.getElementById('streak-badge').classList.toggle('hot', currentStreak >= 5);
+    } catch (e) {}
+  }
+
+  function saveStreakState() {
+    try {
+      localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify({
+        currentStreak: currentStreak,
+        maxStreak: maxStreak
+      }));
+    } catch (e) {}
+  }
+
   function playMilestoneSound(streak) {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -349,7 +369,10 @@ document.addEventListener('DOMContentLoaded', function() {
   function showMilestoneToast(streak) {
     const toast = document.getElementById('milestone-toast');
     let title = '🎉 太棒了！連續答對 ' + streak + ' 題！';
-    if (streak === 100) title = '👑 滿分神人！連續答對 100 題達成！';
+    if (streak >= 300) title = '🌌 宇宙級傳說！連續答對 ' + streak + ' 題達成！';
+    else if (streak >= 200) title = '🌟 傳說級神人！連續答對 ' + streak + ' 題達成！';
+    else if (streak >= 150) title = '💎 爐火純青！連續答對 ' + streak + ' 題！';
+    else if (streak >= 100) title = '👑 滿分神人！連續答對 ' + streak + ' 題達成！';
     else if (streak >= 50) title = '🏆 勢不可擋！連續答對 ' + streak + ' 題！';
     else if (streak >= 20) title = '🚀 超強記憶力！連續答對 ' + streak + ' 題！';
     else if (streak >= 10) title = '🔥 手感發燙！連續答對 ' + streak + ' 題！';
@@ -371,7 +394,8 @@ document.addEventListener('DOMContentLoaded', function() {
       if (currentStreak > maxStreak) maxStreak = currentStreak;
       numEl.textContent = currentStreak;
       badge.classList.toggle('hot', currentStreak >= 5);
-      if (currentStreak >= 5 && currentStreak <= 100 && currentStreak % 5 === 0) {
+      if ((currentStreak >= 5 && currentStreak <= 100 && currentStreak % 5 === 0) ||
+          (currentStreak > 100 && currentStreak % 10 === 0)) {
         showMilestoneToast(currentStreak);
       }
     } else {
@@ -379,6 +403,7 @@ document.addEventListener('DOMContentLoaded', function() {
       numEl.textContent = '0';
       badge.classList.remove('hot');
     }
+    saveStreakState();
   }
 
   // ==================== 學生身分自動記憶 ====================
@@ -690,10 +715,7 @@ document.addEventListener('DOMContentLoaded', function() {
     currentIndex = 0;
     answeredCount = 0;
     correctCount = 0;
-    currentStreak = 0;
-    maxStreak = 0;
-    document.getElementById('streak-num').textContent = '0';
-    document.getElementById('streak-badge').classList.remove('hot');
+    // 保留 currentStreak 與 maxStreak，讓連勝可以跨回合累積衝刺 200+ 題
     wrongRecords = [];
     isRunning = true;
     elapsedSeconds = 0;
@@ -970,7 +992,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
@@ -1039,8 +1061,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const teacherName = teacherSelect.value ? teacherSelect.options[teacherSelect.selectedIndex].text : '未指定';
 
     let html = isPractice
-      ? '<p><strong>模式：</strong>🌱 自主練習 | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>最高連勝：</strong>🔥 ' + maxStreak + ' 題 | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>'
-      : '<p><strong>任課教師：</strong>' + teacherName + ' | <strong>學生：</strong>' + getStudentLabel() + ' | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>最高連勝：</strong>🔥 ' + maxStreak + ' 題 | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>';
+      ? '<p><strong>模式：</strong>🌱 自主練習 | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>目前連勝：</strong>🔥 ' + currentStreak + ' 題（歷史最高 ' + maxStreak + ' 題） | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>'
+      : '<p><strong>任課教師：</strong>' + teacherName + ' | <strong>學生：</strong>' + getStudentLabel() + ' | <strong>答對：</strong>' + correctCount + ' / ' + quizList.length + ' 題 | <strong>目前連勝：</strong>🔥 ' + currentStreak + ' 題（歷史最高 ' + maxStreak + ' 題） | <strong>得分：</strong><span style="color:#dc2626;font-size:22px;font-weight:bold;">' + score + '</span> 分</p>';
     
     if (shouldUpload) {
       html += '<div id="upload-status" style="padding:8px 12px; background:#eff6ff; border-radius:6px; color:#1d4ed8; font-weight:bold; margin-bottom:10px;">⏳ 正在將成績傳送給「' + teacherName + '」...</div>';
@@ -1657,6 +1679,7 @@ document.addEventListener('DOMContentLoaded', function() {
   restoreStudentProfile();
   updateModeDisplay();
   updateWrongBadge();
+  loadSavedStreak();
   loadInitCloudData();
   loadSelectedBank();
 });
