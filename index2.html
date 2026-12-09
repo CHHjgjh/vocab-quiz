@@ -60,15 +60,15 @@
 
   /* 彈出視窗與後台 */
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-  .modal-box { background: #fff; border-radius: 10px; max-width: 1060px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25); font-family: "Microsoft JhengHei", sans-serif; }
+  .modal-box { background: #fff; border-radius: 10px; max-width: 1120px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25); font-family: "Microsoft JhengHei", sans-serif; }
   .modal-header { padding: 14px 20px; background: #1e3a8a; color: #fff; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
   .modal-body { padding: 20px; overflow-y: auto; font-size: 15px; }
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
   th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
   th { background: #f1f5f9; position: sticky; top: 0; z-index: 2; }
-  .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .stat-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; text-align: center; }
-  .stat-num { font-size: 24px; font-weight: bold; color: #1d4ed8; }
+  .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .stat-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: bold; color: #1d4ed8; }
   .auth-tabs, .dash-tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px; gap: 4px; }
   .auth-tab, .dash-tab { padding: 10px 14px; font-weight: bold; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; margin-bottom: -2px; }
   .auth-tab.active, .dash-tab.active { color: #1d4ed8; border-bottom-color: #1d4ed8; }
@@ -76,6 +76,17 @@
   .form-field label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 4px; color: #334155; }
   .form-field input, .form-field textarea, .form-field select { width: 100%; padding: 9px 10px; font-size: 15px; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  /* 教師後台：評量過關與缺考名單追蹤面板 */
+  .eval-panel { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .eval-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1; }
+  .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .eval-box { border-radius: 6px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }
+  .eval-box.fail { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .eval-box.missing { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+  .eval-box.pass { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+  .eval-box-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .seat-chip { display: inline-block; padding: 2px 7px; margin: 2px 3px 2px 0; border-radius: 4px; font-weight: bold; font-size: 13px; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.12); }
 </style>
 </head>
 <body>
@@ -1274,19 +1285,19 @@ document.addEventListener('DOMContentLoaded', function() {
     };
   }
 
-  // ==================== 教師後台主控台 ====================
+  // ==================== 教師後台主控台（含評量過關與補考追蹤看板） ====================
   function renderTeacherDashboard() {
     document.getElementById('modal-title').textContent = '👩‍🏫 教師後台｜目前登入：' + currentTeacherName;
     const body = document.getElementById('modal-body');
     body.innerHTML = 
       '<div class="dash-tabs">' +
-        '<div class="dash-tab active" id="dtab-scores">📊 成績查詢與管理</div>' +
+        '<div class="dash-tab active" id="dtab-scores">📊 成績查詢與評量過關追蹤</div>' +
         '<div class="dash-tab" id="dtab-exam">📝 專屬統一隨堂考卷（掛載於本教師名下）</div>' +
         '<div class="dash-tab" id="dtab-bank">📚 新增 / 編輯全校共享題庫</div>' +
         '<div class="dash-tab" id="dtab-pwd">🔐 修改登入密碼</div>' +
       '</div>' +
 
-      '<!-- 分頁 1：成績查詢與個別刪除 -->' +
+      '<!-- 分頁 1：成績查詢、過關追蹤與個別刪除 -->' +
       '<div id="dpane-scores">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">' +
           '<span>年級：</span>' +
@@ -1304,8 +1315,19 @@ document.addEventListener('DOMContentLoaded', function() {
           '<button type="button" id="btn-delete-selected" class="tool-btn danger" style="margin-left:auto;">🗑️ 刪除勾選成績</button>' +
           '<button type="button" id="btn-export-csv" class="tool-btn">📥 匯出 CSV</button>' +
         '</div>' +
+
+        '<!-- 評量結果與補考達標追蹤面板 -->' +
+        '<div class="eval-panel">' +
+          '<div class="eval-controls">' +
+            '<strong>🎯 評量過關與缺考名單追蹤（同座號補考達標即自動從未通過名單剃除）：</strong>' +
+            '<label>及格標準：<input type="number" id="pass-threshold" value="80" min="0" max="100" style="width:68px;"> 分</label>' +
+            '<label>全班座號上限：1 ~ <input type="number" id="class-max-seat" value="30" min="1" max="50" style="width:62px;"> 號</label>' +
+          '</div>' +
+          '<div class="eval-grid" id="eval-summary-grid"></div>' +
+        '</div>' +
+
         '<div class="stat-cards" id="teacher-stats"></div>' +
-        '<div style="overflow-x:auto; max-height:46vh;">' +
+        '<div style="overflow-x:auto; max-height:40vh;">' +
           '<table><thead><tr><th style="width:36px;"><input type="checkbox" id="chk-all"></th><th>時間</th><th>年級</th><th>班級</th><th>座號</th><th>題庫/考卷</th><th>題型</th><th>答對/總題</th><th>得分</th><th>耗時</th><th>錯題明細</th></tr></thead>' +
           '<tbody id="teacher-tbody"></tbody></table>' +
         '</div>' +
@@ -1362,6 +1384,15 @@ document.addEventListener('DOMContentLoaded', function() {
     classExamsList.forEach(function(ex) {
       if (ex.ownerAccount === currentTeacherAccount) fBank.add(new Option(ex.name, ex.name));
     });
+    // 也把成績紀錄裡出現過但可能已刪除考卷的名稱自動補進篩選選單
+    const existingBankOpts = {};
+    Array.from(fBank.options).forEach(function(o) { existingBankOpts[o.value] = true; });
+    teacherRecordsCache.forEach(function(r) {
+      if (r.bank && !existingBankOpts[r.bank]) {
+        existingBankOpts[r.bank] = true;
+        fBank.add(new Option(r.bank, r.bank));
+      }
+    });
 
     const exSrc = document.getElementById('exam-source-bank');
     exSrc.add(new Option('國中1200單全', 'file:國中1200單全.txt'));
@@ -1389,8 +1420,11 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    ['filter-grade', 'filter-class', 'filter-seat', 'filter-bank'].forEach(function(id) {
+    ['filter-grade', 'filter-class', 'filter-seat', 'filter-bank', 'pass-threshold', 'class-max-seat'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', updateTeacherTable);
+      if (id === 'pass-threshold' || id === 'class-max-seat') {
+        document.getElementById(id).addEventListener('input', updateTeacherTable);
+      }
     });
     document.getElementById('chk-all').addEventListener('change', function(e) {
       document.querySelectorAll('.row-chk').forEach(function(c) { c.checked = e.target.checked; });
@@ -1545,17 +1579,120 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // ==================== 整合評量結果（補考過關剃除、未通過座號、缺考座號） ====================
+  function renderEvaluationSummary() {
+    const grid = document.getElementById('eval-summary-grid');
+    if (!grid) return;
+
+    const fg = document.getElementById('filter-grade').value;
+    const fc = document.getElementById('filter-class').value;
+    const fb = document.getElementById('filter-bank').value;
+    const passLine = Math.max(0, Math.min(100, Number(document.getElementById('pass-threshold').value) || 80));
+    const maxSeat = Math.max(1, Math.min(50, parseInt(document.getElementById('class-max-seat').value, 10) || 30));
+
+    // 針對目前篩選的年級、班級、題庫/考卷，統計每位同學的「最高得分」（不受單一座號篩選干擾）
+    const scopeRecords = teacherRecordsCache.filter(function(r) {
+      if (fg !== 'ALL' && r.grade !== fg) return false;
+      if (fc !== 'ALL' && r.className !== fc) return false;
+      if (fb !== 'ALL' && r.bank !== fb) return false;
+      return true;
+    });
+
+    const isSingleClass = (fg !== 'ALL' && fc !== 'ALL');
+    const studentMap = {}; // key -> { label, seatNum, bestScore, attempts }
+
+    scopeRecords.forEach(function(r) {
+      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      const key = isSingleClass
+        ? String(seatNum)
+        : (String(r.grade || '') + '_' + String(r.className || '') + '_' + String(seatNum));
+      const label = isSingleClass
+        ? (seatNum + '號')
+        : (String(r.grade || '').replace('年級', '') + String(r.className || '') + ' ' + seatNum + '號');
+      const sc = Number(r.score) || 0;
+
+      if (!studentMap[key]) {
+        studentMap[key] = { label: label, seatNum: seatNum, bestScore: sc, attempts: 1 };
+      } else {
+        studentMap[key].attempts++;
+        if (sc > studentMap[key].bestScore) {
+          studentMap[key].bestScore = sc;
+        }
+      }
+    });
+
+    const passedList = [];
+    const failedList = [];
+    Object.values(studentMap).sort(function(a, b) {
+      return a.seatNum - b.seatNum || a.label.localeCompare(b.label, 'zh-Hant');
+    }).forEach(function(st) {
+      if (st.bestScore >= passLine) {
+        passedList.push(st);
+      } else {
+        failedList.push(st);
+      }
+    });
+
+    const missingSeats = [];
+    if (isSingleClass) {
+      for (let s = 1; s <= maxSeat; s++) {
+        if (!studentMap[String(s)]) {
+          missingSeats.push(s + '號');
+        }
+      }
+    }
+
+    const failedHtml = failedList.length === 0
+      ? '<span style="color:#15803d;">🎉 太棒了！已測驗同學全數達標（≥' + passLine + '分）！</span>'
+      : failedList.map(function(st) {
+          const retryNote = st.attempts > 1 ? '・已考' + st.attempts + '次' : '';
+          return '<span class="seat-chip">' + st.label + '（最高 ' + st.bestScore + '分' + retryNote + '）</span>';
+        }).join('');
+
+    const missingHtml = !isSingleClass
+      ? '<span style="color:#78350f;">💡 請在上方選擇單一「年級」與「班級」，即可自動比對 1～' + maxSeat + ' 號缺考座號。</span>'
+      : (missingSeats.length === 0
+          ? '<span style="color:#15803d;">🎉 全班 1～' + maxSeat + ' 號皆已完成測驗！</span>'
+          : missingSeats.map(function(sLabel) {
+              return '<span class="seat-chip">' + sLabel + '</span>';
+            }).join(''));
+
+    const passedHtml = passedList.length === 0
+      ? '<span style="color:#64748b;">尚無達標紀錄</span>'
+      : passedList.map(function(st) {
+          const badge = st.attempts > 1 ? '（補考過・' + st.bestScore + '分）' : '（' + st.bestScore + '分）';
+          return '<span class="seat-chip">' + st.label + badge + '</span>';
+        }).join('');
+
+    grid.innerHTML =
+      '<div class="eval-box fail">' +
+        '<div class="eval-box-title"><span>❌ 未通過（低於 ' + passLine + ' 分）</span><span>' + failedList.length + ' 人</span></div>' +
+        '<div>' + failedHtml + '</div>' +
+      '</div>' +
+      '<div class="eval-box missing">' +
+        '<div class="eval-box-title"><span>⏳ 尚未參加測驗</span><span>' + (isSingleClass ? missingSeats.length + ' 人' : '需選單一班級') + '</span></div>' +
+        '<div>' + missingHtml + '</div>' +
+      '</div>' +
+      '<div class="eval-box pass">' +
+        '<div class="eval-box-title"><span>✅ 已達標通過（≥ ' + passLine + ' 分）</span><span>' + passedList.length + ' 人</span></div>' +
+        '<div>' + passedHtml + '</div>' +
+      '</div>';
+  }
+
   function updateTeacherTable() {
+    renderEvaluationSummary();
+
     const list = getFilteredRecords();
     const totalCount = list.length;
     const avgScore = totalCount ? Math.round(list.reduce(function(sum, r) { return sum + Number(r.score); }, 0) / totalCount) : 0;
-    const passCount = list.filter(function(r) { return Number(r.score) >= 60; }).length;
+    const passLine = Math.max(0, Math.min(100, Number(document.getElementById('pass-threshold').value) || 80));
+    const passCount = list.filter(function(r) { return Number(r.score) >= passLine; }).length;
     const passRate = totalCount ? Math.round((passCount / totalCount) * 100) : 0;
 
     document.getElementById('teacher-stats').innerHTML = 
-      '<div class="stat-card"><div>作答人次</div><div class="stat-num">' + totalCount + '</div></div>' +
+      '<div class="stat-card"><div>篩選作答人次</div><div class="stat-num">' + totalCount + '</div></div>' +
       '<div class="stat-card"><div>平均分數</div><div class="stat-num">' + avgScore + ' 分</div></div>' +
-      '<div class="stat-card"><div>及格率 (≥60分)</div><div class="stat-num">' + passRate + '%</div></div>';
+      '<div class="stat-card"><div>達標率 (≥' + passLine + '分)</div><div class="stat-num">' + passRate + '%</div></div>';
 
     document.getElementById('chk-all').checked = false;
     const tbody = document.getElementById('teacher-tbody');
@@ -1565,7 +1702,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     tbody.innerHTML = list.map(function(r) {
-      const scoreColor = Number(r.score) >= 60 ? '#15803d' : '#dc2626';
+      const scoreColor = Number(r.score) >= passLine ? '#15803d' : '#dc2626';
       return '<tr>' +
         '<td><input type="checkbox" class="row-chk" value="' + r.rowIndex + '"></td>' +
         '<td style="white-space:nowrap;">' + r.time + '</td>' +
