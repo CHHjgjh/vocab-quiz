@@ -240,8 +240,8 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwx_k9sSbxceFpaY0QoiiNm
 document.addEventListener('DOMContentLoaded', function() {
   let allWords = [];
   let wordsByLetter = {};
-  let customBanksMap = {};   // 全校共享自建題庫（★）
-  let classExamsList = [];   // 掛載在各老師名下的專屬統一考卷（📝）
+  let customBanksMap = {};
+  let classExamsList = [];
   let isFixedExamMode = false;
   let quizList = [];
   let currentIndex = 0;
@@ -290,7 +290,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const btnTeacher = document.getElementById('btn-teacher');
   const statusMsg = document.getElementById('status-msg');
 
-  // ==================== 隱私偏好記憶（前 10 名是否隱藏班級座號） ====================
   function getAnonPreference() {
     try {
       return localStorage.getItem(ANON_PREF_KEY) === '1';
@@ -305,15 +304,12 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch (e) {}
   }
 
-  // ==================== 題型比對輔助函式（區分四選一選擇題 vs 克漏字拼字） ====================
   function matchesQuizTypeFilter(recordQuizType, filterVal) {
     const qt = String(recordQuizType || '四選一選擇題');
     if (filterVal === 'cloze') return qt.indexOf('克漏字') !== -1 || qt.indexOf('拼字') !== -1;
-    // 預設選擇題：排除克漏字與紙筆補登
     return qt.indexOf('克漏字') === -1 && qt.indexOf('拼字') === -1 && qt.indexOf('紙筆') === -1;
   }
 
-  // ==================== 依年級判斷自編題庫所屬冊別與單元權限 ====================
   function detectBankGradeScope(bankName) {
     const s = String(bankName || '').toUpperCase();
     if (s.indexOf('[1-2冊]') !== -1 || /第?[12一二]冊|B[12]\b|七[上下]|國一/.test(s)) return '一年級';
@@ -388,7 +384,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 跨回合累積連勝激勵系統 ====================
   function loadSavedStreak() {
     try {
       const saved = JSON.parse(localStorage.getItem(STREAK_STORAGE_KEY) || '{}');
@@ -470,7 +465,6 @@ document.addEventListener('DOMContentLoaded', function() {
     saveStreakState();
   }
 
-  // ==================== 學生身分自動記憶 ====================
   function saveStudentProfile() {
     try {
       localStorage.setItem(PROFILE_KEY, JSON.stringify({
@@ -519,7 +513,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // ==================== 60 天個人專屬錯題本 ====================
   function getSavedWrongHistory() {
     try {
       const raw = localStorage.getItem(WRONG_STORAGE_KEY);
@@ -1062,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
@@ -1076,7 +1069,6 @@ document.addEventListener('DOMContentLoaded', function() {
     window.speechSynthesis.speak(u);
   }
 
-  // ==================== 60 天個人專屬錯題本 ====================
   function openPersistentWrongModal() {
     const history = getSavedWrongHistory();
     document.getElementById('modal-title').textContent = '📋 個人累積錯題本（保留 60 天自動清除）';
@@ -1123,7 +1115,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 學生端公開前 10 名連勝榮譽榜（區分 1200/B2000 × 選擇題/克漏字） ====================
   function openPublicLeaderboardModal() {
     document.getElementById('modal-title').textContent = '🏆 連勝榮譽榜（前 10 名風雲榜）';
     const isAnon = getAnonPreference();
@@ -1171,7 +1162,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('modal-backdrop').style.display = 'flex';
 
-    // 自動帶入學生目前主畫面所選的題庫與題型
     const curBankVal = bankSelect.value || '';
     if (curBankVal.indexOf('B2000') !== -1) {
       document.getElementById('pub-rank-bank').value = 'B2000';
@@ -1237,8 +1227,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!tSel || !tbody) return;
 
     const tAcc = tSel.value;
-    const bankFilter = bSel.value;   // '1200' or 'B2000'
-    const typeFilter = qSel.value;   // 'choice' or 'cloze'
+    const bankFilter = bSel.value;
+    const typeFilter = qSel.value;
     if (!tAcc) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">請先選擇任課教師以檢視該師門下排行榜</td></tr>';
       return;
@@ -1451,7 +1441,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ==================== 教師登入 / 註冊 / 管理者入口 ====================
   function openTeacherAuthModal() {
     document.getElementById('modal-title').textContent = '👩‍🏫 教師與系統管理後台';
     document.getElementById('modal-body').innerHTML = 
@@ -1549,7 +1538,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
-  // ==================== 免重新登入：即時重新整理最新成績 ====================
   function refreshTeacherScores(callback) {
     const btn = document.getElementById('btn-refresh-scores');
     if (!currentTeacherAccount || !currentTeacherPassword) return;
@@ -1587,7 +1575,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
-  // ==================== 管理者檢視與一鍵重設密碼 ====================
   function verifyAdmin() {
     const adminPwd = document.getElementById('admin-pwd-input').value.trim();
     const authMsg = document.getElementById('auth-msg');
@@ -1674,7 +1661,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 教師後台主控台 ====================
   function renderTeacherDashboard() {
     document.getElementById('modal-title').textContent = '👩‍🏫 教師後台｜目前登入：' + currentTeacherName;
     const body = document.getElementById('modal-body');
@@ -1688,7 +1674,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="dash-tab" id="dtab-pwd">🔐 修改登入密碼</div>' +
       '</div>' +
 
-      '<!-- 分頁 1：成績查詢、即時刷新、過關追蹤與個別刪除 -->' +
       '<div id="dpane-scores">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">' +
           '<span>年級：</span>' +
@@ -1708,7 +1693,6 @@ document.addEventListener('DOMContentLoaded', function() {
           '<button type="button" id="btn-export-csv" class="tool-btn">📥 匯出 CSV</button>' +
         '</div>' +
 
-        '<!-- 評量結果與補考達標追蹤面板 -->' +
         '<div class="eval-panel">' +
           '<div class="eval-controls">' +
             '<strong>🎯 評量過關與缺考名單追蹤（同座號補考達標即自動從未通過名單剃除）：</strong>' +
@@ -1725,7 +1709,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<!-- 分頁 2：教師直接輸入紙筆測驗成績 -->' +
       '<div id="dpane-manual" style="display:none;">' +
         '<div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#166534; font-size:14px;">' +
           '✍️ <strong>紙筆補登說明：</strong>針對未線上測驗或實施紙筆測驗的同學，請先選擇「年級、班級、測驗題庫」，勾選要補登的座號並輸入分數（綠色卡片代表該生目前已有成績），點擊下方按鈕即可一次寫入資料庫並更新過關名單。' +
@@ -1753,7 +1736,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<!-- 分頁 3：連勝排行榜（1200單 / B2000 × 四選一選擇題 / 克漏字拼字） -->' +
       '<div id="dpane-streak" style="display:none;">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#fff7ed; padding:10px; border-radius:8px; border:1px solid #fdba74;">' +
           '<span>榜單題庫：</span>' +
@@ -1782,7 +1764,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<!-- 分頁 4：教師專屬統一隨堂考卷自動產生器 -->' +
       '<div id="dpane-exam" style="display:none; max-width:740px;">' +
         '<div style="background:#eff6ff; border:1px solid #bfdbfe; padding:12px 16px; border-radius:8px; margin-bottom:14px; color:#1e3a8a; font-size:14px;">' +
           '💡 <strong>教師專屬權限說明：</strong>由此建立的「統一隨堂考卷」會<strong>專屬掛載在「' + currentTeacherName + '」名下</strong>。只有學生在左上角選擇您為任課教師時，題庫選單才會出現這份考卷。' +
@@ -1803,7 +1784,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div id="exam-list-area"></div>' +
       '</div>' +
 
-      '<!-- 分頁 5：教師新增全校共享自建題庫 -->' +
       '<div id="dpane-bank" style="display:none; max-width:660px;">' +
         '<div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#166534; font-size:14px;">' +
           '🌐 <strong>年級冊別自動分流：</strong>設定「適用年級與冊別」後，正式測驗時<strong>一年級學生只會看到 1～2 冊單元與 1200 單</strong>，<strong>二年級學生只會看到 3～4 冊單元與 1200 單</strong>。' +
@@ -1826,7 +1806,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<p id="bank-save-msg" style="font-weight:bold; margin-top:10px;"></p>' +
       '</div>' +
 
-      '<!-- 分頁 6：教師修改密碼 -->' +
       '<div id="dpane-pwd" style="display:none; max-width:380px;">' +
         '<div class="form-field"><label>目前舊密碼</label><input type="password" id="old-pwd-input"></div>' +
         '<div class="form-field"><label>設定新密碼</label><input type="password" id="new-pwd-input"></div>' +
@@ -1905,7 +1884,6 @@ document.addEventListener('DOMContentLoaded', function() {
     renderManualEntryGrid();
   }
 
-  // ==================== 紙筆成績批量補登網格與送出 ====================
   function renderManualEntryGrid() {
     const grid = document.getElementById('manual-seat-grid');
     if (!grid) return;
@@ -1914,7 +1892,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const mc = document.getElementById('manual-class').value;
     const mb = document.getElementById('manual-bank').value;
     const defScore = Number(document.getElementById('manual-default-score').value) || 80;
-    const maxSeat = Math.max(1, Math.min(50, parseInt(document.getElementById('class-max-seat') ? document.getElementById('class-max-seat').value : '30', 10) || 30));
+    const maxSeatEl = document.getElementById('class-max-seat');
+    const maxSeat = Math.max(1, Math.min(50, parseInt(maxSeatEl ? maxSeatEl.value : '30', 10) || 30));
 
     const existingBest = {};
     teacherRecordsCache.forEach(function(r) {
@@ -1932,7 +1911,9 @@ document.addEventListener('DOMContentLoaded', function() {
     for (let s = 1; s <= maxSeat; s++) {
       const hasRec = existingBest[s] !== undefined;
       const cardClass = hasRec ? 'manual-seat-card done' : 'manual-seat-card';
-      const statusTag = hasRec ? ('<span style="font-size:12px; color:#15803d;">(已考 ' + existingBest[s] + '分)</span>') : '<span style="font-size:12px; color:#b45309;">(缺)</span>';
+      const statusTag = hasRec
+        ? '<span style="font-size:12px; color:#15803d;">(已考 ' + existingBest[s] + '分)</span>'
+        : '<span style="font-size:12px; color:#b45309;">(缺)</span>';
       html += '<div class="' + cardClass + '">' +
         '<label style="display:flex; align-items:center; gap:4px; cursor:pointer;">' +
           '<input type="checkbox" class="manual-seat-chk" value="' + s + '" data-has-record="' + (hasRec ? '1' : '0') + '">' +
@@ -2016,12 +1997,11 @@ document.addEventListener('DOMContentLoaded', function() {
     sendNext(0);
   }
 
-  // ==================== 教師後台：連勝排行榜（1200單 / B2000 × 四選一選擇題 / 克漏字拼字） ====================
   function renderStreakLeaderboard() {
     const tbody = document.getElementById('streak-tbody');
     if (!tbody) return;
-    const bFilter = document.getElementById('streak-filter-bank').value; // '1200' or 'B2000'
-    const tFilter = document.getElementById('streak-filter-type').value; // 'choice' or 'cloze'
+    const bFilter = document.getElementById('streak-filter-bank').value;
+    const tFilter = document.getElementById('streak-filter-type').value;
     const fg = document.getElementById('streak-filter-grade').value;
     const fc = document.getElementById('streak-filter-class').value;
 
@@ -2235,7 +2215,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ==================== 整合評量結果（補考過關剃除、未通過座號、缺考座號） ====================
   function renderEvaluationSummary() {
     const grid = document.getElementById('eval-summary-grid');
     if (!grid) return;
