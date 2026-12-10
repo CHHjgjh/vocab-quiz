@@ -133,7 +133,7 @@
       <select id="bank-select">
         <option value="file:國中1200單全.txt" selected>國中1200單全</option>
         <option value="file:國中A1000.txt">國中A1000</option>
-        <option value="file:國中B1000.txt">國中B1000</option>
+        <option value="file:國中B2000.txt">國中B2000</option>
       </select>
       <span>題型：</span>
       <select id="quiz-type-select">
@@ -334,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function() {
     bankSelect.innerHTML =
       '<option value="file:國中1200單全.txt">國中1200單全</option>' +
       '<option value="file:國中A1000.txt">國中A1000</option>' +
-      '<option value="file:國中B1000.txt">國中B1000</option>';
+      '<option value="file:國中B2000.txt">國中B2000</option>';
 
     // 1. 全校共享自建題庫：在正式測驗模式下，依學生年級自動過濾冊別（一年級限1-2冊，二年級限3-4冊）
     Object.keys(customBanksMap).forEach(function(bName) {
@@ -1365,8 +1365,8 @@ document.addEventListener('DOMContentLoaded', function() {
       '<option value="ALL">全部</option>' +
       '<option value="國中1200單全">國中1200單全</option>' +
       '<option value="國中A1000">國中A1000</option>' +
-      '<option value="國中B1000">國中B1000</option>';
-    const seen = { 'ALL': true, '國中1200單全': true, '國中A1000': true, '國中B1000': true };
+      '<option value="國中B2000">國中B2000</option>';
+    const seen = { 'ALL': true, '國中1200單全': true, '國中A1000': true, '國中B2000': true };
     Object.keys(customBanksMap).forEach(function(bName) {
       if (!seen[bName]) { seen[bName] = true; fBank.add(new Option(bName, bName)); }
     });
@@ -1448,7 +1448,7 @@ document.addEventListener('DOMContentLoaded', function() {
             '<option value="5班">5班</option><option value="6班">6班</option><option value="7班">7班</option><option value="8班">8班</option>' +
             '<option value="9班">9班</option><option value="10班">10班</option><option value="11班">11班</option><option value="12班">12班</option>' +
           '</select>' +
-          '<span style="color:#9a3412; font-size:13px;">（統計學生測驗「國中1200單全 / A1000 / B1000」之最高連勝紀錄）</span>' +
+          '<span style="color:#9a3412; font-size:13px;">（統計學生測驗「國中1200單全 / A1000 / B2000」之最高連勝紀錄）</span>' +
         '</div>' +
         '<div style="overflow-x:auto; max-height:55vh;">' +
           '<table><thead><tr><th style="width:70px;">名次</th><th>年級</th><th>班級</th><th>座號</th><th>最高連勝紀錄</th><th>測驗題庫</th><th>達成時間</th></tr></thead>' +
@@ -1516,7 +1516,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const exSrc = document.getElementById('exam-source-bank');
     exSrc.add(new Option('國中1200單全', 'file:國中1200單全.txt'));
     exSrc.add(new Option('國中A1000', 'file:國中A1000.txt'));
-    exSrc.add(new Option('國中B1000', 'file:國中B1000.txt'));
+    exSrc.add(new Option('國中B2000', 'file:國中B2000.txt'));
     Object.keys(customBanksMap).forEach(function(bName) { exSrc.add(new Option(formatBankDisplayLabel(bName), 'cloud:' + bName)); });
 
     const exStart = document.getElementById('exam-range-start');
@@ -1574,7 +1574,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const bestMap = {}; // grade_class_seat -> { grade, className, seat, seatNum, bestStreak, bank, time }
     teacherRecordsCache.forEach(function(r) {
       const b = String(r.bank || '');
-      if (b.indexOf('1200') === -1 && b.indexOf('A1000') === -1 && b.indexOf('B1000') === -1) return;
+      if (b.indexOf('1200') === -1 && b.indexOf('A1000') === -1 && b.indexOf('B2000') === -1) return;
       if (fg !== 'ALL' && r.grade !== fg) return;
       if (fc !== 'ALL' && r.className !== fc) return;
 
