@@ -305,6 +305,14 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch (e) {}
   }
 
+  // ==================== 題型比對輔助函式（區分四選一選擇題 vs 克漏字拼字） ====================
+  function matchesQuizTypeFilter(recordQuizType, filterVal) {
+    const qt = String(recordQuizType || '四選一選擇題');
+    if (filterVal === 'cloze') return qt.indexOf('克漏字') !== -1 || qt.indexOf('拼字') !== -1;
+    // 預設選擇題：排除克漏字與紙筆補登
+    return qt.indexOf('克漏字') === -1 && qt.indexOf('拼字') === -1 && qt.indexOf('紙筆') === -1;
+  }
+
   // ==================== 依年級判斷自編題庫所屬冊別與單元權限 ====================
   function detectBankGradeScope(bankName) {
     const s = String(bankName || '').toUpperCase();
@@ -1054,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function updateStatusBar() {
     const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-    const secs = String(elapsedSeconds % 60).padStart(2, '0');
+    const secs = String(elapsedSeconds % 60)).padStart(2, '0');
     const displayIdx = Math.min(currentIndex + 1, quizList.length);
     document.getElementById('status-progress').textContent = '題數：' + displayIdx + '/' + quizList.length + ' 時間：' + mins + ':' + secs;
   }
@@ -1115,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ==================== 學生端公開前 10 名連勝榮譽榜（支援 1200單 / B2000 切換與匿名設定） ====================
+  // ==================== 學生端公開前 10 名連勝榮譽榜（區分 1200/B2000 × 選擇題/克漏字） ====================
   function openPublicLeaderboardModal() {
     document.getElementById('modal-title').textContent = '🏆 連勝榮譽榜（前 10 名風雲榜）';
     const isAnon = getAnonPreference();
@@ -1137,6 +1145,11 @@ document.addEventListener('DOMContentLoaded', function() {
           '<option value="1200">🔥 國中1200單全</option>' +
           '<option value="B2000">🔥 國中B2000</option>' +
         '</select>' +
+        '<span>測驗題型：</span>' +
+        '<select id="pub-rank-type">' +
+          '<option value="choice">🔘 四選一選擇題</option>' +
+          '<option value="cloze">⌨️ 克漏字拼字</option>' +
+        '</select>' +
         '<button type="button" id="btn-load-pub-rank" class="tool-btn rank">🔄 重新整理榜單</button>' +
       '</div>' +
 
@@ -1152,16 +1165,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
       '<div id="pub-rank-status" style="color:#2563eb; font-weight:bold; margin-bottom:8px;"></div>' +
       '<div style="overflow-x:auto; max-height:48vh;">' +
-        '<table><thead><tr><th style="width:85px;">名次</th><th>上榜者（班級座號 / 匿名設定）</th><th>最高連勝紀錄</th><th>測驗題庫</th><th>達成時間</th></tr></thead>' +
+        '<table><thead><tr><th style="width:85px;">名次</th><th>上榜者（班級座號 / 匿名設定）</th><th>最高連勝紀錄</th><th>測驗題庫</th><th>題型</th><th>達成時間</th></tr></thead>' +
         '<tbody id="pub-rank-tbody"></tbody></table>' +
       '</div>';
 
     document.getElementById('modal-backdrop').style.display = 'flex';
 
+    // 自動帶入學生目前主畫面所選的題庫與題型
     const curBankVal = bankSelect.value || '';
     if (curBankVal.indexOf('B2000') !== -1) {
       document.getElementById('pub-rank-bank').value = 'B2000';
     }
+    document.getElementById('pub-rank-type').value = quizTypeSelect.value || 'choice';
 
     document.getElementById('chk-pub-anon').addEventListener('change', function(e) {
       setAnonPreference(e.target.checked);
@@ -1171,19 +1186,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('pub-rank-teacher').addEventListener('change', fetchAndRenderPublicLeaderboard);
     document.getElementById('pub-rank-bank').addEventListener('change', fetchAndRenderPublicLeaderboard);
+    document.getElementById('pub-rank-type').addEventListener('change', fetchAndRenderPublicLeaderboard);
     document.getElementById('btn-load-pub-rank').addEventListener('click', fetchAndRenderPublicLeaderboard);
 
     fetchAndRenderPublicLeaderboard();
   }
 
-  // 將前 10 名學生的匿名/公開選擇寫入試算表（更新該生最高連勝那筆紀錄的標籤）
   function syncPrivacyFlagToSheet(isAnon) {
     const tAcc = document.getElementById('pub-rank-teacher') ? document.getElementById('pub-rank-teacher').value : teacherSelect.value;
     const statusEl = document.getElementById('pub-rank-status');
     if (!tAcc) return;
     if (statusEl) statusEl.textContent = '⏳ 正在更新您的榜單顯示偏好...';
 
-    // 寫入一筆極小（1題，不會進入正式成績門檻也不影響平均，或透過 getInitData 無法讀取 records，因此寫入一筆標記紀錄供榜單同步）
     fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1217,41 +1231,40 @@ document.addEventListener('DOMContentLoaded', function() {
   function fetchAndRenderPublicLeaderboard() {
     const tSel = document.getElementById('pub-rank-teacher');
     const bSel = document.getElementById('pub-rank-bank');
+    const qSel = document.getElementById('pub-rank-type');
     const tbody = document.getElementById('pub-rank-tbody');
     const statusEl = document.getElementById('pub-rank-status');
     if (!tSel || !tbody) return;
 
     const tAcc = tSel.value;
-    const bankFilter = bSel.value; // '1200' or 'B2000'
+    const bankFilter = bSel.value;   // '1200' or 'B2000'
+    const typeFilter = qSel.value;   // 'choice' or 'cloze'
     if (!tAcc) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748b;">請先選擇任課教師以檢視該師門下排行榜</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">請先選擇任課教師以檢視該師門下排行榜</td></tr>';
       return;
     }
 
     statusEl.textContent = '⏳ 正在載入最新前 10 名排行榜...';
-    // 嘗試透過公開查詢或後端資料讀取
     fetch(GAS_URL + '?action=getPublicLeaderboard&teacherAccount=' + encodeURIComponent(tAcc) + '&t=' + Date.now())
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res.status === 'success' && Array.isArray(res.records)) {
           statusEl.textContent = '';
-          renderPublicLeaderboardRows(res.records, bankFilter, tbody);
+          renderPublicLeaderboardRows(res.records, bankFilter, typeFilter, tbody);
         } else {
-          // 若後端尚未新增 getPublicLeaderboard 路由，提示可使用目前後台快取或剛上傳的本機紀錄
           statusEl.textContent = '💡 提示：目前顯示本機與快取排行（完整全班即時榜單請見教師後台）';
-          renderFallbackPublicLeaderboard(bankFilter, tbody);
+          renderFallbackPublicLeaderboard(bankFilter, typeFilter, tbody);
         }
       })
       .catch(function() {
         statusEl.textContent = '';
-        renderFallbackPublicLeaderboard(bankFilter, tbody);
+        renderFallbackPublicLeaderboard(bankFilter, typeFilter, tbody);
       });
   }
 
-  function renderFallbackPublicLeaderboard(bankFilter, tbody) {
-    // 若登入過教師後台有快取，直接用快取算前 10 名；否則顯示本機最高紀錄
+  function renderFallbackPublicLeaderboard(bankFilter, typeFilter, tbody) {
     if (teacherRecordsCache && teacherRecordsCache.length > 0) {
-      renderPublicLeaderboardRows(teacherRecordsCache, bankFilter, tbody);
+      renderPublicLeaderboardRows(teacherRecordsCache, bankFilter, typeFilter, tbody);
       return;
     }
     const localBest = Math.max(currentStreak, maxStreak);
@@ -1262,7 +1275,7 @@ document.addEventListener('DOMContentLoaded', function() {
       : ('🎓 ' + getStudentLabel());
 
     if (localBest <= 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748b;">目前尚無連勝紀錄，快按「▶️ 開始」挑戰前 10 名吧！</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">目前尚無連勝紀錄，快按「▶️ 開始」挑戰前 10 名吧！</td></tr>';
       return;
     }
     tbody.innerHTML = '<tr style="background:#fffbeb;">' +
@@ -1270,12 +1283,12 @@ document.addEventListener('DOMContentLoaded', function() {
       '<td><strong>' + displayName + '</strong></td>' +
       '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + localBest + ' 連勝</td>' +
       '<td>' + (bankFilter === 'B2000' ? '國中B2000' : '國中1200單全') + '</td>' +
+      '<td>' + (typeFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題') + '</td>' +
       '<td>目前本機紀錄</td>' +
     '</tr>';
   }
 
-  function renderPublicLeaderboardRows(records, bankFilter, tbody) {
-    // 1. 先掃描每位學生的最新隱私偏好（從該生最新一筆 [匿名:1] 或 [匿名:0] 決定）
+  function renderPublicLeaderboardRows(records, bankFilter, typeFilter, tbody) {
     const anonMap = {};
     records.forEach(function(r) {
       const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
@@ -1285,12 +1298,12 @@ document.addEventListener('DOMContentLoaded', function() {
       else if (w.indexOf('[匿名:0]') !== -1 && anonMap[key] === undefined) anonMap[key] = false;
     });
 
-    // 2. 篩選對應題庫（1200單 或 B2000）並計算每位同學最高連勝
     const bestMap = {};
     records.forEach(function(r) {
       const b = String(r.bank || '');
       if (bankFilter === '1200' && b.indexOf('1200') === -1) return;
       if (bankFilter === 'B2000' && b.indexOf('B2000') === -1) return;
+      if (!matchesQuizTypeFilter(r.quizType, typeFilter)) return;
 
       const rawWrong = String(r.wrongText || '');
       const m = rawWrong.match(/\[連勝:(\d+)\]/);
@@ -1308,6 +1321,7 @@ document.addEventListener('DOMContentLoaded', function() {
           seatNum: seatNum,
           bestStreak: streakVal,
           bank: b,
+          quizType: r.quizType || (typeFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題'),
           time: r.time
         };
       }
@@ -1318,7 +1332,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }).slice(0, 10);
 
     if (top10.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748b;">此題庫目前尚無上榜紀錄，快來搶佔第 1 名！</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">此題庫與題型目前尚無上榜紀錄，快來搶佔第 1 名！</td></tr>';
       return;
     }
 
@@ -1335,6 +1349,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<td>' + displayIdentity + '</td>' +
         '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + item.bestStreak + ' 連勝</td>' +
         '<td>' + item.bank + '</td>' +
+        '<td>' + item.quizType + '</td>' +
         '<td>' + item.time + '</td>' +
       '</tr>';
     }).join('');
@@ -1667,7 +1682,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<div class="dash-tabs">' +
         '<div class="dash-tab active" id="dtab-scores">📊 成績查詢與過關追蹤</div>' +
         '<div class="dash-tab" id="dtab-manual">✍️ 紙筆補登成績</div>' +
-        '<div class="dash-tab" id="dtab-streak">🔥 連勝排行榜（1200 / B2000）</div>' +
+        '<div class="dash-tab" id="dtab-streak">🔥 連勝排行榜（1200/B2000 × 選擇/克漏字）</div>' +
         '<div class="dash-tab" id="dtab-exam">📝 專屬統一隨堂考卷</div>' +
         '<div class="dash-tab" id="dtab-bank">📚 新增 / 編輯全校共享題庫</div>' +
         '<div class="dash-tab" id="dtab-pwd">🔐 修改登入密碼</div>' +
@@ -1738,13 +1753,18 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<!-- 分頁 3：連勝排行榜（1200單 / B2000，教師後台一律顯示完整班級座號） -->' +
+      '<!-- 分頁 3：連勝排行榜（1200單 / B2000 × 四選一選擇題 / 克漏字拼字） -->' +
       '<div id="dpane-streak" style="display:none;">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#fff7ed; padding:10px; border-radius:8px; border:1px solid #fdba74;">' +
           '<span>榜單題庫：</span>' +
           '<select id="streak-filter-bank">' +
             '<option value="1200">🔥 國中1200單全</option>' +
             '<option value="B2000">🔥 國中B2000</option>' +
+          '</select>' +
+          '<span>測驗題型：</span>' +
+          '<select id="streak-filter-type">' +
+            '<option value="choice">🔘 四選一選擇題</option>' +
+            '<option value="cloze">⌨️ 克漏字拼字</option>' +
           '</select>' +
           '<span>年級：</span>' +
           '<select id="streak-filter-grade"><option value="ALL">全部</option><option value="一年級">一年級</option><option value="二年級">二年級</option><option value="三年級">三年級</option></select>' +
@@ -1754,10 +1774,10 @@ document.addEventListener('DOMContentLoaded', function() {
             '<option value="5班">5班</option><option value="6班">6班</option><option value="7班">7班</option><option value="8班">8班</option>' +
             '<option value="9班">9班</option><option value="10班">10班</option><option value="11班">11班</option><option value="12班">12班</option>' +
           '</select>' +
-          '<span style="color:#9a3412; font-size:13px;">（教師後台一律完整顯示真實班級與座號，不受學生匿名設定遮蔽）</span>' +
+          '<span style="color:#9a3412; font-size:13px;">（教師後台一律完整顯示真實班級與座號）</span>' +
         '</div>' +
         '<div style="overflow-x:auto; max-height:55vh;">' +
-          '<table><thead><tr><th style="width:70px;">名次</th><th>年級</th><th>班級</th><th>座號</th><th>最高連勝紀錄</th><th>公開端狀態</th><th>達成時間</th></tr></thead>' +
+          '<table><thead><tr><th style="width:70px;">名次</th><th>年級</th><th>班級</th><th>座號</th><th>最高連勝紀錄</th><th>測驗題型</th><th>公開端狀態</th><th>達成時間</th></tr></thead>' +
           '<tbody id="streak-tbody"></tbody></table>' +
         '</div>' +
       '</div>' +
@@ -1856,7 +1876,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ['manual-grade', 'manual-class', 'manual-bank'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', renderManualEntryGrid);
     });
-    ['streak-filter-bank', 'streak-filter-grade', 'streak-filter-class'].forEach(function(id) {
+    ['streak-filter-bank', 'streak-filter-type', 'streak-filter-grade', 'streak-filter-class'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', renderStreakLeaderboard);
     });
 
@@ -1996,11 +2016,12 @@ document.addEventListener('DOMContentLoaded', function() {
     sendNext(0);
   }
 
-  // ==================== 教師後台：連勝排行榜（1200單 / B2000，完整顯示班級座號） ====================
+  // ==================== 教師後台：連勝排行榜（1200單 / B2000 × 四選一選擇題 / 克漏字拼字） ====================
   function renderStreakLeaderboard() {
     const tbody = document.getElementById('streak-tbody');
     if (!tbody) return;
     const bFilter = document.getElementById('streak-filter-bank').value; // '1200' or 'B2000'
+    const tFilter = document.getElementById('streak-filter-type').value; // 'choice' or 'cloze'
     const fg = document.getElementById('streak-filter-grade').value;
     const fc = document.getElementById('streak-filter-class').value;
 
@@ -2018,6 +2039,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const b = String(r.bank || '');
       if (bFilter === '1200' && b.indexOf('1200') === -1) return;
       if (bFilter === 'B2000' && b.indexOf('B2000') === -1) return;
+      if (!matchesQuizTypeFilter(r.quizType, tFilter)) return;
       if (fg !== 'ALL' && r.grade !== fg) return;
       if (fc !== 'ALL' && r.className !== fc) return;
 
@@ -2037,6 +2059,7 @@ document.addEventListener('DOMContentLoaded', function() {
           seatNum: seatNum,
           bestStreak: streakVal,
           bank: b,
+          quizType: r.quizType || (tFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題'),
           time: r.time
         };
       }
@@ -2047,7 +2070,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     if (ranked.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#64748b;">目前篩選範圍尚無此題庫連勝紀錄</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748b;">目前篩選範圍尚無此題庫與題型之連勝紀錄</td></tr>';
       return;
     }
 
@@ -2064,6 +2087,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<td>' + item.className + '</td>' +
         '<td><strong>' + item.seat + '</strong></td>' +
         '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + item.bestStreak + ' 連勝</td>' +
+        '<td>' + item.quizType + '</td>' +
         '<td>' + pubStatus + '</td>' +
         '<td>' + item.time + '</td>' +
       '</tr>';
