@@ -100,6 +100,13 @@
   .manual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; max-height: 44vh; overflow-y: auto; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
   .manual-seat-card { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 14px; }
   .manual-seat-card.done { background: #f0fdf4; border-color: #86efac; }
+
+  /* 課堂即時監控網格 */
+  .live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; margin-top: 10px; max-height: 52vh; overflow-y: auto; }
+  .live-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc; font-size: 13px; line-height: 1.45; }
+  .live-card.active-run { background: #f0fdf4; border-color: #4ade80; }
+  .live-card.away-warn { background: #fef2f2; border: 2px solid #ef4444; }
+  .live-card.finished-ok { background: #f1f5f9; border-color: #cbd5e1; }
 </style>
 </head>
 <body>
@@ -246,7 +253,7 @@
 
 <script>
 const GAS_URL = "https://script.google.com/macros/s/AKfycbwx_k9sSbxceFpaY0QoiiNmwp2K9C4srz5oDbMzz6KQ5JJkQa67EBMWlGUeXL3hlccVxw/exec";
-const CHOICE_TIME_LIMIT = 8; // 四選一每題限時 8 秒
+const CHOICE_TIME_LIMIT = 8;
 
 document.addEventListener('DOMContentLoaded', function() {
   let allWords = [];
@@ -271,8 +278,10 @@ document.addEventListener('DOMContentLoaded', function() {
   let choiceQuestionTimer = null;
   let choiceSecondsLeft = CHOICE_TIME_LIMIT;
   let elapsedSeconds = 0;
+  let liveAutoRefreshTimer = null;
   
   let teacherRecordsCache = [];
+  let teacherLiveCache = [];
   let currentTeacherAccount = "";
   let currentTeacherPassword = "";
   let currentTeacherName = "";
@@ -302,6 +311,57 @@ document.addEventListener('DOMContentLoaded', function() {
   const btnPublicRank = document.getElementById('btn-public-rank');
   const btnTeacher = document.getElementById('btn-teacher');
   const statusMsg = document.getElementById('status-msg');
+
+  // ==================== 每 4 題心跳回報與切出畫面偵測 ====================
+  function sendLiveStatusHeartbeat(statusText) {
+    if (modeSelect.value !== 'official' || !teacherSelect.value) return;
+    const cleanBank = bankSelect.options[bankSelect.selectedIndex]
+      ? bankSelect.options[bankSelect.selectedIndex].text.replace(/^(★|📘|📗|📙|📝 \[統一考\])\s*/, '')
+      : '';
+    const qTypeText = quizTypeSelect.options[quizTypeSelect.selectedIndex]
+      ? quizTypeSelect.options[quizTypeSelect.selectedIndex].text
+      : '選擇題';
+    const currentQNum = Math.min(currentIndex + 1, quizList.length || 0);
+
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      keepalive: true,
+      body: JSON.stringify({
+        action: 'updateLiveStatus',
+        teacherAccount: teacherSelect.value,
+        grade: gradeSelect.value,
+        className: classSelect.value,
+        seat: seatSelect.value,
+        bank: cleanBank,
+        quizType: qTypeText,
+        currentQ: currentQNum,
+        totalQ: quizList.length || 0,
+        correctQ: correctCount,
+        statusText: statusText || '作答中'
+      })
+    }).catch(function() {});
+  }
+
+  function reportProgressEveryFourQuestions() {
+    if (!isRunning || modeSelect.value !== 'official') return;
+    if (answeredCount > 0 && answeredCount % 4 === 0) {
+      sendLiveStatusHeartbeat('作答中（已答 ' + answeredCount + ' 題）');
+    }
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (!isRunning || modeSelect.value !== 'official') return;
+    if (document.visibilityState === 'hidden') {
+      clearChoiceQuestionTimer();
+      sendLiveStatusHeartbeat('⚠️ 切出畫面');
+    } else if (document.visibilityState === 'visible') {
+      sendLiveStatusHeartbeat('作答中');
+      if (!isLocked && quizTypeSelect.value === 'choice') {
+        startChoiceQuestionTimer();
+      }
+    }
+  });
 
   function clearChoiceQuestionTimer() {
     if (choiceQuestionTimer) {
@@ -349,6 +409,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
     statusMsg.textContent = '⏰ 超過 8 秒未作答，視為錯誤！正確答案：' + q.meaning;
+    reportProgressEveryFourQuestions();
     setTimeout(nextStep, 900);
   }
 
@@ -366,7 +427,6 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch (e) {}
   }
 
-  // ==================== 嚴格區分題型（四選一選擇題 vs 克漏字拼字，互不替代） ====================
   function normalizeRecordQuizType(recordQuizType) {
     const qt = String(recordQuizType || '四選一選擇題');
     if (qt.indexOf('克漏字') !== -1 || qt.indexOf('拼字') !== -1) return 'cloze';
@@ -663,10 +723,12 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('modal-close').addEventListener('click', function() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-backdrop').style.display = 'none';
   });
   document.getElementById('modal-backdrop').addEventListener('click', function(e) {
     if (e.target.id === 'modal-backdrop') {
+      stopLiveAutoRefresh();
       document.getElementById('modal-backdrop').style.display = 'none';
     }
   });
@@ -685,7 +747,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (res.status === 'success') {
           teacherSelect.innerHTML = '';
           if (res.teachers && res.teachers.length > 0) {
-            // 將「周家宏」置頂在最上方並預設選取
             const sortedTeachers = res.teachers.slice().sort(function(a, b) {
               const aIsMe = String(a.name).indexOf('周家宏') !== -1;
               const bIsMe = String(b.name).indexOf('周家宏') !== -1;
@@ -916,6 +977,7 @@ document.addEventListener('DOMContentLoaded', function() {
       updateStatusBar();
     }, 1000);
 
+    sendLiveStatusHeartbeat('開始作答');
     renderQuestion();
   }
 
@@ -1044,6 +1106,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       statusMsg.textContent = '❌ 答錯！正確答案：' + q.meaning;
     }
+    reportProgressEveryFourQuestions();
     setTimeout(nextStep, 850);
   }
 
@@ -1078,6 +1141,7 @@ document.addEventListener('DOMContentLoaded', function() {
         fb.textContent = '✅ 訂正過關！正確拼法：' + q.word + '（已自動收入錯題本加強複習）';
         statusMsg.textContent = '✅ 訂正過關！';
       }
+      reportProgressEveryFourQuestions();
       setTimeout(nextStep, 1000);
       return;
     }
@@ -1141,6 +1205,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (isFinished) {
+      sendLiveStatusHeartbeat('已交卷完成');
       if (modeSelect.value === 'practice') {
         statusMsg.textContent = '🌱 自主練習完成（成績不上傳）';
         openResultModal('🌱 自主練習結算成績', false);
@@ -1152,6 +1217,7 @@ document.addEventListener('DOMContentLoaded', function() {
         openResultModal('本次測驗結算成績', true);
       }
     } else {
+      sendLiveStatusHeartbeat('已手動結束');
       statusMsg.textContent = '測驗已手動中止（未上傳成績）';
     }
   }
@@ -1177,6 +1243,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openPersistentWrongModal() {
+    stopLiveAutoRefresh();
     const history = getSavedWrongHistory();
     document.getElementById('modal-title').textContent = '📋 個人累積錯題本（保留 60 天自動清除）';
     let html = '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
@@ -1223,6 +1290,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openPublicLeaderboardModal() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = '🏆 連勝榮譽榜（前 10 名風雲榜）';
     const isAnon = getAnonPreference();
 
@@ -1453,6 +1521,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openResultModal(title, shouldUpload) {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = title;
     const total = quizList.length || 1;
     const score = Math.round((correctCount / total) * 100);
@@ -1549,6 +1618,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openTeacherAuthModal() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = '👩‍🏫 教師與系統管理後台';
     document.getElementById('modal-body').innerHTML = 
       '<div style="max-width:440px; margin:10px auto;">' +
@@ -1638,6 +1708,7 @@ document.addEventListener('DOMContentLoaded', function() {
           currentTeacherPassword = pwd;
           currentTeacherName = res.teacherName;
           teacherRecordsCache = res.records || [];
+          teacherLiveCache = res.liveStatuses || [];
           renderTeacherDashboard();
         } else {
           authMsg.style.color = '#dc2626'; authMsg.textContent = res.message || '帳號或密碼錯誤！';
@@ -1647,22 +1718,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function refreshTeacherScores(callback) {
     const btn = document.getElementById('btn-refresh-scores');
+    const lBtn = document.getElementById('btn-live-refresh-now');
     if (!currentTeacherAccount || !currentTeacherPassword) return;
     const origText = btn ? btn.textContent : '';
     if (btn) {
       btn.disabled = true;
       btn.textContent = '⏳ 同步中...';
     }
+    if (lBtn) lBtn.disabled = true;
 
     fetch(GAS_URL + '?action=login&account=' + encodeURIComponent(currentTeacherAccount) + '&pwd=' + encodeURIComponent(currentTeacherPassword) + '&t=' + Date.now())
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res.status === 'success') {
           teacherRecordsCache = res.records || [];
+          teacherLiveCache = res.liveStatuses || [];
           syncFilterBankOptions();
           updateTeacherTable();
           renderStreakLeaderboard();
           renderManualEntryGrid();
+          renderLiveMonitorGrid();
           if (btn) {
             btn.textContent = '✅ 已更新';
             setTimeout(function() {
@@ -1670,16 +1745,114 @@ document.addEventListener('DOMContentLoaded', function() {
               btn.disabled = false;
             }, 1200);
           }
+          if (lBtn) lBtn.disabled = false;
           if (typeof callback === 'function') callback();
         } else {
           alert(res.message || '更新失敗，請稍後再試');
           if (btn) { btn.textContent = origText; btn.disabled = false; }
+          if (lBtn) lBtn.disabled = false;
         }
       })
       .catch(function() {
         alert('網路連線異常，無法同步最新成績');
         if (btn) { btn.textContent = origText; btn.disabled = false; }
+        if (lBtn) lBtn.disabled = false;
       });
+  }
+
+  function stopLiveAutoRefresh() {
+    if (liveAutoRefreshTimer) {
+      clearInterval(liveAutoRefreshTimer);
+      liveAutoRefreshTimer = null;
+    }
+  }
+
+  function syncLiveAutoRefreshState() {
+    stopLiveAutoRefresh();
+    const chk = document.getElementById('chk-live-auto');
+    if (chk && chk.checked) {
+      liveAutoRefreshTimer = setInterval(function() {
+        if (document.getElementById('modal-backdrop').style.display !== 'flex') {
+          stopLiveAutoRefresh();
+          return;
+        }
+        refreshTeacherScores();
+      }, 15000);
+    }
+  }
+
+  function renderLiveMonitorGrid() {
+    const grid = document.getElementById('live-monitor-grid');
+    if (!grid) return;
+
+    const fg = document.getElementById('live-filter-grade').value;
+    const fc = document.getElementById('live-filter-class').value;
+    const maxSeatEl = document.getElementById('class-max-seat');
+    const maxSeat = Math.max(1, Math.min(50, parseInt(maxSeatEl ? maxSeatEl.value : '30', 10) || 30));
+
+    const statusBySeat = {};
+    teacherLiveCache.forEach(function(item) {
+      if (fg !== 'ALL' && item.grade !== fg) return;
+      if (fc !== 'ALL' && item.className !== fc) return;
+      const sNum = parseInt(String(item.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      if (sNum > 0) statusBySeat[sNum] = item;
+    });
+
+    const isSingleClass = (fg !== 'ALL' && fc !== 'ALL');
+    let html = '';
+
+    if (isSingleClass) {
+      for (let s = 1; s <= maxSeat; s++) {
+        const st = statusBySeat[s];
+        if (!st) {
+          html += '<div class="live-card">' +
+            '<div><strong>' + s + ' 號</strong> <span style="color:#64748b;">⚪ 尚未開始</span></div>' +
+            '<div style="color:#64748b; margin-top:4px;">無作答進度回報</div>' +
+          '</div>';
+        } else {
+          const sText = String(st.statusText || '');
+          const isAway = sText.indexOf('切出畫面') !== -1;
+          const isDone = sText.indexOf('已交卷') !== -1 || sText.indexOf('已手動結束') !== -1;
+          const cardClass = isAway ? 'live-card away-warn' : (isDone ? 'live-card finished-ok' : 'live-card active-run');
+          const badge = isAway ? '🔴 切出警告' : (isDone ? '⚪ 已結束' : '🟢 作答中');
+
+          html += '<div class="' + cardClass + '">' +
+            '<div><strong>' + s + ' 號</strong> <span>' + badge + '</span></div>' +
+            '<div style="margin-top:4px; font-weight:bold;">進度：第 ' + st.currentQ + ' / ' + st.totalQ + ' 題（對 ' + st.correctQ + '）</div>' +
+            '<div style="font-size:12px; color:#334155;">' + st.bank + '・' + st.quizType + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-top:2px;">狀態：' + sText + '</div>' +
+            '<div style="font-size:11px; color:#64748b;">更新：' + (st.updatedAt || '') + '</div>' +
+          '</div>';
+        }
+      }
+    } else {
+      const list = Object.values(statusBySeat).sort(function(a, b) {
+        return String(a.grade).localeCompare(b.grade, 'zh-Hant') ||
+               String(a.className).localeCompare(b.className, 'zh-Hant') ||
+               (parseInt(a.seat, 10) - parseInt(b.seat, 10));
+      });
+      if (list.length === 0) {
+        html = '<p style="color:#64748b; padding:16px;">目前尚無即時作答回報紀錄（學生按「開始」或每答 4 題會自動回報）。</p>';
+      } else {
+        list.forEach(function(st) {
+          const sText = String(st.statusText || '');
+          const isAway = sText.indexOf('切出畫面') !== -1;
+          const isDone = sText.indexOf('已交卷') !== -1 || sText.indexOf('已手動結束') !== -1;
+          const cardClass = isAway ? 'live-card away-warn' : (isDone ? 'live-card finished-ok' : 'live-card active-run');
+          const badge = isAway ? '🔴 切出警告' : (isDone ? '⚪ 已結束' : '🟢 作答中');
+
+          html += '<div class="' + cardClass + '">' +
+            '<div><strong>' + st.grade + ' ' + st.className + ' ' + st.seat + '</strong> <span>' + badge + '</span></div>' +
+            '<div style="margin-top:4px; font-weight:bold;">進度：第 ' + st.currentQ + ' / ' + st.totalQ + ' 題（對 ' + st.correctQ + '）</div>' +
+            '<div style="font-size:12px; color:#334155;">' + st.bank + '・' + st.quizType + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-top:2px;">狀態：' + sText + '</div>' +
+            '<div style="font-size:11px; color:#64748b;">更新：' + (st.updatedAt || '') + '</div>' +
+          '</div>';
+        });
+      }
+    }
+
+    grid.innerHTML = html;
   }
 
   function verifyAdmin() {
@@ -1774,6 +1947,7 @@ document.addEventListener('DOMContentLoaded', function() {
     body.innerHTML = 
       '<div class="dash-tabs">' +
         '<div class="dash-tab active" id="dtab-scores">📊 成績查詢與過關追蹤（分題型採計）</div>' +
+        '<div class="dash-tab" id="dtab-live">📡 課堂即時監控</div>' +
         '<div class="dash-tab" id="dtab-manual">✍️ 紙筆補登成績</div>' +
         '<div class="dash-tab" id="dtab-streak">🔥 連勝排行榜（1200/B2000 × 選擇/克漏字）</div>' +
         '<div class="dash-tab" id="dtab-exam">📝 專屬統一隨堂考卷</div>' +
@@ -1820,6 +1994,25 @@ document.addEventListener('DOMContentLoaded', function() {
           '<table><thead><tr><th style="width:36px;"><input type="checkbox" id="chk-all"></th><th>時間</th><th>年級</th><th>班級</th><th>座號</th><th>題庫/考卷</th><th>題型</th><th>答對/總題</th><th>得分</th><th>耗時</th><th>錯題明細</th></tr></thead>' +
           '<tbody id="teacher-tbody"></tbody></table>' +
         '</div>' +
+      '</div>' +
+
+      '<div id="dpane-live" style="display:none;">' +
+        '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid #86efac;">' +
+          '<span>年級：</span>' +
+          '<select id="live-filter-grade"><option value="ALL">全部</option><option value="一年級">一年級</option><option value="二年級" selected>二年級</option><option value="三年級">三年級</option></select>' +
+          '<span>班級：</span>' +
+          '<select id="live-filter-class"><option value="ALL">全部</option>' +
+            '<option value="1班">1班</option><option value="2班">2班</option><option value="3班">3班</option><option value="4班">4班</option>' +
+            '<option value="5班">5班</option><option value="6班" selected>6班</option><option value="7班">7班</option><option value="8班">8班</option>' +
+            '<option value="9班">9班</option><option value="10班">10班</option><option value="11班">11班</option><option value="12班">12班</option>' +
+          '</select>' +
+          '<button type="button" id="btn-live-refresh-now" class="tool-btn refresh">🔄 立即刷新</button>' +
+          '<label style="display:inline-flex; align-items:center; gap:5px; font-weight:bold; color:#166534; cursor:pointer;">' +
+            '<input type="checkbox" id="chk-live-auto" checked> 每 15 秒自動刷新' +
+          '</label>' +
+          '<span style="color:#475569; font-size:13px;">（學生每答 4 題回報一次，切出畫面立刻標記 🔴 切出警告）</span>' +
+        '</div>' +
+        '<div class="live-grid" id="live-monitor-grid"></div>' +
       '</div>' +
 
       '<div id="dpane-manual" style="display:none;">' +
@@ -1952,13 +2145,19 @@ document.addEventListener('DOMContentLoaded', function() {
     exStart.value = 'A';
     exEnd.value = 'Z';
 
-    const dtabs = ['scores', 'manual', 'streak', 'exam', 'bank', 'pwd'];
+    const dtabs = ['scores', 'live', 'manual', 'streak', 'exam', 'bank', 'pwd'];
     dtabs.forEach(function(t) {
       document.getElementById('dtab-' + t).addEventListener('click', function() {
         dtabs.forEach(function(other) {
           document.getElementById('dtab-' + other).classList.toggle('active', other === t);
           document.getElementById('dpane-' + other).style.display = (other === t) ? 'block' : 'none';
         });
+        if (t === 'live') {
+          renderLiveMonitorGrid();
+          syncLiveAutoRefreshState();
+        } else {
+          stopLiveAutoRefresh();
+        }
         if (t === 'streak') renderStreakLeaderboard();
         if (t === 'manual') renderManualEntryGrid();
       });
@@ -1970,6 +2169,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById(id).addEventListener('input', updateTeacherTable);
       }
     });
+    ['live-filter-grade', 'live-filter-class'].forEach(function(id) {
+      document.getElementById(id).addEventListener('change', renderLiveMonitorGrid);
+    });
+    document.getElementById('btn-live-refresh-now').addEventListener('click', function() { refreshTeacherScores(); });
+    document.getElementById('chk-live-auto').addEventListener('change', syncLiveAutoRefreshState);
+
     ['manual-grade', 'manual-class', 'manual-bank', 'manual-quiz-type'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', renderManualEntryGrid);
     });
@@ -2000,6 +2205,7 @@ document.addEventListener('DOMContentLoaded', function() {
     updateTeacherTable();
     renderStreakLeaderboard();
     renderManualEntryGrid();
+    renderLiveMonitorGrid();
   }
 
   function renderManualEntryGrid() {
@@ -2337,7 +2543,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ==================== 分題型獨立採計過關結果（四選一及格不會替代克漏字及格） ====================
   function renderEvaluationSummary() {
     const grid = document.getElementById('eval-summary-grid');
     if (!grid) return;
