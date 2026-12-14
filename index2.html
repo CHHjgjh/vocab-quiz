@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="data:,">
 <title>英文單字線上測驗系統 (雙模式Beta版)</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -115,9 +116,9 @@
   .print-only-sheet { display: none; }
 
   @media print {
-    html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; position: static !important; }
     .app-wrapper, .modal-backdrop, .milestone-toast { display: none !important; }
-    .print-only-sheet { display: block !important; padding: 12px 18px; color: #000; font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; }
+    .print-only-sheet { display: block !important; position: static !important; width: 100% !important; padding: 12px 18px; color: #000; font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; }
     .print-only-sheet .ws-q-item { page-break-inside: avoid; break-inside: avoid; }
     .print-only-sheet .no-print { display: none !important; }
   }
@@ -2007,7 +2008,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (res.status === 'success') {
           afterSaveLocalUpdate();
         } else {
-          // 若後端尚未實作 adminSaveBank，改嘗試 saveCustomBank 並更新前端
           return fetch(GAS_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2373,6 +2373,119 @@ document.addEventListener('DOMContentLoaded', function() {
     renderLiveMonitorGrid();
   }
 
+  function renderManualEntryGrid() {
+    const grid = document.getElementById('manual-seat-grid');
+    if (!grid) return;
+
+    const mg = document.getElementById('manual-grade').value;
+    const mc = document.getElementById('manual-class').value;
+    const mb = document.getElementById('manual-bank').value;
+    const defScore = Number(document.getElementById('manual-default-score').value) || 80;
+    const maxSeatEl = document.getElementById('class-max-seat');
+    const maxSeat = Math.max(1, Math.min(50, parseInt(maxSeatEl ? maxSeatEl.value : '30', 10) || 30));
+
+    const existingBest = {};
+    teacherRecordsCache.forEach(function(r) {
+      if (r.bank === '隱私偏好設定') return;
+      if (r.grade === mg && r.className === mc && r.bank === mb) {
+        const sNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+        const sc = Number(r.score) || 0;
+        if (existingBest[sNum] === undefined || sc > existingBest[sNum]) {
+          existingBest[sNum] = sc;
+        }
+      }
+    });
+
+    let html = '';
+    for (let s = 1; s <= maxSeat; s++) {
+      const hasRec = existingBest[s] !== undefined;
+      const cardClass = hasRec ? 'manual-seat-card done' : 'manual-seat-card';
+      const statusTag = hasRec
+        ? '<span style="font-size:12px; color:#15803d;">(已考 ' + existingBest[s] + '分)</span>'
+        : '<span style="font-size:12px; color:#b45309;">(缺)</span>';
+      html += '<div class="' + cardClass + '">' +
+        '<label style="display:flex; align-items:center; gap:4px; cursor:pointer;">' +
+          '<input type="checkbox" class="manual-seat-chk" value="' + s + '" data-has-record="' + (hasRec ? '1' : '0') + '">' +
+          '<strong>' + s + '號</strong>' + statusTag +
+        '</label>' +
+        '<input type="number" id="manual-score-' + s + '" value="' + defScore + '" min="0" max="100" style="width:54px; padding:2px 4px; font-size:14px;">' +
+      '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function submitManualBatchScores() {
+    const mg = document.getElementById('manual-grade').value;
+    const mc = document.getElementById('manual-class').value;
+    const mb = document.getElementById('manual-bank').value;
+    const msg = document.getElementById('manual-submit-msg');
+    const checkedBoxes = Array.from(document.querySelectorAll('.manual-seat-chk:checked'));
+
+    if (checkedBoxes.length === 0) {
+      alert('請先勾選要補登成績的座號！');
+      return;
+    }
+
+    const items = checkedBoxes.map(function(chk) {
+      const s = Number(chk.value);
+      const sc = Math.max(0, Math.min(100, Number(document.getElementById('manual-score-' + s).value) || 0));
+      return { seatNum: s, score: sc };
+    });
+
+    if (!confirm('確定要將這 ' + items.length + ' 位同學的紙筆測驗成績寫入「' + mg + ' ' + mc + '｜' + mb + '」嗎？')) return;
+
+    const btn = document.getElementById('btn-submit-manual-scores');
+    btn.disabled = true;
+    msg.style.color = '#2563eb';
+    msg.textContent = '⏳ 正在寫入 ' + items.length + ' 筆紙筆成績中（0 / ' + items.length + '）...';
+
+    let doneCount = 0;
+    const sendNext = function(idx) {
+      if (idx >= items.length) {
+        msg.style.color = '#15803d';
+        msg.textContent = '✅ 已成功補登 ' + doneCount + ' 筆紙筆成績！正在同步更新過關名單...';
+        refreshTeacherScores(function() {
+          btn.disabled = false;
+          msg.textContent = '✅ 已完成 ' + doneCount + ' 筆紙筆成績補登並同步最新名單！';
+        });
+        return;
+      }
+
+      const it = items[idx];
+      fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'submitScore',
+          teacherAccount: currentTeacherAccount,
+          teacherName: currentTeacherName,
+          grade: mg,
+          className: mc,
+          seat: it.seatNum + '號',
+          bank: mb,
+          quizType: '紙筆測驗補登',
+          range: '紙筆測驗',
+          total: 100,
+          correct: it.score,
+          score: it.score,
+          duration: 0,
+          wrongText: '紙筆測驗教師補登'
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        doneCount++;
+        msg.textContent = '⏳ 正在寫入 ' + items.length + ' 筆紙筆成績中（' + doneCount + ' / ' + items.length + '）...';
+        sendNext(idx + 1);
+      })
+      .catch(function() {
+        sendNext(idx + 1);
+      });
+    };
+
+    sendNext(0);
+  }
+
   // ==================== 教師後台：挑選範圍生成題目並列印卷子 ====================
   function fetchSourceBankRawText(srcVal, onSuccess, onError) {
     if (srcVal.indexOf('cloud:') === 0) {
@@ -2395,7 +2508,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function buildPrintableWorksheet() {
     const rawTitle = document.getElementById('exam-name').value.trim();
     const srcVal = document.getElementById('exam-source-bank').value;
-    const srcLabel = document.getElementById('exam-source-bank').options[document.getElementById('exam-source-bank').selectedIndex].text.replace(/^(★|📘|📗|📙)\s*/, '');
+    const srcSel = document.getElementById('exam-source-bank');
+    const srcLabel = srcSel.options[srcSel.selectedIndex].text.replace(/^(★|📘|📗|📙)\s*/, '');
     const sChar = document.getElementById('exam-range-start').value;
     const eChar = document.getElementById('exam-range-end').value;
     const qCount = Math.max(1, parseInt(document.getElementById('exam-q-count').value, 10) || 20);
@@ -2404,16 +2518,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const msg = document.getElementById('exam-gen-msg');
     const previewArea = document.getElementById('print-preview-area');
 
-    msg.style.color = '#2563eb';
-    msg.textContent = '⏳ 正在依指定範圍抽題並排版可列印試卷...';
-
-    fetchSourceBankRawText(srcVal, function(rawText) {
-      const parsed = parseWordTextToPool(rawText);
+    const renderFromParsed = function(parsed) {
       let sCode = sChar.charCodeAt(0);
       let eCode = eChar.charCodeAt(0);
       if (sCode > eCode) { const tmp = sCode; sCode = eCode; eCode = tmp; }
 
-      const pool = parsed.all.filter(function(item) {
+      const pool = (parsed.all || []).filter(function(item) {
         const code = item.first.charCodeAt(0);
         return code >= sCode && code <= eCode;
       });
@@ -2421,6 +2531,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (pool.length === 0) {
         msg.style.color = '#dc2626';
         msg.textContent = '所選字母範圍內沒有單字，請調整範圍！';
+        alert('所選字母範圍內沒有單字，或題庫尚未載入完成。');
         return;
       }
 
@@ -2483,7 +2594,6 @@ document.addEventListener('DOMContentLoaded', function() {
         answerBlockHtml;
 
       lastGeneratedPrintableHtml = sheetBodyHtml;
-
       previewArea.innerHTML =
         '<div class="worksheet-preview">' +
           '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">' +
@@ -2496,9 +2606,21 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('btn-trigger-print-now').addEventListener('click', triggerPrintCurrentSheet);
       msg.style.color = '#15803d';
       msg.textContent = '✅ 已生成 ' + selected.length + ' 題可列印卷子！可直接按「立即列印卷子」。';
+    };
+
+    if (srcVal === bankSelect.value && allWords.length > 0) {
+      renderFromParsed({ all: allWords, byLetter: wordsByLetter });
+      return;
+    }
+
+    msg.style.color = '#2563eb';
+    msg.textContent = '⏳ 正在讀取題庫並排版可列印試卷...';
+    fetchSourceBankRawText(srcVal, function(rawText) {
+      renderFromParsed(parseWordTextToPool(rawText));
     }, function() {
       msg.style.color = '#dc2626';
-      msg.textContent = '讀取來源題庫失敗，請稍後再試！';
+      msg.textContent = '讀取來源題庫失敗，請確認題庫檔案是否存在！';
+      alert('讀取來源題庫失敗，請檢查題庫檔案或網路連線。');
     });
   }
 
@@ -2508,8 +2630,36 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     const printContainer = document.getElementById('print-only-sheet');
-    printContainer.innerHTML = lastGeneratedPrintableHtml;
-    window.print();
+    if (printContainer) {
+      printContainer.innerHTML = lastGeneratedPrintableHtml;
+    }
+
+    const printWin = window.open('', '_blank', 'width=900,height=700');
+    if (printWin) {
+      printWin.document.open();
+      printWin.document.write(
+        '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>列印單字測驗卷</title>' +
+        '<style>' +
+        'body { font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; color: #000; padding: 16px 24px; margin: 0; }' +
+        '.ws-header { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px; }' +
+        '.ws-title { font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 8px; }' +
+        '.ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 15px; margin-top: 6px; }' +
+        '.ws-q-item { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px dashed #94a3b8; font-size: 16px; line-height: 1.55; page-break-inside: avoid; break-inside: avoid; }' +
+        '.ws-opts { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 4px 16px; margin-top: 4px; padding-left: 18px; }' +
+        '.ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 16px; margin-top: 20px; }' +
+        '@media print { .no-print { display: none !important; } }' +
+        '</style></head><body>' +
+        '<div class="no-print" style="margin-bottom:12px; padding:8px 12px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px;">' +
+        '<button type="button" onclick="window.print()" style="padding:6px 14px; font-size:15px; font-weight:bold; cursor:pointer;">🖨️ 列印此卷子</button>' +
+        '</div>' +
+        lastGeneratedPrintableHtml +
+        '<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>' +
+        '</body></html>'
+      );
+      printWin.document.close();
+    } else {
+      window.print();
+    }
   }
 
   function renderPublishedExamsList() {
@@ -2780,6 +2930,83 @@ document.addEventListener('DOMContentLoaded', function() {
         '<td style="font-weight:bold; color:' + scoreColor + ';">' + r.score + '</td>' +
         '<td>' + r.duration + '秒</td>' +
         '<td style="color:#b91c1c; max-width:200px; word-break:break-word;">' + cleanWrong + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderStreakLeaderboard() {
+    const tbody = document.getElementById('streak-tbody');
+    if (!tbody) return;
+    const bFilter = document.getElementById('streak-filter-bank').value;
+    const tFilter = document.getElementById('streak-filter-type').value;
+    const fg = document.getElementById('streak-filter-grade').value;
+    const fc = document.getElementById('streak-filter-class').value;
+
+    const anonMap = {};
+    teacherRecordsCache.forEach(function(r) {
+      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      const key = r.grade + '_' + r.className + '_' + seatNum;
+      const w = String(r.wrongText || '');
+      if (w.indexOf('[匿名:1]') !== -1 && anonMap[key] === undefined) anonMap[key] = true;
+      else if (w.indexOf('[匿名:0]') !== -1 && anonMap[key] === undefined) anonMap[key] = false;
+    });
+
+    const bestMap = {};
+    teacherRecordsCache.forEach(function(r) {
+      const b = String(r.bank || '');
+      if (bFilter === '1200' && b.indexOf('1200') === -1) return;
+      if (bFilter === 'B1000' && b.indexOf('B1000') === -1) return;
+      if (!matchesQuizTypeFilter(r.quizType, tFilter)) return;
+      if (fg !== 'ALL' && r.grade !== fg) return;
+      if (fc !== 'ALL' && r.className !== fc) return;
+
+      const rawWrong = String(r.wrongText || '');
+      const m = rawWrong.match(/\[連勝:(\d+)\]/);
+      const streakVal = m ? Number(m[1]) : (Number(r.correct) === Number(r.total) && Number(r.total) > 0 ? Number(r.correct) : 0);
+      if (streakVal <= 0) return;
+
+      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      const key = r.grade + '_' + r.className + '_' + seatNum;
+      if (!bestMap[key] || streakVal > bestMap[key].bestStreak) {
+        bestMap[key] = {
+          key: key,
+          grade: r.grade,
+          className: r.className,
+          seat: r.seat,
+          seatNum: seatNum,
+          bestStreak: streakVal,
+          bank: b,
+          quizType: r.quizType || (tFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題'),
+          time: r.time
+        };
+      }
+    });
+
+    const ranked = Object.values(bestMap).sort(function(a, b) {
+      return b.bestStreak - a.bestStreak || a.seatNum - b.seatNum;
+    });
+
+    if (ranked.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748b;">目前篩選範圍尚無此題庫與題型之連勝紀錄</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = ranked.map(function(item, idx) {
+      const rankBadge = idx === 0 ? '🥇 第 1 名' : (idx === 1 ? '🥈 第 2 名' : (idx === 2 ? '🥉 第 3 名' : '第 ' + (idx + 1) + ' 名'));
+      const rowBg = idx < 3 ? 'background:#fffbeb;' : '';
+      const pubStatus = (idx < 10)
+        ? (anonMap[item.key] ? '<span style="color:#64748b;">🕵️ 學生設為匿名</span>' : '<span style="color:#15803d;">👁️ 公開班級座號</span>')
+        : '<span style="color:#94a3b8;">10 名外</span>';
+
+      return '<tr style="' + rowBg + '">' +
+        '<td><strong>' + rankBadge + '</strong></td>' +
+        '<td>' + item.grade + '</td>' +
+        '<td>' + item.className + '</td>' +
+        '<td><strong>' + item.seat + '</strong></td>' +
+        '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + item.bestStreak + ' 連勝</td>' +
+        '<td>' + item.quizType + '</td>' +
+        '<td>' + pubStatus + '</td>' +
+        '<td>' + item.time + '</td>' +
       '</tr>';
     }).join('');
   }
