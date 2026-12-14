@@ -104,39 +104,84 @@
   .live-card.away-warn { background: #fef2f2; border: 2px solid #ef4444; }
   .live-card.finished-ok { background: #f1f5f9; border-color: #cbd5e1; }
 
-  /* 試卷預覽與列印樣式 */
-  .worksheet-preview { border: 2px solid #334155; border-radius: 8px; padding: 18px 20px; margin-top: 14px; background: #ffffff; color: #0f172a; }
-  .ws-header { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
-  .ws-title { font-size: 21px; font-weight: bold; text-align: center; margin-bottom: 8px; }
-  .ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; }
-  .ws-q-item { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1; font-size: 15px; line-height: 1.45; }
-  .ws-q-prefix { white-space: pre; font-family: "Times New Roman", "PMingLiU", monospace; font-weight: bold; }
-  .ws-opts-single-line {
+  /* 試卷預覽與列印樣式：單字＋四選項同一行、題間空半行、ABCD 精準對齊 */
+  .worksheet-preview { border: 2px solid #334155; border-radius: 8px; padding: 16px 18px; margin-top: 14px; background: #ffffff; color: #0f172a; }
+  .ws-header { border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+  .ws-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 6px; }
+  .ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; margin-top: 4px; }
+
+  .ws-q-row {
     display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
-    margin-top: 5px;
-    padding-left: 34px;
+    padding: 4px 0;
+    margin-bottom: 0.5em;
+    border-bottom: 1px dotted #cbd5e1;
     font-size: 13px;
+    line-height: 1.35;
     white-space: nowrap;
   }
-  .ws-opts-single-line.compact-1 { font-size: 11.5px; gap: 5px; }
-  .ws-opts-single-line.compact-2 { font-size: 10px; gap: 4px; letter-spacing: -0.3px; }
-  .ws-opt-cell { overflow: hidden; text-overflow: ellipsis; }
-  .ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 16px; margin-top: 20px; }
+  .ws-q-row.compact-1 { font-size: 11.5px; gap: 6px; }
+  .ws-q-row.compact-2 { font-size: 10px; gap: 4px; letter-spacing: -0.25px; }
+  .ws-q-row.compact-3 { font-size: 8.8px; gap: 3px; letter-spacing: -0.4px; }
+
+  .ws-q-lead {
+    flex: 0 0 135px;
+    min-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ws-q-row.compact-1 .ws-q-lead { flex: 0 0 115px; min-width: 115px; }
+  .ws-q-row.compact-2 .ws-q-lead { flex: 0 0 98px; min-width: 98px; }
+  .ws-q-row.compact-3 .ws-q-lead { flex: 0 0 86px; min-width: 86px; }
+
+  .ws-q-prefix { white-space: pre; font-family: "Times New Roman", "PMingLiU", monospace; font-weight: bold; }
+  .ws-word-text { font-family: "Times New Roman", serif; font-weight: bold; font-size: 1.08em; }
+
+  .ws-q-opts-grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: center;
+  }
+  .ws-q-row.compact-1 .ws-q-opts-grid { gap: 4px; }
+  .ws-q-row.compact-2 .ws-q-opts-grid,
+  .ws-q-row.compact-3 .ws-q-opts-grid { gap: 3px; }
+
+  .ws-opt-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ws-cloze-row {
+    display: block;
+    padding: 4px 0;
+    margin-bottom: 0.5em;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 14px; margin-top: 18px; }
 
   .print-only-sheet { display: none; }
 
   @media print {
     html, body { height: auto !important; overflow: visible !important; background: #fff !important; position: static !important; }
     .app-wrapper, .modal-backdrop, .milestone-toast { display: none !important; }
-    .print-only-sheet { display: block !important; position: static !important; width: 100% !important; padding: 10px 14px; color: #000; font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; }
-    .print-only-sheet .ws-q-item { page-break-inside: avoid; break-inside: avoid; margin-bottom: 10px; padding-bottom: 6px; }
-    .print-only-sheet .ws-opts-single-line { font-size: 12px; gap: 6px; padding-left: 32px; }
-    .print-only-sheet .ws-opts-single-line.compact-1 { font-size: 10.5px; gap: 4px; }
-    .print-only-sheet .ws-opts-single-line.compact-2 { font-size: 9px; gap: 3px; letter-spacing: -0.3px; }
+    .print-only-sheet { display: block !important; position: static !important; width: 100% !important; padding: 8px 12px; color: #000; font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; }
+    .print-only-sheet .ws-q-row,
+    .print-only-sheet .ws-cloze-row { page-break-inside: avoid; break-inside: avoid; margin-bottom: 0.5em; padding: 3px 0; }
+    .print-only-sheet .ws-q-row { font-size: 12px; gap: 6px; }
+    .print-only-sheet .ws-q-row.compact-1 { font-size: 10.5px; gap: 4px; }
+    .print-only-sheet .ws-q-row.compact-2 { font-size: 9px; gap: 3px; letter-spacing: -0.25px; }
+    .print-only-sheet .ws-q-row.compact-3 { font-size: 8px; gap: 2px; letter-spacing: -0.4px; }
+    .print-only-sheet .ws-q-lead { flex: 0 0 122px; min-width: 122px; }
+    .print-only-sheet .ws-q-row.compact-1 .ws-q-lead { flex: 0 0 105px; min-width: 105px; }
+    .print-only-sheet .ws-q-row.compact-2 .ws-q-lead { flex: 0 0 92px; min-width: 92px; }
+    .print-only-sheet .ws-q-row.compact-3 .ws-q-lead { flex: 0 0 80px; min-width: 80px; }
     .print-only-sheet .no-print { display: none !important; }
   }
 </style>
@@ -2264,7 +2309,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<div class="form-field"><label>5. 抽題數量（建議 4 題以上）</label><input type="number" id="exam-q-count" value="20" min="4" max="200"></div>' +
           '<div class="form-field"><label>6. 卷子題型設定</label>' +
             '<select id="print-q-type">' +
-              '<option value="choice" selected>四選一選擇題（看英選中・不印詞性・單行排四選項）</option>' +
+              '<option value="choice" selected>四選一選擇題（單字＋四選項同行・不印詞性）</option>' +
               '<option value="cloze">克漏字拼字（看中填英＋字母提示）</option>' +
             '</select>' +
           '</div>' +
@@ -2529,12 +2574,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function getOptionCompactClass(opts) {
-    const totalChars = opts.reduce(function(sum, o) {
+  function getRowCompactClass(wordStr, opts) {
+    const maxOptLen = opts.reduce(function(maxLen, o) {
+      const len = stripPartOfSpeech(o.text).length;
+      return len > maxLen ? len : maxLen;
+    }, 0);
+    const totalLen = String(wordStr || '').length + opts.reduce(function(sum, o) {
       return sum + stripPartOfSpeech(o.text).length;
     }, 0);
-    if (totalChars >= 48) return ' compact-2';
-    if (totalChars >= 30) return ' compact-1';
+
+    if (maxOptLen >= 13 || totalLen >= 58) return ' compact-3';
+    if (maxOptLen >= 9 || totalLen >= 42) return ' compact-2';
+    if (maxOptLen >= 6 || totalLen >= 28) return ' compact-1';
     return '';
   }
 
@@ -2583,23 +2634,23 @@ document.addEventListener('DOMContentLoaded', function() {
         const cleanMeaning = stripPartOfSpeech(item.meaning);
         if (pType === 'cloze') {
           const hint = buildClozeHint(item.word, 0);
-          questionsHtml += '<div class="ws-q-item">' +
-            '<div>' + blankPrefix + '<strong>' + qNum + '.</strong> ' + item.meaning + ' <span style="font-family:\'Times New Roman\',monospace; letter-spacing:2px; font-weight:bold;">' + hint + '</span> 作答：__________________</div>' +
+          questionsHtml += '<div class="ws-cloze-row">' +
+            blankPrefix + '<strong>' + qNum + '.</strong> ' + item.meaning + ' <span style="font-family:\'Times New Roman\',monospace; letter-spacing:2px; font-weight:bold;">' + hint + '</span> 作答：__________________' +
           '</div>';
           answersHtml += '<div style="margin-bottom:6px;"><strong>' + qNum + '.</strong> ' + item.word + '（' + item.meaning + '）</div>';
         } else {
           const opts = generateChoiceOptionsForWord(item, parsed.all, parsed.byLetter);
-          const compactCls = getOptionCompactClass(opts);
+          const compactCls = getRowCompactClass(item.word, opts);
           let ansLetter = '(A)';
           let optsHtml = '';
           opts.forEach(function(o, oIdx) {
             const optMeaningNoPos = stripPartOfSpeech(o.text);
             if (o.isCorrect) ansLetter = letters[oIdx];
-            optsHtml += '<span class="ws-opt-cell">' + letters[oIdx] + ' ' + optMeaningNoPos + '</span>';
+            optsHtml += '<div class="ws-opt-cell">' + letters[oIdx] + ' ' + optMeaningNoPos + '</div>';
           });
-          questionsHtml += '<div class="ws-q-item">' +
-            '<div>' + blankPrefix + '<strong>' + qNum + '.</strong> <span style="font-family:\'Times New Roman\',serif; font-size:17px; font-weight:bold;">' + item.word + '</span></div>' +
-            '<div class="ws-opts-single-line' + compactCls + '">' + optsHtml + '</div>' +
+          questionsHtml += '<div class="ws-q-row' + compactCls + '">' +
+            '<div class="ws-q-lead">' + blankPrefix + '<strong>' + qNum + '.</strong> <span class="ws-word-text">' + item.word + '</span></div>' +
+            '<div class="ws-q-opts-grid">' + optsHtml + '</div>' +
           '</div>';
           answersHtml += '<div style="margin-bottom:6px;"><strong>' + qNum + '.</strong> ' + ansLetter + '（' + item.word + '：' + cleanMeaning + '）</div>';
         }
@@ -2671,24 +2722,33 @@ document.addEventListener('DOMContentLoaded', function() {
       printContainer.innerHTML = lastGeneratedPrintableHtml;
     }
 
-    const printWin = window.open('', '_blank', 'width=960,height=720');
+    const printWin = window.open('', '_blank', 'width=1024,height=720');
     if (printWin) {
       printWin.document.open();
       printWin.document.write(
         '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>列印單字測驗卷</title>' +
         '<style>' +
-        'body { font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; color: #000; padding: 14px 20px; margin: 0; }' +
-        '.ws-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }' +
+        'body { font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; color: #000; padding: 12px 16px; margin: 0; }' +
+        '.ws-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 10px; }' +
         '.ws-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 6px; }' +
         '.ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; margin-top: 4px; }' +
-        '.ws-q-item { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1; font-size: 15px; line-height: 1.4; page-break-inside: avoid; break-inside: avoid; }' +
+        '.ws-q-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; margin-bottom: 0.5em; border-bottom: 1px dotted #cbd5e1; font-size: 12.5px; line-height: 1.35; white-space: nowrap; page-break-inside: avoid; break-inside: avoid; }' +
+        '.ws-q-row.compact-1 { font-size: 11px; gap: 5px; }' +
+        '.ws-q-row.compact-2 { font-size: 9.5px; gap: 4px; letter-spacing: -0.25px; }' +
+        '.ws-q-row.compact-3 { font-size: 8.5px; gap: 3px; letter-spacing: -0.4px; }' +
+        '.ws-q-lead { flex: 0 0 128px; min-width: 128px; overflow: hidden; text-overflow: ellipsis; }' +
+        '.ws-q-row.compact-1 .ws-q-lead { flex: 0 0 110px; min-width: 110px; }' +
+        '.ws-q-row.compact-2 .ws-q-lead { flex: 0 0 95px; min-width: 95px; }' +
+        '.ws-q-row.compact-3 .ws-q-lead { flex: 0 0 82px; min-width: 82px; }' +
         '.ws-q-prefix { white-space: pre; font-family: "Times New Roman", "PMingLiU", monospace; font-weight: bold; }' +
-        '.ws-opts-single-line { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; padding-left: 32px; font-size: 12.5px; white-space: nowrap; }' +
-        '.ws-opts-single-line.compact-1 { font-size: 11px; gap: 5px; }' +
-        '.ws-opts-single-line.compact-2 { font-size: 9.5px; gap: 4px; letter-spacing: -0.3px; }' +
-        '.ws-opt-cell { overflow: hidden; text-overflow: ellipsis; }' +
+        '.ws-word-text { font-family: "Times New Roman", serif; font-weight: bold; font-size: 1.08em; }' +
+        '.ws-q-opts-grid { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }' +
+        '.ws-q-row.compact-1 .ws-q-opts-grid { gap: 4px; }' +
+        '.ws-q-row.compact-2 .ws-q-opts-grid, .ws-q-row.compact-3 .ws-q-opts-grid { gap: 3px; }' +
+        '.ws-opt-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }' +
+        '.ws-cloze-row { display: block; padding: 4px 0; margin-bottom: 0.5em; border-bottom: 1px dotted #cbd5e1; font-size: 14px; line-height: 1.4; page-break-inside: avoid; break-inside: avoid; }' +
         '.ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 14px; margin-top: 18px; }' +
-        '@media print { .no-print { display: none !important; } .ws-opts-single-line { font-size: 12px; } .ws-opts-single-line.compact-1 { font-size: 10.5px; } .ws-opts-single-line.compact-2 { font-size: 9px; } }' +
+        '@media print { .no-print { display: none !important; } .ws-q-row { font-size: 12px; } .ws-q-row.compact-1 { font-size: 10.5px; } .ws-q-row.compact-2 { font-size: 9px; } .ws-q-row.compact-3 { font-size: 8px; } }' +
         '</style></head><body>' +
         '<div class="no-print" style="margin-bottom:12px; padding:8px 12px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px;">' +
         '<button type="button" onclick="window.print()" style="padding:6px 14px; font-size:15px; font-weight:bold; cursor:pointer;">🖨️ 列印此卷子</button>' +
