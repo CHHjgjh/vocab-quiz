@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="data:,">
 <title>英文單字線上測驗系統 (雙模式Beta版)</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -19,6 +20,7 @@
   .tool-btn.refresh { background: linear-gradient(to bottom, #ecfeff, #cffafe); border-color: #06b6d4; color: #0e7490; }
   .tool-btn.rank { background: linear-gradient(to bottom, #fffbeb, #fef3c7); border-color: #f59e0b; color: #b45309; }
   .tool-btn.danger { background: linear-gradient(to bottom, #fef2f2, #fee2e2); border-color: #ef4444; color: #b91c1c; }
+  .tool-btn.print-btn { background: linear-gradient(to bottom, #f5f3ff, #ede9fe); border-color: #8b5cf6; color: #5b21b6; }
   .tool-btn.teacher { background: linear-gradient(to bottom, #eff6ff, #dbeafe); border-color: #3b82f6; color: #1e40af; margin-left: auto; }
   select, input[type="number"], input[type="password"], input[type="text"], textarea { font-size: 15px; padding: 4px 6px; border: 1px solid #9ca3af; border-radius: 4px; background: #fff; color: #111827; font-family: "Microsoft JhengHei", sans-serif; }
   select:disabled, input:disabled { background: #e5e7eb; color: #6b7280; cursor: not-allowed; }
@@ -94,6 +96,94 @@
   .manual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; max-height: 44vh; overflow-y: auto; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
   .manual-seat-card { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 14px; }
   .manual-seat-card.done { background: #f0fdf4; border-color: #86efac; }
+
+  /* 課堂即時監控網格 */
+  .live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; margin-top: 10px; max-height: 52vh; overflow-y: auto; }
+  .live-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc; font-size: 13px; line-height: 1.45; }
+  .live-card.active-run { background: #f0fdf4; border-color: #4ade80; }
+  .live-card.away-warn { background: #fef2f2; border: 2px solid #ef4444; }
+  .live-card.finished-ok { background: #f1f5f9; border-color: #cbd5e1; }
+
+  /* 試卷預覽與列印樣式：單字＋四選項同一行、題間空半行、ABCD 精準對齊 */
+  .worksheet-preview { border: 2px solid #334155; border-radius: 8px; padding: 16px 18px; margin-top: 14px; background: #ffffff; color: #0f172a; }
+  .ws-header { border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+  .ws-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 6px; }
+  .ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; margin-top: 4px; }
+
+  .ws-q-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    margin-bottom: 0.5em;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .ws-q-row.compact-1 { font-size: 11.5px; gap: 6px; }
+  .ws-q-row.compact-2 { font-size: 10px; gap: 4px; letter-spacing: -0.25px; }
+  .ws-q-row.compact-3 { font-size: 8.8px; gap: 3px; letter-spacing: -0.4px; }
+
+  .ws-q-lead {
+    flex: 0 0 135px;
+    min-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ws-q-row.compact-1 .ws-q-lead { flex: 0 0 115px; min-width: 115px; }
+  .ws-q-row.compact-2 .ws-q-lead { flex: 0 0 98px; min-width: 98px; }
+  .ws-q-row.compact-3 .ws-q-lead { flex: 0 0 86px; min-width: 86px; }
+
+  .ws-q-prefix { white-space: pre; font-family: "Times New Roman", "PMingLiU", monospace; font-weight: bold; }
+  .ws-word-text { font-family: "Times New Roman", serif; font-weight: bold; font-size: 1.08em; }
+
+  .ws-q-opts-grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: center;
+  }
+  .ws-q-row.compact-1 .ws-q-opts-grid { gap: 4px; }
+  .ws-q-row.compact-2 .ws-q-opts-grid,
+  .ws-q-row.compact-3 .ws-q-opts-grid { gap: 3px; }
+
+  .ws-opt-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ws-cloze-row {
+    display: block;
+    padding: 4px 0;
+    margin-bottom: 0.5em;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 14px; margin-top: 18px; }
+
+  .print-only-sheet { display: none; }
+
+  @media print {
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; position: static !important; }
+    .app-wrapper, .modal-backdrop, .milestone-toast { display: none !important; }
+    .print-only-sheet { display: block !important; position: static !important; width: 100% !important; padding: 8px 12px; color: #000; font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; }
+    .print-only-sheet .ws-q-row,
+    .print-only-sheet .ws-cloze-row { page-break-inside: avoid; break-inside: avoid; margin-bottom: 0.5em; padding: 3px 0; }
+    .print-only-sheet .ws-q-row { font-size: 12px; gap: 6px; }
+    .print-only-sheet .ws-q-row.compact-1 { font-size: 10.5px; gap: 4px; }
+    .print-only-sheet .ws-q-row.compact-2 { font-size: 9px; gap: 3px; letter-spacing: -0.25px; }
+    .print-only-sheet .ws-q-row.compact-3 { font-size: 8px; gap: 2px; letter-spacing: -0.4px; }
+    .print-only-sheet .ws-q-lead { flex: 0 0 122px; min-width: 122px; }
+    .print-only-sheet .ws-q-row.compact-1 .ws-q-lead { flex: 0 0 105px; min-width: 105px; }
+    .print-only-sheet .ws-q-row.compact-2 .ws-q-lead { flex: 0 0 92px; min-width: 92px; }
+    .print-only-sheet .ws-q-row.compact-3 .ws-q-lead { flex: 0 0 80px; min-width: 80px; }
+    .print-only-sheet .no-print { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -109,6 +199,19 @@
     <div class="tool-group" id="teacher-group" style="display:none;">
       <span>任課教師：</span>
       <select id="teacher-select"><option value="">載入中...</option></select>
+    </div>
+    <div class="tool-group">
+      <span>題庫：</span>
+      <select id="bank-select">
+        <option value="file:國中1200單全.txt" selected>國中1200單全</option>
+        <option value="file:國中A1000.txt">國中A1000</option>
+        <option value="file:國中B1000.txt">國中B1000</option>
+      </select>
+      <span>題型：</span>
+      <select id="quiz-type-select">
+        <option value="choice" selected>四選一選擇題</option>
+        <option value="cloze">克漏字拼字</option>
+      </select>
     </div>
     <div class="tool-group" id="identity-group" style="display:none;">
       <span>年級：</span>
@@ -132,19 +235,6 @@
         <option value="16號">16 號</option><option value="17號">17 號</option><option value="18號">18 號</option><option value="19號">19 號</option><option value="20號">20 號</option>
         <option value="21號">21 號</option><option value="22號">22 號</option><option value="23號">23 號</option><option value="24號">24 號</option><option value="25號">25 號</option>
         <option value="26號">26 號</option><option value="27號">27 號</option><option value="28號">28 號</option><option value="29號">29 號</option><option value="30號">30 號</option>
-      </select>
-    </div>
-    <div class="tool-group">
-      <span>題庫：</span>
-      <select id="bank-select">
-        <option value="file:國中1200單全.txt" selected>國中1200單全</option>
-        <option value="file:國中A1000.txt">國中A1000</option>
-        <option value="file:國中B2000.txt">國中B2000</option>
-      </select>
-      <span>題型：</span>
-      <select id="quiz-type-select">
-        <option value="choice" selected>四選一選擇題</option>
-        <option value="cloze">克漏字拼字</option>
       </select>
     </div>
     <div class="tool-group">
@@ -223,6 +313,9 @@
   </div>
 </div>
 
+<!-- 專用列印容器（僅 @media print 顯示） -->
+<div id="print-only-sheet" class="print-only-sheet"></div>
+
 <!-- 通用彈出視窗 -->
 <div class="modal-backdrop" id="modal-backdrop">
   <div class="modal-box" id="modal-box">
@@ -258,11 +351,14 @@ document.addEventListener('DOMContentLoaded', function() {
   let clozeRevealedCount = 0;
   let timerInterval = null;
   let elapsedSeconds = 0;
+  let liveAutoRefreshTimer = null;
   
   let teacherRecordsCache = [];
+  let teacherLiveCache = [];
   let currentTeacherAccount = "";
   let currentTeacherPassword = "";
   let currentTeacherName = "";
+  let lastGeneratedPrintableHtml = "";
 
   const WRONG_STORAGE_KEY = 'vocab_quiz_wrong_history_v1';
   const PROFILE_KEY = 'vocab_student_profile_v1';
@@ -289,6 +385,53 @@ document.addEventListener('DOMContentLoaded', function() {
   const btnPublicRank = document.getElementById('btn-public-rank');
   const btnTeacher = document.getElementById('btn-teacher');
   const statusMsg = document.getElementById('status-msg');
+
+  // ==================== 即時監控：每 4 題回報與切出畫面偵測 ====================
+  function sendLiveStatusHeartbeat(statusText) {
+    if (modeSelect.value !== 'official' || !teacherSelect.value) return;
+    const cleanBank = bankSelect.options[bankSelect.selectedIndex]
+      ? bankSelect.options[bankSelect.selectedIndex].text.replace(/^(★|📘|📗|📙|📝 \[統一考\])\s*/, '')
+      : '';
+    const qTypeText = quizTypeSelect.options[quizTypeSelect.selectedIndex]
+      ? quizTypeSelect.options[quizTypeSelect.selectedIndex].text
+      : '選擇題';
+    const currentQNum = Math.min(currentIndex + 1, quizList.length || 0);
+
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      keepalive: true,
+      body: JSON.stringify({
+        action: 'updateLiveStatus',
+        teacherAccount: teacherSelect.value,
+        grade: gradeSelect.value,
+        className: classSelect.value,
+        seat: seatSelect.value,
+        bank: cleanBank,
+        quizType: qTypeText,
+        currentQ: currentQNum,
+        totalQ: quizList.length || 0,
+        correctQ: correctCount,
+        statusText: statusText || '作答中'
+      })
+    }).catch(function() {});
+  }
+
+  function reportProgressEveryFourQuestions() {
+    if (!isRunning || modeSelect.value !== 'official') return;
+    if (answeredCount > 0 && answeredCount % 4 === 0) {
+      sendLiveStatusHeartbeat('作答中（已答 ' + answeredCount + ' 題）');
+    }
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (!isRunning || modeSelect.value !== 'official') return;
+    if (document.visibilityState === 'hidden') {
+      sendLiveStatusHeartbeat('⚠️ 切出畫面');
+    } else if (document.visibilityState === 'visible') {
+      sendLiveStatusHeartbeat('作答中');
+    }
+  });
 
   function getAnonPreference() {
     try {
@@ -359,7 +502,7 @@ document.addEventListener('DOMContentLoaded', function() {
     bankSelect.innerHTML =
       '<option value="file:國中1200單全.txt">國中1200單全</option>' +
       '<option value="file:國中A1000.txt">國中A1000</option>' +
-      '<option value="file:國中B2000.txt">國中B2000</option>';
+      '<option value="file:國中B1000.txt">國中B1000</option>';
 
     Object.keys(customBanksMap).forEach(function(bName) {
       const scope = detectBankGradeScope(bName);
@@ -574,10 +717,12 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('modal-close').addEventListener('click', function() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-backdrop').style.display = 'none';
   });
   document.getElementById('modal-backdrop').addEventListener('click', function(e) {
     if (e.target.id === 'modal-backdrop') {
+      stopLiveAutoRefresh();
       document.getElementById('modal-backdrop').style.display = 'none';
     }
   });
@@ -674,10 +819,10 @@ document.addEventListener('DOMContentLoaded', function() {
       });
   }
 
-  function parseTxt(text) {
-    allWords = [];
-    wordsByLetter = {};
-    const lines = text.split(/\r?\n/);
+  function parseWordTextToPool(text) {
+    const parsedAll = [];
+    const parsedByLetter = {};
+    const lines = String(text || '').split(/\r?\n/);
     for (let i = 0; i < lines.length; i++) {
       const clean = lines[i].trim();
       if (!clean) continue;
@@ -699,12 +844,26 @@ document.addEventListener('DOMContentLoaded', function() {
         const first = word.charAt(0).toUpperCase();
         if (first >= 'A' && first <= 'Z') {
           const item = { word: word, meaning: meaning, first: first };
-          allWords.push(item);
-          if (!wordsByLetter[first]) wordsByLetter[first] = [];
-          wordsByLetter[first].push(item);
+          parsedAll.push(item);
+          if (!parsedByLetter[first]) parsedByLetter[first] = [];
+          parsedByLetter[first].push(item);
         }
       }
     }
+    return { all: parsedAll, byLetter: parsedByLetter };
+  }
+
+  function stripPartOfSpeech(meaningText) {
+    return String(meaningText || '')
+      .replace(/^\s*\[[^\]]*\]\s*/g, '')
+      .replace(/\s*\[[^\]]*\]\s*/g, ' ')
+      .trim();
+  }
+
+  function parseTxt(text) {
+    const res = parseWordTextToPool(text);
+    allWords = res.all;
+    wordsByLetter = res.byLetter;
   }
 
   function updateAvailableInfo(bankLabel) {
@@ -814,6 +973,7 @@ document.addEventListener('DOMContentLoaded', function() {
       updateStatusBar();
     }, 1000);
 
+    sendLiveStatusHeartbeat('開始作答');
     renderQuestion();
   }
 
@@ -862,6 +1022,24 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('cloze-input').focus();
   }
 
+  function generateChoiceOptionsForWord(q, poolAll, poolByLetter) {
+    let sameLetter = (poolByLetter[q.first] || []).filter(function(item) { return item.meaning !== q.meaning; });
+    shuffle(sameLetter);
+    let distractors = sameLetter.slice(0, 3).map(function(item) { return item.meaning; });
+
+    if (distractors.length < 3) {
+      let others = poolAll.filter(function(item) {
+        return item.meaning !== q.meaning && distractors.indexOf(item.meaning) === -1;
+      });
+      shuffle(others);
+      distractors = distractors.concat(others.slice(0, 3 - distractors.length).map(function(item) { return item.meaning; }));
+    }
+
+    return shuffle([
+      { text: q.meaning, isCorrect: true }
+    ].concat(distractors.map(function(t) { return { text: t, isCorrect: false }; })));
+  }
+
   function renderQuestion() {
     isLocked = false;
     clozeAttempts = 0;
@@ -878,21 +1056,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (quizTypeSelect.value === 'choice') {
       document.getElementById('q-word').textContent = q.word;
-      let sameLetter = (wordsByLetter[q.first] || []).filter(function(item) { return item.meaning !== q.meaning; });
-      shuffle(sameLetter);
-      let distractors = sameLetter.slice(0, 3).map(function(item) { return item.meaning; });
-
-      if (distractors.length < 3) {
-        let others = allWords.filter(function(item) {
-          return item.meaning !== q.meaning && distractors.indexOf(item.meaning) === -1;
-        });
-        shuffle(others);
-        distractors = distractors.concat(others.slice(0, 3 - distractors.length).map(function(item) { return item.meaning; }));
-      }
-
-      currentOptions = shuffle([
-        { text: q.meaning, isCorrect: true }
-      ].concat(distractors.map(function(t) { return { text: t, isCorrect: false }; })));
+      currentOptions = generateChoiceOptionsForWord(q, allWords, wordsByLetter);
 
       const letters = ['(A)', '(B)', '(C)', '(D)'];
       const listEl = document.getElementById('option-list');
@@ -938,6 +1102,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       statusMsg.textContent = '❌ 答錯！正確答案：' + q.meaning;
     }
+    reportProgressEveryFourQuestions();
     setTimeout(nextStep, 850);
   }
 
@@ -972,6 +1137,7 @@ document.addEventListener('DOMContentLoaded', function() {
         fb.textContent = '✅ 訂正過關！正確拼法：' + q.word + '（已自動收入錯題本加強複習）';
         statusMsg.textContent = '✅ 訂正過關！';
       }
+      reportProgressEveryFourQuestions();
       setTimeout(nextStep, 1000);
       return;
     }
@@ -1034,6 +1200,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (isFinished) {
+      sendLiveStatusHeartbeat('已交卷完成');
       if (modeSelect.value === 'practice') {
         statusMsg.textContent = '🌱 自主練習完成（成績不上傳）';
         openResultModal('🌱 自主練習結算成績', false);
@@ -1045,6 +1212,7 @@ document.addEventListener('DOMContentLoaded', function() {
         openResultModal('本次測驗結算成績', true);
       }
     } else {
+      sendLiveStatusHeartbeat('已手動結束');
       statusMsg.textContent = '測驗已手動中止（未上傳成績）';
     }
   }
@@ -1070,6 +1238,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openPersistentWrongModal() {
+    stopLiveAutoRefresh();
     const history = getSavedWrongHistory();
     document.getElementById('modal-title').textContent = '📋 個人累積錯題本（保留 60 天自動清除）';
     let html = '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
@@ -1116,6 +1285,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openPublicLeaderboardModal() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = '🏆 連勝榮譽榜（前 10 名風雲榜）';
     const isAnon = getAnonPreference();
 
@@ -1134,7 +1304,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '<span>榜單題庫：</span>' +
         '<select id="pub-rank-bank">' +
           '<option value="1200">🔥 國中1200單全</option>' +
-          '<option value="B2000">🔥 國中B2000</option>' +
+          '<option value="B1000">🔥 國中B1000</option>' +
         '</select>' +
         '<span>測驗題型：</span>' +
         '<select id="pub-rank-type">' +
@@ -1162,10 +1332,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('modal-backdrop').style.display = 'flex';
 
-    const curBankVal = bankSelect.value || '';
-    if (curBankVal.indexOf('B2000') !== -1) {
-      document.getElementById('pub-rank-bank').value = 'B2000';
-    }
     document.getElementById('pub-rank-type').value = quizTypeSelect.value || 'choice';
 
     document.getElementById('chk-pub-anon').addEventListener('change', function(e) {
@@ -1272,7 +1438,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<td><strong>🥇 第 1 名</strong></td>' +
       '<td><strong>' + displayName + '</strong></td>' +
       '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + localBest + ' 連勝</td>' +
-      '<td>' + (bankFilter === 'B2000' ? '國中B2000' : '國中1200單全') + '</td>' +
+      '<td>' + (bankFilter === 'B1000' ? '國中B1000' : '國中1200單全') + '</td>' +
       '<td>' + (typeFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題') + '</td>' +
       '<td>目前本機紀錄</td>' +
     '</tr>';
@@ -1292,7 +1458,7 @@ document.addEventListener('DOMContentLoaded', function() {
     records.forEach(function(r) {
       const b = String(r.bank || '');
       if (bankFilter === '1200' && b.indexOf('1200') === -1) return;
-      if (bankFilter === 'B2000' && b.indexOf('B2000') === -1) return;
+      if (bankFilter === 'B1000' && b.indexOf('B1000') === -1) return;
       if (!matchesQuizTypeFilter(r.quizType, typeFilter)) return;
 
       const rawWrong = String(r.wrongText || '');
@@ -1346,6 +1512,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openResultModal(title, shouldUpload) {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = title;
     const total = quizList.length || 1;
     const score = Math.round((correctCount / total) * 100);
@@ -1442,13 +1609,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openTeacherAuthModal() {
+    stopLiveAutoRefresh();
     document.getElementById('modal-title').textContent = '👩‍🏫 教師與系統管理後台';
     document.getElementById('modal-body').innerHTML = 
       '<div style="max-width:440px; margin:10px auto;">' +
         '<div class="auth-tabs">' +
           '<div class="auth-tab active" id="tab-login">教師登入</div>' +
           '<div class="auth-tab" id="tab-register">註冊教師帳號</div>' +
-          '<div class="auth-tab" id="tab-admin">管理者密碼管理</div>' +
+          '<div class="auth-tab" id="tab-admin">管理者後台</div>' +
         '</div>' +
         '<div id="pane-login">' +
           '<div class="form-field"><label>教師帳號</label><input type="text" id="login-acc" placeholder="請輸入您的教師帳號"></div>' +
@@ -1464,7 +1632,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
         '<div id="pane-admin" style="display:none;">' +
           '<div class="form-field"><label>系統管理者密碼</label><input type="password" id="admin-pwd-input" placeholder="請輸入管理者密碼"></div>' +
-          '<button type="button" id="btn-do-admin" class="tool-btn" style="width:100%; justify-content:center; padding:10px; font-size:16px; margin-top:6px; color:#1e3a8a;">檢視教師帳號與重設密碼</button>' +
+          '<button type="button" id="btn-do-admin" class="tool-btn" style="width:100%; justify-content:center; padding:10px; font-size:16px; margin-top:6px; color:#1e3a8a;">登入管理者後台（帳號 / 題庫整理）</button>' +
         '</div>' +
         '<p id="auth-msg" style="text-align:center; font-weight:bold; margin-top:12px;"></p>' +
       '</div>';
@@ -1485,6 +1653,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('login-pwd').addEventListener('keydown', function(e) { if (e.key === 'Enter') verifyTeacher(); });
     document.getElementById('btn-do-reg').addEventListener('click', registerTeacher);
     document.getElementById('btn-do-admin').addEventListener('click', verifyAdmin);
+    document.getElementById('admin-pwd-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') verifyAdmin(); });
   }
 
   function registerTeacher() {
@@ -1531,6 +1700,7 @@ document.addEventListener('DOMContentLoaded', function() {
           currentTeacherPassword = pwd;
           currentTeacherName = res.teacherName;
           teacherRecordsCache = res.records || [];
+          teacherLiveCache = res.liveStatuses || [];
           renderTeacherDashboard();
         } else {
           authMsg.style.color = '#dc2626'; authMsg.textContent = res.message || '帳號或密碼錯誤！';
@@ -1540,22 +1710,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function refreshTeacherScores(callback) {
     const btn = document.getElementById('btn-refresh-scores');
+    const lBtn = document.getElementById('btn-live-refresh-now');
     if (!currentTeacherAccount || !currentTeacherPassword) return;
     const origText = btn ? btn.textContent : '';
     if (btn) {
       btn.disabled = true;
       btn.textContent = '⏳ 同步中...';
     }
+    if (lBtn) lBtn.disabled = true;
 
     fetch(GAS_URL + '?action=login&account=' + encodeURIComponent(currentTeacherAccount) + '&pwd=' + encodeURIComponent(currentTeacherPassword) + '&t=' + Date.now())
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res.status === 'success') {
           teacherRecordsCache = res.records || [];
+          teacherLiveCache = res.liveStatuses || [];
           syncFilterBankOptions();
           updateTeacherTable();
           renderStreakLeaderboard();
           renderManualEntryGrid();
+          renderLiveMonitorGrid();
           if (btn) {
             btn.textContent = '✅ 已更新';
             setTimeout(function() {
@@ -1563,28 +1737,134 @@ document.addEventListener('DOMContentLoaded', function() {
               btn.disabled = false;
             }, 1200);
           }
+          if (lBtn) lBtn.disabled = false;
           if (typeof callback === 'function') callback();
         } else {
           alert(res.message || '更新失敗，請稍後再試');
           if (btn) { btn.textContent = origText; btn.disabled = false; }
+          if (lBtn) lBtn.disabled = false;
         }
       })
       .catch(function() {
         alert('網路連線異常，無法同步最新成績');
         if (btn) { btn.textContent = origText; btn.disabled = false; }
+        if (lBtn) lBtn.disabled = false;
       });
   }
 
+  function stopLiveAutoRefresh() {
+    if (liveAutoRefreshTimer) {
+      clearInterval(liveAutoRefreshTimer);
+      liveAutoRefreshTimer = null;
+    }
+  }
+
+  function syncLiveAutoRefreshState() {
+    stopLiveAutoRefresh();
+    const chk = document.getElementById('chk-live-auto');
+    if (chk && chk.checked) {
+      liveAutoRefreshTimer = setInterval(function() {
+        if (document.getElementById('modal-backdrop').style.display !== 'flex') {
+          stopLiveAutoRefresh();
+          return;
+        }
+        refreshTeacherScores();
+      }, 15000);
+    }
+  }
+
+  function renderLiveMonitorGrid() {
+    const grid = document.getElementById('live-monitor-grid');
+    if (!grid) return;
+
+    const fg = document.getElementById('live-filter-grade').value;
+    const fc = document.getElementById('live-filter-class').value;
+    const maxSeatEl = document.getElementById('class-max-seat');
+    const maxSeat = Math.max(1, Math.min(50, parseInt(maxSeatEl ? maxSeatEl.value : '30', 10) || 30));
+
+    const statusBySeat = {};
+    teacherLiveCache.forEach(function(item) {
+      if (fg !== 'ALL' && item.grade !== fg) return;
+      if (fc !== 'ALL' && item.className !== fc) return;
+      const sNum = parseInt(String(item.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      if (sNum > 0) statusBySeat[sNum] = item;
+    });
+
+    const isSingleClass = (fg !== 'ALL' && fc !== 'ALL');
+    let html = '';
+
+    if (isSingleClass) {
+      for (let s = 1; s <= maxSeat; s++) {
+        const st = statusBySeat[s];
+        if (!st) {
+          html += '<div class="live-card">' +
+            '<div><strong>' + s + ' 號</strong> <span style="color:#64748b;">⚪ 尚未開始</span></div>' +
+            '<div style="color:#64748b; margin-top:4px;">無作答進度回報</div>' +
+          '</div>';
+        } else {
+          const sText = String(st.statusText || '');
+          const isAway = sText.indexOf('切出畫面') !== -1;
+          const isDone = sText.indexOf('已交卷') !== -1 || sText.indexOf('已手動結束') !== -1;
+          const cardClass = isAway ? 'live-card away-warn' : (isDone ? 'live-card finished-ok' : 'live-card active-run');
+          const badge = isAway ? '🔴 切出警告' : (isDone ? '⚪ 已結束' : '🟢 作答中');
+
+          html += '<div class="' + cardClass + '">' +
+            '<div><strong>' + s + ' 號</strong> <span>' + badge + '</span></div>' +
+            '<div style="margin-top:4px; font-weight:bold;">進度：第 ' + st.currentQ + ' / ' + st.totalQ + ' 題（對 ' + st.correctQ + '）</div>' +
+            '<div style="font-size:12px; color:#334155;">' + st.bank + '・' + st.quizType + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-top:2px;">狀態：' + sText + '</div>' +
+            '<div style="font-size:11px; color:#64748b;">更新：' + (st.updatedAt || '') + '</div>' +
+          '</div>';
+        }
+      }
+    } else {
+      const list = Object.values(statusBySeat).sort(function(a, b) {
+        return String(a.grade).localeCompare(b.grade, 'zh-Hant') ||
+               String(a.className).localeCompare(b.className, 'zh-Hant') ||
+               (parseInt(a.seat, 10) - parseInt(b.seat, 10));
+      });
+      if (list.length === 0) {
+        html = '<p style="color:#64748b; padding:16px;">目前尚無即時作答回報紀錄（學生按「開始」或每答 4 題會自動回報）。</p>';
+      } else {
+        list.forEach(function(st) {
+          const sText = String(st.statusText || '');
+          const isAway = sText.indexOf('切出畫面') !== -1;
+          const isDone = sText.indexOf('已交卷') !== -1 || sText.indexOf('已手動結束') !== -1;
+          const cardClass = isAway ? 'live-card away-warn' : (isDone ? 'live-card finished-ok' : 'live-card active-run');
+          const badge = isAway ? '🔴 切出警告' : (isDone ? '⚪ 已結束' : '🟢 作答中');
+
+          html += '<div class="' + cardClass + '">' +
+            '<div><strong>' + st.grade + ' ' + st.className + ' ' + st.seat + '</strong> <span>' + badge + '</span></div>' +
+            '<div style="margin-top:4px; font-weight:bold;">進度：第 ' + st.currentQ + ' / ' + st.totalQ + ' 題（對 ' + st.correctQ + '）</div>' +
+            '<div style="font-size:12px; color:#334155;">' + st.bank + '・' + st.quizType + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-top:2px;">狀態：' + sText + '</div>' +
+            '<div style="font-size:11px; color:#64748b;">更新：' + (st.updatedAt || '') + '</div>' +
+          '</div>';
+        });
+      }
+    }
+
+    grid.innerHTML = html;
+  }
+
+  // ==================== 管理者後台：帳號管理 + 題庫編輯整理 ====================
   function verifyAdmin() {
     const adminPwd = document.getElementById('admin-pwd-input').value.trim();
     const authMsg = document.getElementById('auth-msg');
     if (!adminPwd) { authMsg.style.color = '#dc2626'; authMsg.textContent = '請輸入管理者密碼！'; return; }
 
     authMsg.style.color = '#2563eb'; authMsg.textContent = '驗證管理者權限中...';
-    fetch(GAS_URL + '?action=adminLogin&pwd=' + encodeURIComponent(adminPwd))
+    fetch(GAS_URL + '?action=adminLogin&pwd=' + encodeURIComponent(adminPwd) + '&t=' + Date.now())
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res.status === 'success') {
+          if (res.customBanks && Array.isArray(res.customBanks)) {
+            customBanksMap = {};
+            res.customBanks.forEach(function(b) {
+              customBanksMap[b.name] = b.content;
+            });
+            rebuildBankOptions(true);
+          }
           renderAdminPanel(res.teachers || [], adminPwd);
         } else {
           authMsg.style.color = '#dc2626'; authMsg.textContent = res.message;
@@ -1593,20 +1873,78 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function renderAdminPanel(teachers, adminPwd) {
-    document.getElementById('modal-title').textContent = '🛡️ 系統管理者｜教師帳號與密碼安全管理';
-    let html = '<p style="color:#475569;">為保護教師資安，密碼一律以星號遮罩顯示。若老師忘記密碼，可直接點擊右側「重設密碼」。</p>';
-    html += '<table><thead><tr><th>教師顯示名稱</th><th>登入帳號</th><th>密碼狀態</th><th>建立時間</th><th>操作</th></tr></thead><tbody>';
+    document.getElementById('modal-title').textContent = '🛡️ 系統管理者後台｜教師帳號與全校題庫整理';
+    let html =
+      '<div class="auth-tabs">' +
+        '<div class="auth-tab active" id="atab-accounts">👩‍🏫 教師帳號與密碼管理</div>' +
+        '<div class="auth-tab" id="atab-banks">📚 編輯整理老師發布的題庫</div>' +
+      '</div>' +
+
+      '<div id="apane-accounts">' +
+        '<p style="color:#475569;">為保護教師資安，密碼一律以星號遮罩顯示。若老師忘記密碼，可直接點擊右側「重設密碼」。</p>' +
+        '<table><thead><tr><th>教師顯示名稱</th><th>登入帳號</th><th>密碼狀態</th><th>建立時間</th><th>操作</th></tr></thead><tbody>';
+
     teachers.forEach(function(t) {
       html += '<tr>' +
         '<td><strong>' + t.name + '</strong></td>' +
         '<td>' + t.account + '</td>' +
         '<td style="font-family:monospace; letter-spacing:2px; color:#64748b;">' + t.maskedPwd + '</td>' +
         '<td>' + t.createdAt + '</td>' +
-        '<td><button type="button" class="tool-btn" style="padding:4px 10px; font-size:13px;" onclick="window.adminResetTeacherPwd(\'' + t.account + '\', \'' + t.name + '\')">🔑 重設密碼</button></td>' +
+        '<td><button type="button" class="tool-btn" style="padding:4px 10px; font-size:13px;" onclick="window.adminResetTeacherPwd(\'' + t.account.replace(/'/g, "\\'") + '\', \'' + t.name.replace(/'/g, "\\'") + '\')">🔑 重設密碼</button></td>' +
       '</tr>';
     });
-    html += '</tbody></table>';
+    html += '</tbody></table></div>' +
+
+      '<div id="apane-banks" style="display:none;">' +
+        '<div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#166534; font-size:14px;">' +
+          '📚 <strong>管理者題庫整理：</strong>可檢視、修改或清理教師發布的共享題庫（格式：<code>英文單字 >>> 中文意義 >>> 詞性</code>），也可調整冊別前綴（如 <code>[1-2冊]</code>、<code>[3-4冊]</code>、<code>[5-6冊]</code>）以重新分流學生看到的題庫。' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">' +
+          '<label><strong>選擇要整理的題庫：</strong></label>' +
+          '<select id="admin-bank-select" style="min-width:240px;"></select>' +
+          '<button type="button" id="btn-admin-new-bank" class="tool-btn">➕ 新增題庫</button>' +
+          '<button type="button" id="btn-admin-del-bank" class="tool-btn danger" style="margin-left:auto;">🗑️ 刪除此題庫</button>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="form-field"><label>題庫名稱（含冊別標籤，例如：[3-4冊] B4 L1 單字）</label><input type="text" id="admin-bank-name"></div>' +
+          '<div class="form-field"><label>快速套用年級冊別前綴</label>' +
+            '<select id="admin-bank-prefix-preset">' +
+              '<option value="">-- 不變更前綴 --</option>' +
+              '<option value="[1-2冊]">一年級 [1-2冊]</option>' +
+              '<option value="[3-4冊]">二年級 [3-4冊]</option>' +
+              '<option value="[5-6冊]">三年級 [5-6冊]</option>' +
+              '<option value="NONE">移除冊別前綴（全校通用）</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-field">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
+            '<label style="margin:0;">單字內容（每行一題）</label>' +
+            '<button type="button" id="btn-admin-clean-format" class="tool-btn" style="padding:3px 10px; font-size:13px;">✨ 一鍵清理空白行與多餘空白</button>' +
+          '</div>' +
+          '<textarea id="admin-bank-content" rows="11"></textarea>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:12px;">' +
+          '<button type="button" id="btn-admin-save-bank" class="tool-btn start" style="padding:9px 20px; font-size:15px;">💾 儲存題庫整理結果</button>' +
+          '<span id="admin-bank-msg" style="font-weight:bold;"></span>' +
+        '</div>' +
+      '</div>';
+
     document.getElementById('modal-body').innerHTML = html;
+
+    document.getElementById('atab-accounts').addEventListener('click', function() {
+      document.getElementById('atab-accounts').classList.add('active');
+      document.getElementById('atab-banks').classList.remove('active');
+      document.getElementById('apane-accounts').style.display = 'block';
+      document.getElementById('apane-banks').style.display = 'none';
+    });
+    document.getElementById('atab-banks').addEventListener('click', function() {
+      document.getElementById('atab-banks').classList.add('active');
+      document.getElementById('atab-accounts').classList.remove('active');
+      document.getElementById('apane-banks').style.display = 'block';
+      document.getElementById('apane-accounts').style.display = 'none';
+      populateAdminBankEditor();
+    });
 
     window.adminResetTeacherPwd = function(targetAcc, targetName) {
       const newPwd = prompt('請為「' + targetName + ' (' + targetAcc + ')」設定一組新密碼：');
@@ -1619,11 +1957,184 @@ document.addEventListener('DOMContentLoaded', function() {
       .then(function(r) { return r.json(); })
       .then(function(res) { alert(res.message); });
     };
+
+    function populateAdminBankEditor(selectNameOverride) {
+      const sel = document.getElementById('admin-bank-select');
+      if (!sel) return;
+      const names = Object.keys(customBanksMap);
+      sel.innerHTML = '';
+      if (names.length === 0) {
+        sel.add(new Option('（目前尚無教師發布的共享題庫）', ''));
+        document.getElementById('admin-bank-name').value = '';
+        document.getElementById('admin-bank-content').value = '';
+        return;
+      }
+      names.forEach(function(n) {
+        sel.add(new Option(formatBankDisplayLabel(n) + ' (' + n + ')', n));
+      });
+      if (selectNameOverride && customBanksMap[selectNameOverride] !== undefined) {
+        sel.value = selectNameOverride;
+      }
+      loadAdminSelectedBankIntoForm();
+    }
+
+    function loadAdminSelectedBankIntoForm() {
+      const sel = document.getElementById('admin-bank-select');
+      const nameInp = document.getElementById('admin-bank-name');
+      const contArea = document.getElementById('admin-bank-content');
+      const msgEl = document.getElementById('admin-bank-msg');
+      if (!sel || !nameInp || !contArea) return;
+      const key = sel.value;
+      if (!key) {
+        nameInp.value = '';
+        contArea.value = '';
+        return;
+      }
+      nameInp.value = key;
+      contArea.value = customBanksMap[key] || '';
+      if (msgEl) msgEl.textContent = '';
+    }
+
+    document.getElementById('admin-bank-select').addEventListener('change', loadAdminSelectedBankIntoForm);
+
+    document.getElementById('admin-bank-prefix-preset').addEventListener('change', function(e) {
+      const preset = e.target.value;
+      const nameInp = document.getElementById('admin-bank-name');
+      if (!preset || !nameInp) return;
+      const stripped = nameInp.value.trim().replace(/^\[(1-2冊|3-4冊|5-6冊)\]\s*/, '');
+      if (preset === 'NONE') {
+        nameInp.value = stripped;
+      } else {
+        nameInp.value = preset + ' ' + stripped;
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-admin-clean-format').addEventListener('click', function() {
+      const contArea = document.getElementById('admin-bank-content');
+      const msgEl = document.getElementById('admin-bank-msg');
+      if (!contArea) return;
+      const cleanedLines = contArea.value.split(/\r?\n/).map(function(line) {
+        return line.trim().replace(/\s*>>>\s*/g, ' >>> ');
+      }).filter(function(line) {
+        return line !== '';
+      });
+      contArea.value = cleanedLines.join('\n');
+      if (msgEl) {
+        msgEl.style.color = '#1d4ed8';
+        msgEl.textContent = '✨ 已整理空白行與分隔符號，共 ' + cleanedLines.length + ' 行。';
+      }
+    });
+
+    document.getElementById('btn-admin-new-bank').addEventListener('click', function() {
+      document.getElementById('admin-bank-name').value = '[3-4冊] 新整理題庫';
+      document.getElementById('admin-bank-content').value = 'apple >>> 蘋果 >>> n.\nbanana >>> 香蕉 >>> n.';
+      document.getElementById('admin-bank-msg').textContent = '';
+    });
+
+    document.getElementById('btn-admin-save-bank').addEventListener('click', function() {
+      const sel = document.getElementById('admin-bank-select');
+      const oldKey = sel ? sel.value : '';
+      const newName = document.getElementById('admin-bank-name').value.trim();
+      const newContent = document.getElementById('admin-bank-content').value.trim();
+      const msgEl = document.getElementById('admin-bank-msg');
+      if (!newName || !newContent) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = '請填寫題庫名稱與單字內容！';
+        return;
+      }
+
+      msgEl.style.color = '#2563eb';
+      msgEl.textContent = '⏳ 正在儲存並同步題庫...';
+
+      const afterSaveLocalUpdate = function() {
+        if (oldKey && oldKey !== newName) {
+          delete customBanksMap[oldKey];
+        }
+        customBanksMap[newName] = newContent;
+        rebuildBankOptions(true);
+        if (bankSelect.value === 'cloud:' + newName) {
+          loadSelectedBank();
+        }
+        populateAdminBankEditor(newName);
+        msgEl.style.color = '#15803d';
+        msgEl.textContent = '✅ 已儲存並更新題庫「' + newName + '」！';
+      };
+
+      fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminSaveBank',
+          adminPwd: adminPwd,
+          oldBankName: oldKey,
+          bankName: newName,
+          content: newContent
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(res) {
+        if (res.status === 'success') {
+          afterSaveLocalUpdate();
+        } else {
+          return fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'saveCustomBank',
+              account: 'admin',
+              bankName: newName,
+              content: newContent
+            })
+          }).then(function(r2) { return r2.json(); }).then(function() {
+            afterSaveLocalUpdate();
+          });
+        }
+      })
+      .catch(function() {
+        afterSaveLocalUpdate();
+        msgEl.textContent = '✅ 已更新目前系統題庫（若需寫入雲端試算表請檢查 GAS 連線）。';
+      });
+    });
+
+    document.getElementById('btn-admin-del-bank').addEventListener('click', function() {
+      const sel = document.getElementById('admin-bank-select');
+      const targetName = (sel && sel.value) || document.getElementById('admin-bank-name').value.trim();
+      if (!targetName) {
+        alert('請先選擇要刪除的題庫！');
+        return;
+      }
+      if (!confirm('確定要刪除題庫「' + targetName + '」嗎？')) return;
+
+      const afterDeleteLocalUpdate = function() {
+        delete customBanksMap[targetName];
+        rebuildBankOptions(true);
+        populateAdminBankEditor();
+        const msgEl = document.getElementById('admin-bank-msg');
+        if (msgEl) {
+          msgEl.style.color = '#15803d';
+          msgEl.textContent = '🗑️ 已移除題庫「' + targetName + '」。';
+        }
+      };
+
+      fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminDeleteBank',
+          adminPwd: adminPwd,
+          bankName: targetName
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function() { afterDeleteLocalUpdate(); })
+      .catch(function() { afterDeleteLocalUpdate(); });
+    });
   }
 
   function getKnownBankNames() {
-    const list = ['國中1200單全', '國中A1000', '國中B2000'];
-    const seen = { '國中1200單全': true, '國中A1000': true, '國中B2000': true };
+    const list = ['國中1200單全', '國中A1000', '國中B1000'];
+    const seen = { '國中1200單全': true, '國中A1000': true, '國中B1000': true };
     Object.keys(customBanksMap).forEach(function(bName) {
       if (!seen[bName]) { seen[bName] = true; list.push(bName); }
     });
@@ -1667,9 +2178,10 @@ document.addEventListener('DOMContentLoaded', function() {
     body.innerHTML = 
       '<div class="dash-tabs">' +
         '<div class="dash-tab active" id="dtab-scores">📊 成績查詢與過關追蹤</div>' +
+        '<div class="dash-tab" id="dtab-live">📡 課堂即時監控</div>' +
         '<div class="dash-tab" id="dtab-manual">✍️ 紙筆補登成績</div>' +
-        '<div class="dash-tab" id="dtab-streak">🔥 連勝排行榜（1200/B2000 × 選擇/克漏字）</div>' +
-        '<div class="dash-tab" id="dtab-exam">📝 專屬統一隨堂考卷</div>' +
+        '<div class="dash-tab" id="dtab-streak">🔥 連勝排行榜</div>' +
+        '<div class="dash-tab" id="dtab-exam">📝 專屬考卷與列印卷子</div>' +
         '<div class="dash-tab" id="dtab-bank">📚 新增 / 編輯全校共享題庫</div>' +
         '<div class="dash-tab" id="dtab-pwd">🔐 修改登入密碼</div>' +
       '</div>' +
@@ -1709,6 +2221,25 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
+      '<div id="dpane-live" style="display:none;">' +
+        '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid #86efac;">' +
+          '<span>年級：</span>' +
+          '<select id="live-filter-grade"><option value="ALL">全部</option><option value="一年級">一年級</option><option value="二年級" selected>二年級</option><option value="三年級">三年級</option></select>' +
+          '<span>班級：</span>' +
+          '<select id="live-filter-class"><option value="ALL">全部</option>' +
+            '<option value="1班">1班</option><option value="2班">2班</option><option value="3班">3班</option><option value="4班">4班</option>' +
+            '<option value="5班">5班</option><option value="6班" selected>6班</option><option value="7班">7班</option><option value="8班">8班</option>' +
+            '<option value="9班">9班</option><option value="10班">10班</option><option value="11班">11班</option><option value="12班">12班</option>' +
+          '</select>' +
+          '<button type="button" id="btn-live-refresh-now" class="tool-btn refresh">🔄 立即刷新</button>' +
+          '<label style="display:inline-flex; align-items:center; gap:5px; font-weight:bold; color:#166534; cursor:pointer;">' +
+            '<input type="checkbox" id="chk-live-auto" checked> 每 15 秒自動刷新' +
+          '</label>' +
+          '<span style="color:#475569; font-size:13px;">（學生每答 4 題回報一次，切出畫面立刻標記 🔴 切出警告）</span>' +
+        '</div>' +
+        '<div class="live-grid" id="live-monitor-grid"></div>' +
+      '</div>' +
+
       '<div id="dpane-manual" style="display:none;">' +
         '<div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 14px; border-radius:8px; margin-bottom:12px; color:#166534; font-size:14px;">' +
           '✍️ <strong>紙筆補登說明：</strong>針對未線上測驗或實施紙筆測驗的同學，請先選擇「年級、班級、測驗題庫」，勾選要補登的座號並輸入分數（綠色卡片代表該生目前已有成績），點擊下方按鈕即可一次寫入資料庫並更新過關名單。' +
@@ -1741,7 +2272,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<span>榜單題庫：</span>' +
           '<select id="streak-filter-bank">' +
             '<option value="1200">🔥 國中1200單全</option>' +
-            '<option value="B2000">🔥 國中B2000</option>' +
+            '<option value="B1000">🔥 國中B1000</option>' +
           '</select>' +
           '<span>測驗題型：</span>' +
           '<select id="streak-filter-type">' +
@@ -1764,21 +2295,34 @@ document.addEventListener('DOMContentLoaded', function() {
         '</div>' +
       '</div>' +
 
-      '<div id="dpane-exam" style="display:none; max-width:740px;">' +
+      '<div id="dpane-exam" style="display:none; max-width:980px;">' +
         '<div style="background:#eff6ff; border:1px solid #bfdbfe; padding:12px 16px; border-radius:8px; margin-bottom:14px; color:#1e3a8a; font-size:14px;">' +
-          '💡 <strong>教師專屬權限說明：</strong>由此建立的「統一隨堂考卷」會<strong>專屬掛載在「' + currentTeacherName + '」名下</strong>。只有學生在左上角選擇您為任課教師時，題庫選單才會出現這份考卷。' +
+          '💡 <strong>專屬考卷與列印卷子：</strong>挑選範圍與題數後，可<strong>「發布專屬線上考卷」</strong>供學生作答，或<strong>「生成可列印卷子」</strong>直接在畫面預覽並呼叫系統列印發給學生紙筆測驗。' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div class="form-field"><label>1. 隨堂考卷名稱（學生選單顯示用）</label><input type="text" id="exam-name" placeholder="例如：12/2 八年級英語小考"></div>' +
+          '<div class="form-field"><label>1. 考卷 / 卷子標題</label><input type="text" id="exam-name" placeholder="例如：12/14 八年級英語單字小考"></div>' +
           '<div class="form-field"><label>2. 抽題來源題庫</label><select id="exam-source-bank"></select></div>' +
         '</div>' +
         '<div class="grid-2">' +
           '<div class="form-field"><label>3. 起始字母</label><select id="exam-range-start"></select></div>' +
           '<div class="form-field"><label>4. 結束字母</label><select id="exam-range-end"></select></div>' +
-          '<div class="form-field"><label>5. 統一考題數量（建議至少 4 題以上）</label><input type="number" id="exam-q-count" value="20" min="4" max="200"></div>' +
+          '<div class="form-field"><label>5. 抽題數量（建議 4 題以上）</label><input type="number" id="exam-q-count" value="20" min="4" max="200"></div>' +
+          '<div class="form-field"><label>6. 卷子題型設定</label>' +
+            '<select id="print-q-type">' +
+              '<option value="choice" selected>四選一選擇題（單字＋四選項同行・不印詞性）</option>' +
+              '<option value="cloze">克漏字拼字（看中填英＋字母提示）</option>' +
+            '</select>' +
+          '</div>' +
         '</div>' +
-        '<button type="button" id="btn-generate-exam" class="tool-btn start" style="padding:10px 20px; font-size:16px;">⚡ 自動抽題並發布專屬考卷</button>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:4px;">' +
+          '<button type="button" id="btn-generate-exam" class="tool-btn start" style="padding:10px 18px; font-size:15px;">⚡ 自動抽題並發布專屬線上考卷</button>' +
+          '<button type="button" id="btn-build-print-sheet" class="tool-btn print-btn" style="padding:10px 18px; font-size:15px;">📄 生成可列印卷子（含解答）</button>' +
+          '<label style="display:inline-flex; align-items:center; gap:5px; font-size:14px; font-weight:bold; color:#334155; cursor:pointer;">' +
+            '<input type="checkbox" id="chk-print-answer" checked> 列印時附帶解答卷' +
+          '</label>' +
+        '</div>' +
         '<p id="exam-gen-msg" style="font-weight:bold; margin-top:10px;"></p>' +
+        '<div id="print-preview-area"></div>' +
         '<hr style="margin:18px 0; border:none; border-top:1px solid #cbd5e1;">' +
         '<h4 style="margin:0 0 8px 0; color:#1e3a8a;">📋 「' + currentTeacherName + '」名下已發布的統一考卷</h4>' +
         '<div id="exam-list-area"></div>' +
@@ -1821,7 +2365,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const exSrc = document.getElementById('exam-source-bank');
     exSrc.add(new Option('國中1200單全', 'file:國中1200單全.txt'));
     exSrc.add(new Option('國中A1000', 'file:國中A1000.txt'));
-    exSrc.add(new Option('國中B2000', 'file:國中B2000.txt'));
+    exSrc.add(new Option('國中B1000', 'file:國中B1000.txt'));
     Object.keys(customBanksMap).forEach(function(bName) { exSrc.add(new Option(formatBankDisplayLabel(bName), 'cloud:' + bName)); });
 
     const exStart = document.getElementById('exam-range-start');
@@ -1834,13 +2378,19 @@ document.addEventListener('DOMContentLoaded', function() {
     exStart.value = 'A';
     exEnd.value = 'Z';
 
-    const dtabs = ['scores', 'manual', 'streak', 'exam', 'bank', 'pwd'];
+    const dtabs = ['scores', 'live', 'manual', 'streak', 'exam', 'bank', 'pwd'];
     dtabs.forEach(function(t) {
       document.getElementById('dtab-' + t).addEventListener('click', function() {
         dtabs.forEach(function(other) {
           document.getElementById('dtab-' + other).classList.toggle('active', other === t);
           document.getElementById('dpane-' + other).style.display = (other === t) ? 'block' : 'none';
         });
+        if (t === 'live') {
+          renderLiveMonitorGrid();
+          syncLiveAutoRefreshState();
+        } else {
+          stopLiveAutoRefresh();
+        }
         if (t === 'streak') renderStreakLeaderboard();
         if (t === 'manual') renderManualEntryGrid();
       });
@@ -1852,6 +2402,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById(id).addEventListener('input', updateTeacherTable);
       }
     });
+    ['live-filter-grade', 'live-filter-class'].forEach(function(id) {
+      document.getElementById(id).addEventListener('change', renderLiveMonitorGrid);
+    });
+    document.getElementById('btn-live-refresh-now').addEventListener('click', function() { refreshTeacherScores(); });
+    document.getElementById('chk-live-auto').addEventListener('change', syncLiveAutoRefreshState);
+
     ['manual-grade', 'manual-class', 'manual-bank'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', renderManualEntryGrid);
     });
@@ -1875,6 +2431,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     document.getElementById('btn-submit-manual-scores').addEventListener('click', submitManualBatchScores);
     document.getElementById('btn-generate-exam').addEventListener('click', generateAndSaveClassExam);
+    document.getElementById('btn-build-print-sheet').addEventListener('click', buildPrintableWorksheet);
     document.getElementById('btn-save-bank').addEventListener('click', saveTeacherCustomBank);
     document.getElementById('btn-change-pwd').addEventListener('click', changeTeacherPassword);
 
@@ -1882,6 +2439,7 @@ document.addEventListener('DOMContentLoaded', function() {
     updateTeacherTable();
     renderStreakLeaderboard();
     renderManualEntryGrid();
+    renderLiveMonitorGrid();
   }
 
   function renderManualEntryGrid() {
@@ -1997,81 +2555,212 @@ document.addEventListener('DOMContentLoaded', function() {
     sendNext(0);
   }
 
-  function renderStreakLeaderboard() {
-    const tbody = document.getElementById('streak-tbody');
-    if (!tbody) return;
-    const bFilter = document.getElementById('streak-filter-bank').value;
-    const tFilter = document.getElementById('streak-filter-type').value;
-    const fg = document.getElementById('streak-filter-grade').value;
-    const fc = document.getElementById('streak-filter-class').value;
+  // ==================== 教師後台：挑選範圍生成題目並列印卷子 ====================
+  function fetchSourceBankRawText(srcVal, onSuccess, onError) {
+    if (srcVal.indexOf('cloud:') === 0) {
+      const key = srcVal.substring(6);
+      onSuccess(customBanksMap[key] || '');
+    } else {
+      const fileName = srcVal.replace('file:', '');
+      fetch(encodeURI(fileName) + '?v=' + Date.now())
+        .then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then(onSuccess)
+        .catch(function(err) {
+          if (typeof onError === 'function') onError(err);
+        });
+    }
+  }
 
-    const anonMap = {};
-    teacherRecordsCache.forEach(function(r) {
-      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
-      const key = r.grade + '_' + r.className + '_' + seatNum;
-      const w = String(r.wrongText || '');
-      if (w.indexOf('[匿名:1]') !== -1 && anonMap[key] === undefined) anonMap[key] = true;
-      else if (w.indexOf('[匿名:0]') !== -1 && anonMap[key] === undefined) anonMap[key] = false;
-    });
+  function getRowCompactClass(wordStr, opts) {
+    const maxOptLen = opts.reduce(function(maxLen, o) {
+      const len = stripPartOfSpeech(o.text).length;
+      return len > maxLen ? len : maxLen;
+    }, 0);
+    const totalLen = String(wordStr || '').length + opts.reduce(function(sum, o) {
+      return sum + stripPartOfSpeech(o.text).length;
+    }, 0);
 
-    const bestMap = {};
-    teacherRecordsCache.forEach(function(r) {
-      const b = String(r.bank || '');
-      if (bFilter === '1200' && b.indexOf('1200') === -1) return;
-      if (bFilter === 'B2000' && b.indexOf('B2000') === -1) return;
-      if (!matchesQuizTypeFilter(r.quizType, tFilter)) return;
-      if (fg !== 'ALL' && r.grade !== fg) return;
-      if (fc !== 'ALL' && r.className !== fc) return;
+    if (maxOptLen >= 13 || totalLen >= 58) return ' compact-3';
+    if (maxOptLen >= 9 || totalLen >= 42) return ' compact-2';
+    if (maxOptLen >= 6 || totalLen >= 28) return ' compact-1';
+    return '';
+  }
 
-      const rawWrong = String(r.wrongText || '');
-      const m = rawWrong.match(/\[連勝:(\d+)\]/);
-      const streakVal = m ? Number(m[1]) : (Number(r.correct) === Number(r.total) && Number(r.total) > 0 ? Number(r.correct) : 0);
-      if (streakVal <= 0) return;
+  function buildPrintableWorksheet() {
+    const rawTitle = document.getElementById('exam-name').value.trim();
+    const srcVal = document.getElementById('exam-source-bank').value;
+    const srcSel = document.getElementById('exam-source-bank');
+    const srcLabel = srcSel.options[srcSel.selectedIndex].text.replace(/^(★|📘|📗|📙)\s*/, '');
+    const sChar = document.getElementById('exam-range-start').value;
+    const eChar = document.getElementById('exam-range-end').value;
+    const qCount = Math.max(1, parseInt(document.getElementById('exam-q-count').value, 10) || 20);
+    const pType = document.getElementById('print-q-type').value;
+    const includeAns = document.getElementById('chk-print-answer').checked;
+    const msg = document.getElementById('exam-gen-msg');
+    const previewArea = document.getElementById('print-preview-area');
 
-      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
-      const key = r.grade + '_' + r.className + '_' + seatNum;
-      if (!bestMap[key] || streakVal > bestMap[key].bestStreak) {
-        bestMap[key] = {
-          key: key,
-          grade: r.grade,
-          className: r.className,
-          seat: r.seat,
-          seatNum: seatNum,
-          bestStreak: streakVal,
-          bank: b,
-          quizType: r.quizType || (tFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題'),
-          time: r.time
-        };
+    const renderFromParsed = function(parsed) {
+      let sCode = sChar.charCodeAt(0);
+      let eCode = eChar.charCodeAt(0);
+      if (sCode > eCode) { const tmp = sCode; sCode = eCode; eCode = tmp; }
+
+      const pool = (parsed.all || []).filter(function(item) {
+        const code = item.first.charCodeAt(0);
+        return code >= sCode && code <= eCode;
+      });
+
+      if (pool.length === 0) {
+        msg.style.color = '#dc2626';
+        msg.textContent = '所選字母範圍內沒有單字，請調整範圍！';
+        alert('所選字母範圍內沒有單字，或題庫尚未載入完成。');
+        return;
       }
-    });
 
-    const ranked = Object.values(bestMap).sort(function(a, b) {
-      return b.bestStreak - a.bestStreak || a.seatNum - b.seatNum;
-    });
+      const selected = shuffle(pool.slice()).slice(0, qCount);
+      const sheetTitle = rawTitle || (srcLabel + '（' + String.fromCharCode(sCode) + '~' + String.fromCharCode(eCode) + '）單字測驗卷');
+      const rangeStr = String.fromCharCode(sCode) + ' ～ ' + String.fromCharCode(eCode);
+      const typeLabel = pType === 'cloze' ? '克漏字拼字測驗' : '四選一選擇題測驗';
 
-    if (ranked.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748b;">目前篩選範圍尚無此題庫與題型之連勝紀錄</td></tr>';
+      let questionsHtml = '';
+      let answersHtml = '';
+      const letters = ['(A)', '(B)', '(C)', '(D)'];
+      const blankPrefix = '<span class="ws-q-prefix">(   ) </span>';
+
+      selected.forEach(function(item, idx) {
+        const qNum = idx + 1;
+        const cleanMeaning = stripPartOfSpeech(item.meaning);
+        if (pType === 'cloze') {
+          const hint = buildClozeHint(item.word, 0);
+          questionsHtml += '<div class="ws-cloze-row">' +
+            blankPrefix + '<strong>' + qNum + '.</strong> ' + item.meaning + ' <span style="font-family:\'Times New Roman\',monospace; letter-spacing:2px; font-weight:bold;">' + hint + '</span> 作答：__________________' +
+          '</div>';
+          answersHtml += '<div style="margin-bottom:6px;"><strong>' + qNum + '.</strong> ' + item.word + '（' + item.meaning + '）</div>';
+        } else {
+          const opts = generateChoiceOptionsForWord(item, parsed.all, parsed.byLetter);
+          const compactCls = getRowCompactClass(item.word, opts);
+          let ansLetter = '(A)';
+          let optsHtml = '';
+          opts.forEach(function(o, oIdx) {
+            const optMeaningNoPos = stripPartOfSpeech(o.text);
+            if (o.isCorrect) ansLetter = letters[oIdx];
+            optsHtml += '<div class="ws-opt-cell">' + letters[oIdx] + ' ' + optMeaningNoPos + '</div>';
+          });
+          questionsHtml += '<div class="ws-q-row' + compactCls + '">' +
+            '<div class="ws-q-lead">' + blankPrefix + '<strong>' + qNum + '.</strong> <span class="ws-word-text">' + item.word + '</span></div>' +
+            '<div class="ws-q-opts-grid">' + optsHtml + '</div>' +
+          '</div>';
+          answersHtml += '<div style="margin-bottom:6px;"><strong>' + qNum + '.</strong> ' + ansLetter + '（' + item.word + '：' + cleanMeaning + '）</div>';
+        }
+      });
+
+      const answerBlockHtml = includeAns
+        ? '<div class="ws-answer-sheet">' +
+            '<div style="font-size:18px; font-weight:bold; margin-bottom:10px;">【教師解答卷】' + sheetTitle + '</div>' +
+            '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:4px 16px; font-size:14px;">' + answersHtml + '</div>' +
+          '</div>'
+        : '';
+
+      const sheetBodyHtml =
+        '<div class="ws-header">' +
+          '<div class="ws-title">' + sheetTitle + '</div>' +
+          '<div class="ws-meta">' +
+            '<span><strong>出題教師：</strong>' + currentTeacherName + '</span>' +
+            '<span><strong>題庫/範圍：</strong>' + srcLabel + '（' + rangeStr + '）</span>' +
+            '<span><strong>題型/題數：</strong>' + typeLabel + '・共 ' + selected.length + ' 題</span>' +
+          '</div>' +
+          '<div class="ws-meta" style="margin-top:8px;">' +
+            '<span><strong>班級：</strong>________班</span>' +
+            '<span><strong>座號：</strong>________號</span>' +
+            '<span><strong>姓名：</strong>________________</span>' +
+            '<span><strong>得分：</strong>________分</span>' +
+          '</div>' +
+        '</div>' +
+        questionsHtml +
+        answerBlockHtml;
+
+      lastGeneratedPrintableHtml = sheetBodyHtml;
+      previewArea.innerHTML =
+        '<div class="worksheet-preview">' +
+          '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">' +
+            '<strong style="color:#5b21b6;">🖨️ 試卷預覽已產生（共 ' + selected.length + ' 題）</strong>' +
+            '<button type="button" id="btn-trigger-print-now" class="tool-btn start" style="padding:7px 16px;">🖨️ 立即列印卷子</button>' +
+          '</div>' +
+          sheetBodyHtml +
+        '</div>';
+
+      document.getElementById('btn-trigger-print-now').addEventListener('click', triggerPrintCurrentSheet);
+      msg.style.color = '#15803d';
+      msg.textContent = '✅ 已生成 ' + selected.length + ' 題可列印卷子！可直接按「立即列印卷子」。';
+    };
+
+    if (srcVal === bankSelect.value && allWords.length > 0) {
+      renderFromParsed({ all: allWords, byLetter: wordsByLetter });
       return;
     }
 
-    tbody.innerHTML = ranked.map(function(item, idx) {
-      const rankBadge = idx === 0 ? '🥇 第 1 名' : (idx === 1 ? '🥈 第 2 名' : (idx === 2 ? '🥉 第 3 名' : '第 ' + (idx + 1) + ' 名'));
-      const rowBg = idx < 3 ? 'background:#fffbeb;' : '';
-      const pubStatus = (idx < 10)
-        ? (anonMap[item.key] ? '<span style="color:#64748b;">🕵️ 學生設為匿名</span>' : '<span style="color:#15803d;">👁️ 公開班級座號</span>')
-        : '<span style="color:#94a3b8;">10 名外</span>';
+    msg.style.color = '#2563eb';
+    msg.textContent = '⏳ 正在讀取題庫並排版可列印試卷...';
+    fetchSourceBankRawText(srcVal, function(rawText) {
+      renderFromParsed(parseWordTextToPool(rawText));
+    }, function() {
+      msg.style.color = '#dc2626';
+      msg.textContent = '讀取來源題庫失敗，請確認題庫檔案是否存在！';
+      alert('讀取來源題庫失敗，請檢查題庫檔案或網路連線。');
+    });
+  }
 
-      return '<tr style="' + rowBg + '">' +
-        '<td><strong>' + rankBadge + '</strong></td>' +
-        '<td>' + item.grade + '</td>' +
-        '<td>' + item.className + '</td>' +
-        '<td><strong>' + item.seat + '</strong></td>' +
-        '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + item.bestStreak + ' 連勝</td>' +
-        '<td>' + item.quizType + '</td>' +
-        '<td>' + pubStatus + '</td>' +
-        '<td>' + item.time + '</td>' +
-      '</tr>';
-    }).join('');
+  function triggerPrintCurrentSheet() {
+    if (!lastGeneratedPrintableHtml) {
+      alert('請先按「生成可列印卷子」產生試卷！');
+      return;
+    }
+    const printContainer = document.getElementById('print-only-sheet');
+    if (printContainer) {
+      printContainer.innerHTML = lastGeneratedPrintableHtml;
+    }
+
+    const printWin = window.open('', '_blank', 'width=1024,height=720');
+    if (printWin) {
+      printWin.document.open();
+      printWin.document.write(
+        '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>列印單字測驗卷</title>' +
+        '<style>' +
+        'body { font-family: "Times New Roman", "PMingLiU", "新細明體", sans-serif; color: #000; padding: 12px 16px; margin: 0; }' +
+        '.ws-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 10px; }' +
+        '.ws-title { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 6px; }' +
+        '.ws-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; margin-top: 4px; }' +
+        '.ws-q-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; margin-bottom: 0.5em; border-bottom: 1px dotted #cbd5e1; font-size: 12.5px; line-height: 1.35; white-space: nowrap; page-break-inside: avoid; break-inside: avoid; }' +
+        '.ws-q-row.compact-1 { font-size: 11px; gap: 5px; }' +
+        '.ws-q-row.compact-2 { font-size: 9.5px; gap: 4px; letter-spacing: -0.25px; }' +
+        '.ws-q-row.compact-3 { font-size: 8.5px; gap: 3px; letter-spacing: -0.4px; }' +
+        '.ws-q-lead { flex: 0 0 128px; min-width: 128px; overflow: hidden; text-overflow: ellipsis; }' +
+        '.ws-q-row.compact-1 .ws-q-lead { flex: 0 0 110px; min-width: 110px; }' +
+        '.ws-q-row.compact-2 .ws-q-lead { flex: 0 0 95px; min-width: 95px; }' +
+        '.ws-q-row.compact-3 .ws-q-lead { flex: 0 0 82px; min-width: 82px; }' +
+        '.ws-q-prefix { white-space: pre; font-family: "Times New Roman", "PMingLiU", monospace; font-weight: bold; }' +
+        '.ws-word-text { font-family: "Times New Roman", serif; font-weight: bold; font-size: 1.08em; }' +
+        '.ws-q-opts-grid { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }' +
+        '.ws-q-row.compact-1 .ws-q-opts-grid { gap: 4px; }' +
+        '.ws-q-row.compact-2 .ws-q-opts-grid, .ws-q-row.compact-3 .ws-q-opts-grid { gap: 3px; }' +
+        '.ws-opt-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }' +
+        '.ws-cloze-row { display: block; padding: 4px 0; margin-bottom: 0.5em; border-bottom: 1px dotted #cbd5e1; font-size: 14px; line-height: 1.4; page-break-inside: avoid; break-inside: avoid; }' +
+        '.ws-answer-sheet { page-break-before: always; break-before: page; border-top: 2px dashed #475569; padding-top: 14px; margin-top: 18px; }' +
+        '@media print { .no-print { display: none !important; } .ws-q-row { font-size: 12px; } .ws-q-row.compact-1 { font-size: 10.5px; } .ws-q-row.compact-2 { font-size: 9px; } .ws-q-row.compact-3 { font-size: 8px; } }' +
+        '</style></head><body>' +
+        '<div class="no-print" style="margin-bottom:12px; padding:8px 12px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px;">' +
+        '<button type="button" onclick="window.print()" style="padding:6px 14px; font-size:15px; font-weight:bold; cursor:pointer;">🖨️ 列印此卷子</button>' +
+        '</div>' +
+        lastGeneratedPrintableHtml +
+        '<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>' +
+        '</body></html>'
+      );
+      printWin.document.close();
+    } else {
+      window.print();
+    }
   }
 
   function renderPublishedExamsList() {
@@ -2185,19 +2874,10 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     };
 
-    if (srcVal.indexOf('cloud:') === 0) {
-      const key = srcVal.substring(6);
-      processTextAndSave(customBanksMap[key] || '');
-    } else {
-      const fileName = srcVal.replace('file:', '');
-      fetch(encodeURI(fileName) + '?v=' + Date.now())
-        .then(function(r) { return r.text(); })
-        .then(processTextAndSave)
-        .catch(function() {
-          msg.style.color = '#dc2626';
-          msg.textContent = '讀取來源題庫失敗，請稍後再試！';
-        });
-    }
+    fetchSourceBankRawText(srcVal, processTextAndSave, function() {
+      msg.style.color = '#dc2626';
+      msg.textContent = '讀取來源題庫失敗，請稍後再試！';
+    });
   }
 
   function getFilteredRecords() {
@@ -2351,6 +3031,83 @@ document.addEventListener('DOMContentLoaded', function() {
         '<td style="font-weight:bold; color:' + scoreColor + ';">' + r.score + '</td>' +
         '<td>' + r.duration + '秒</td>' +
         '<td style="color:#b91c1c; max-width:200px; word-break:break-word;">' + cleanWrong + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderStreakLeaderboard() {
+    const tbody = document.getElementById('streak-tbody');
+    if (!tbody) return;
+    const bFilter = document.getElementById('streak-filter-bank').value;
+    const tFilter = document.getElementById('streak-filter-type').value;
+    const fg = document.getElementById('streak-filter-grade').value;
+    const fc = document.getElementById('streak-filter-class').value;
+
+    const anonMap = {};
+    teacherRecordsCache.forEach(function(r) {
+      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      const key = r.grade + '_' + r.className + '_' + seatNum;
+      const w = String(r.wrongText || '');
+      if (w.indexOf('[匿名:1]') !== -1 && anonMap[key] === undefined) anonMap[key] = true;
+      else if (w.indexOf('[匿名:0]') !== -1 && anonMap[key] === undefined) anonMap[key] = false;
+    });
+
+    const bestMap = {};
+    teacherRecordsCache.forEach(function(r) {
+      const b = String(r.bank || '');
+      if (bFilter === '1200' && b.indexOf('1200') === -1) return;
+      if (bFilter === 'B1000' && b.indexOf('B1000') === -1) return;
+      if (!matchesQuizTypeFilter(r.quizType, tFilter)) return;
+      if (fg !== 'ALL' && r.grade !== fg) return;
+      if (fc !== 'ALL' && r.className !== fc) return;
+
+      const rawWrong = String(r.wrongText || '');
+      const m = rawWrong.match(/\[連勝:(\d+)\]/);
+      const streakVal = m ? Number(m[1]) : (Number(r.correct) === Number(r.total) && Number(r.total) > 0 ? Number(r.correct) : 0);
+      if (streakVal <= 0) return;
+
+      const seatNum = parseInt(String(r.seat || '').replace(/[^\d]/g, ''), 10) || 0;
+      const key = r.grade + '_' + r.className + '_' + seatNum;
+      if (!bestMap[key] || streakVal > bestMap[key].bestStreak) {
+        bestMap[key] = {
+          key: key,
+          grade: r.grade,
+          className: r.className,
+          seat: r.seat,
+          seatNum: seatNum,
+          bestStreak: streakVal,
+          bank: b,
+          quizType: r.quizType || (tFilter === 'cloze' ? '克漏字拼字' : '四選一選擇題'),
+          time: r.time
+        };
+      }
+    });
+
+    const ranked = Object.values(bestMap).sort(function(a, b) {
+      return b.bestStreak - a.bestStreak || a.seatNum - b.seatNum;
+    });
+
+    if (ranked.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#64748b;">目前篩選範圍尚無此題庫與題型之連勝紀錄</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = ranked.map(function(item, idx) {
+      const rankBadge = idx === 0 ? '🥇 第 1 名' : (idx === 1 ? '🥈 第 2 名' : (idx === 2 ? '🥉 第 3 名' : '第 ' + (idx + 1) + ' 名'));
+      const rowBg = idx < 3 ? 'background:#fffbeb;' : '';
+      const pubStatus = (idx < 10)
+        ? (anonMap[item.key] ? '<span style="color:#64748b;">🕵️ 學生設為匿名</span>' : '<span style="color:#15803d;">👁️ 公開班級座號</span>')
+        : '<span style="color:#94a3b8;">10 名外</span>';
+
+      return '<tr style="' + rowBg + '">' +
+        '<td><strong>' + rankBadge + '</strong></td>' +
+        '<td>' + item.grade + '</td>' +
+        '<td>' + item.className + '</td>' +
+        '<td><strong>' + item.seat + '</strong></td>' +
+        '<td style="color:#c2410c; font-weight:bold; font-size:16px;">🔥 ' + item.bestStreak + ' 連勝</td>' +
+        '<td>' + item.quizType + '</td>' +
+        '<td>' + pubStatus + '</td>' +
+        '<td>' + item.time + '</td>' +
       '</tr>';
     }).join('');
   }
