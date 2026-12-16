@@ -1402,6 +1402,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function openTeacherAuthModal() {
     stopLiveAutoRefresh();
+    if (currentTeacherAccount && currentTeacherPassword && teacherRecordsCache.length > 0) {
+      renderTeacherDashboard();
+      document.getElementById('modal-backdrop').style.display = 'flex';
+      return;
+    }
     document.getElementById('modal-title').textContent = '👩‍🏫 教師與系統管理後台';
     document.getElementById('modal-body').innerHTML =
       '<div style="max-width:440px; margin:10px auto;">' +
@@ -1590,7 +1595,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="dash-tab" id="dtab-account">🏆 排行與帳號設定</div>' +
       '</div>' +
 
-      /* 分頁 1：成績查詢、雙模式座號小卡、紙筆補登 */
       '<div id="dpane-scores">' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">' +
           '<span>年級：</span>' +
@@ -1644,7 +1648,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '</details>' +
       '</div>' +
 
-      /* 分頁 2：課堂即時監控 */
       '<div id="dpane-live" style="display:none;">' +
         '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid #86efac;">' +
           '<span>年級：</span><select id="live-filter-grade"><option value="ALL">全部</option><option value="一年級">一年級</option><option value="二年級" selected>二年級</option><option value="三年級">三年級</option></select>' +
@@ -1655,7 +1658,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div class="live-grid" id="live-monitor-grid"></div>' +
       '</div>' +
 
-      /* 分頁 3：題庫管理（Gemini 多圖/影片辨識 + 可複製範例）與出卷/列印 */
       '<div id="dpane-manage" style="display:none; max-width:980px;">' +
         '<div class="ai-import-box">' +
           '<div style="font-weight:bold; color:#3730a3; font-size:15px; margin-bottom:6px;">🤖 Gemini AI 拍照 / 多圖 / 短影片一鍵轉題庫</div>' +
@@ -1719,7 +1721,6 @@ document.addEventListener('DOMContentLoaded', function() {
         '<div id="exam-list-area" style="margin-top:10px;"></div>' +
       '</div>' +
 
-      /* 分頁 4：連勝排行榜與修改密碼 */
       '<div id="dpane-account" style="display:none;">' +
         '<h4 style="margin:0 0 8px 0; color:#c2410c;">🔥 班級連勝排行榜</h4>' +
         '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; background:#fff7ed; padding:10px; border-radius:8px; border:1px solid #fdba74;">' +
@@ -1947,9 +1948,7 @@ document.addEventListener('DOMContentLoaded', function() {
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: parts }]
-          })
+          body: JSON.stringify({ contents: [{ parts: parts }] })
         }
       );
 
@@ -2324,17 +2323,11 @@ document.addEventListener('DOMContentLoaded', function() {
       const choicePassed = hasChoice && st.bestChoice >= choicePassLine;
       const clozePassed = hasCloze && st.bestCloze >= clozePassLine;
 
-      let cardClass = 'untested';
-      let badgeText = '未測';
-      if (!hasChoice && !hasCloze) {
-        cardClass = 'untested'; badgeText = '未測';
-      } else if (choicePassed && clozePassed) {
-        cardClass = 'both-pass'; badgeText = '雙項過';
-      } else if (choicePassed || clozePassed) {
-        cardClass = 'partial-pass'; badgeText = '部分過';
-      } else {
-        cardClass = 'both-fail'; badgeText = '未達標';
-      }
+      let cardClass = 'untested', badgeText = '未測';
+      if (!hasChoice && !hasCloze) { cardClass = 'untested'; badgeText = '未測'; }
+      else if (choicePassed && clozePassed) { cardClass = 'both-pass'; badgeText = '雙項過'; }
+      else if (choicePassed || clozePassed) { cardClass = 'partial-pass'; badgeText = '部分過'; }
+      else { cardClass = 'both-fail'; badgeText = '未達標'; }
 
       const choiceRowClass = !hasChoice ? 'sub-none' : (choicePassed ? 'sub-pass' : 'sub-fail');
       const choiceScoreText = !hasChoice ? '未測' : (st.bestChoice + '分' + (choicePassed ? ' ✓' : ' ✗'));
